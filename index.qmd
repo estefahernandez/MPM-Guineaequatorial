@@ -58,65 +58,96 @@ p, li {
   text-align: justify;
   hyphens: auto;
 }
-/* ================= Sesión 3: componentes ================= */
-.s3-lead p { font-size: 1.06rem; color: #2f3f50; }
-.s3-grid { display: grid; gap: .75rem; margin: .9rem 0 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-.s3-grid.cols-2, .s3-grid.s3-rule { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.s3-grid.s3-rule { grid-template-columns: minmax(0, 2.2fr) minmax(170px, 1fr); }
-.s3-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-.s3-card { background: #f6f8fb; border: 1px solid #e1e7ef; border-radius: .65rem; padding: .85rem 1rem; }
-.s3-card p, .s3-card li { margin: 0 0 .4rem 0; text-align: left; hyphens: manual; }
+.course-materials p { text-align: left; }
+main table td code { overflow-wrap: anywhere; white-space: normal; }
+.csl-entry, .csl-entry a { overflow-wrap: anywhere; }  /* URLs largas en Referencias (móvil) */
+/* ================= Sesión 3 ================= */
+.s3-grid { display: grid; gap: .75rem; margin: 1rem 0 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.s3-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.s3-card { background: #f6f8fb; border: 1px solid #e1e7ef; border-radius: .7rem; padding: .85rem 1rem; }
+.s3-card p, .s3-card li { margin: 0 0 .4rem; text-align: left; hyphens: manual; }
 .s3-card > :last-child { margin-bottom: 0; }
 .s3-card ul { padding-left: 1.1rem; margin: .2rem 0 0; }
-.s3-card.is-accent { background: #eef4fb; border-color: #c8daee; }
+.s3-card.is-accent { background: #eef4fb; border-color: #cddcee; }
 .s3-card.is-dark { background: #1f3b57; border-color: #1f3b57; color: #fff; }
 .s3-card.is-dark a { color: #cfe3f7; }
-.s3-card.is-dark code { color: #ffd9b8; background: rgba(255,255,255,.08); }
 .s3-kicker { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em;
   text-transform: uppercase; color: #4d7fb3; margin-bottom: .3rem; }
+.s3-kicker code { background: none; padding: 0; color: inherit; font-size: .8rem; letter-spacing: 0; text-transform: none; }
 .s3-card.is-dark .s3-kicker { color: #a9c9ea; }
-.s3-num { display: inline-flex; align-items: center; justify-content: center; width: 1.7rem; height: 1.7rem;
-  border-radius: 50%; background: #6a9bcc; color: #fff; font-weight: 700; font-size: .85rem;
-  margin-right: .45rem; vertical-align: middle; }
-.s3-steps .s3-card { text-align: center; }
-.s3-steps .s3-num { margin: 0 auto .35rem; display: flex; }
-.s3-route .s3-card { border-top: 4px solid #6a9bcc; transition: transform .15s, box-shadow .15s; }
-.s3-route .s3-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(31,59,87,.12); }
+.s3-num { display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #34689e; color: #fff;
+  font-weight: 700; font-size: .85rem; margin-right: .45rem; vertical-align: middle; }
+.s3-muted { color: #6b7785; font-size: .88rem; }
+.s3-card.is-dark .s3-muted { color: #b9cde2; }
+main code { hyphens: none; }   /* no partir nombres de variables con guion */
+/* Ruta de la sesión */
+.s3-route { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.s3-route .s3-card { border-top: 4px solid #6a9bcc; font-size: .93rem; }
 .s3-route a { text-decoration: none; }
-.s3-big { display: block; font-size: 2rem; font-weight: 700; line-height: 1.1; color: #1f3b57; margin: .15rem 0 .25rem; }
-.s3-card.is-dark .s3-big { color: #fff; }
-.s3-stat p { font-size: .88rem; color: #52606d; }
+.s3-route .s3-num { display: flex; margin-bottom: .45rem; }
+/* Títulos de bloque (1 a 4) */
+h4.s3-stage { display: flex; align-items: center; font-size: 1.4rem; font-weight: 700; color: #1f3b57;
+  margin: 2.8rem 0 1rem; padding-bottom: .5rem; border-bottom: 2px solid #e1e7ef; }
+h4.s3-stage .s3-num { width: 2.1rem; height: 2.1rem; font-size: 1rem; margin-right: .65rem; }
+/* Regla + cifra de cada indicador */
+.s3-rule { grid-template-columns: minmax(0, 2.4fr) minmax(140px, 1fr); }
+.s3-stat { display: flex; flex-direction: column; justify-content: center; }
+.s3-stat p, .s3-stat .s3-kicker { text-align: center; }
+.s3-stat p { font-size: .9rem; color: #52606d; }
 .s3-card.is-dark.s3-stat p { color: #dbe7f3; }
-h4.s3-stage { background: #1f3b57; color: #fff; padding: .65rem 1rem; border-radius: .55rem;
-  margin-top: 2.6rem; margin-bottom: 1rem; }
-h4.s3-stage .anchorjs-link { color: #a9c9ea !important; }
-.s3-task { background: #fff8ef; border-left: 4px solid #d9822b; padding: .6rem .85rem; border-radius: .35rem; margin-top: .6rem; }
-.s3-task p { margin: 0; text-align: left; }
-.s3-bars { margin: .6rem 0 1rem; }
-.s3-bar { display: grid; grid-template-columns: 9.5rem 1fr 3.6rem; align-items: center; gap: .6rem; margin: .35rem 0; font-size: .92rem; }
-.s3-bar .track { background: #edf1f6; border-radius: .3rem; height: .95rem; overflow: hidden; }
-.s3-bar .fill { height: 100%; background: #6a9bcc; border-radius: .3rem; }
-.s3-bar .fill.hi { background: #d9822b; }
-.s3-bar b { text-align: right; }
-.s3-tabs > .nav-tabs .nav-link { font-size: .88rem; padding: .4rem .75rem; }
-.course-materials p { text-align: left; }
-.s3-scroll { overflow-x: auto; }
-main table td code { overflow-wrap: anywhere; white-space: normal; }
-.s3-scroll table { min-width: 520px; }
-.csl-entry, .csl-entry a { overflow-wrap: anywhere; }  /* URLs largas en Referencias (móvil) */
-.s3-route, .s3-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
-.s3-route .s3-card, .s3-steps .s3-card { padding: .75rem .8rem; font-size: .92rem; }
+.s3-big { display: block; font-size: 2.1rem; font-weight: 700; line-height: 1.1; color: #1f3b57; }
+.s3-card.is-dark .s3-big { color: #fff; }
+/* Cinco pasos de Alkire-Foster */
+.s3-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; }
+.s3-steps .s3-card { padding: .7rem .5rem; font-size: .88rem; }
 .s3-steps .s3-card p { text-align: center; }
-h5.s3-sub { font-size: 1.15rem; font-weight: 700; color: #1f3b57; margin-top: 1.9rem; margin-bottom: .7rem;
-  padding-bottom: .35rem; border-bottom: 2px solid #e1e7ef; }
-.s3-task p { hyphens: manual; }
+.s3-tabs > .nav-tabs .nav-link { font-size: .88rem; padding: .4rem .75rem; }
+/* Gráficos */
+.s3-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .85rem; color: #52606d; margin: .5rem 0; }
+.s3-legend .sw { display: inline-block; width: .8rem; height: .8rem; border-radius: .2rem; margin-right: .35rem; vertical-align: -1px; }
+.s3-legend .sw.mpm, .s3-track i.mpm { background: #c3ccd6; }
+.s3-legend .sw.plus, .s3-track i.plus { background: #34689e; }
+.s3-pair { margin: .4rem 0 1.25rem; }
+.s3-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 6.8rem; align-items: center; gap: .7rem;
+  margin: .55rem 0; font-size: .92rem; }
+.s3-track { display: flex; flex-direction: column; gap: 3px; }
+.s3-track i { display: block; height: .6rem; border-radius: .2rem; }
+.s3-val { text-align: right; white-space: nowrap; color: #6b7785; font-variant-numeric: tabular-nums; }
+.s3-val b { color: #1f3b57; }
+.s3-stack { margin: .6rem 0 1rem; }
+.s3-bar100 { display: flex; height: 2rem; border-radius: .45rem; overflow: hidden; }
+.s3-bar100 i { display: flex; align-items: center; justify-content: center; color: #fff; font-style: normal;
+  font-weight: 700; font-size: .85rem; border-right: 2px solid #fff; }
+.s3-bar100 i:last-child { border-right: 0; }
+.s3-formulas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+.s3-formulas .s3-card { text-align: center; padding: .7rem .5rem; }
+.s3-formulas .s3-card p { text-align: center; }
+.s3-scroll { overflow-x: auto; }
+.s3-scroll table { min-width: 560px; }
+.s3-scroll td { white-space: nowrap; }
+.s3-bridge code { overflow-wrap: normal; word-break: normal; }
+.s3-card.is-dark code { background: rgba(255,255,255,.14); color: #ffe2b3; }
+.s3-tabs .tab-pane > .s3-card { margin: .25rem 0 .9rem; }
+/* Barras con línea de referencia (M0 por grupo) */
+.s3-hb { margin: .4rem 0 1rem; }
+.s3-hb .s3-row { grid-template-columns: 9.5rem minmax(0, 1fr) 4.2rem; margin: .4rem 0; }
+.s3-hb-group { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: #4d7fb3; margin: .9rem 0 .2rem; }
+.s3-t1 { position: relative; background: #edf1f6; height: .8rem; border-radius: .25rem; }
+.s3-t1 i { display: block; height: 100%; border-radius: .25rem; background: #34689e; }
+.s3-t1 i.hi { background: #c05f3f; }
+.s3-t1::after { content: ""; position: absolute; left: var(--ref); top: -4px; bottom: -4px;
+  border-left: 2px dashed #1f3b57; }
 @media (max-width: 768px) {
-  .s3-route, .s3-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s3-route, .s3-steps, .s3-formulas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 576px) {
-  .s3-grid.s3-rule { grid-template-columns: 1fr; }
-  .s3-bar { grid-template-columns: 6.8rem 1fr 3.2rem; font-size: .85rem; }
+  .s3-rule { grid-template-columns: 1fr; }
+  .s3-row { grid-template-columns: 6.6rem minmax(0, 1fr) 5.6rem; gap: .5rem; font-size: .82rem; }
+  h4.s3-stage { font-size: 1.25rem; }
+  .s3-hb .s3-row { grid-template-columns: 6.6rem minmax(0, 1fr) 3.8rem; }
 }
 </style>
 ```
@@ -155,7 +186,7 @@ Al finalizar el curso, las personas participantes podrán:
 |---|---|---|
 | **1** | Dimensiones, variables, indicadores, umbrales y ponderaciones | Conceptual y Técnico (Stata) |
 | **2** | Cálculo del IPM y sus descomposiciones con `mpitb` | Técnico (Stata) |
-| **3** | Construir el MPM+ indicador por indicador: de la pregunta al código y al índice con `mpitb` | Taller (Stata) |
+| **3** | Construir el MPM+ indicador por indicador y calcular el índice con `mpitb` | Taller (Stata) |
 
 : Progresión temática de las tres sesiones {.striped}
 
@@ -178,1115 +209,693 @@ sino en qué lo son [@sen1999development].
 ### Dimensiones, variables e indicadores {.unnumbered}
 
 ::: {.course-materials}
-**Materiales · Sesión 1**  
+**Materiales · Sesión 1**\
 [Presentación (PDF)](files/presentacion_sesion1.pdf){.btn .btn-outline-primary .btn-sm role="button" download="presentacion_sesion1.pdf"}
 [Do-file 0 · Maestro](files/scripts/00_maestro.do){.btn .btn-outline-secondary .btn-sm role="button" download="00_maestro.do"}
 [Do-file 1 · Privaciones (MPM)](files/scripts/01_privaciones_MPM.do){.btn .btn-outline-secondary .btn-sm role="button" download="01_privaciones_MPM.do"}
 :::
 
-**Objetivo:** sentar las bases conceptuales del MPM: qué es una dimensión, cómo se traduce en
-indicadores medibles a partir de las variables de la encuesta. 
-Material complementario: presentación y actividad de esta sesión.
+**Objetivo.** Sentar las bases del MPM: qué son una dimensión, un indicador, una variable, un umbral
+y un peso, y cómo una pregunta de la ENH2 se convierte en Stata en un indicador de privación.
 
-#### De la pobreza monetaria a la multidimensional
+::: {.s3-grid .s3-route}
+::: {.s3-card}
+[1]{.s3-num} **[De lo monetario a lo multidimensional](#s1-p1)**
 
-- La **pobreza multidimensional** identifica *quién* es pobre y *en qué*, captura la **simultaneidad**
-  de privaciones y, por ser descomponible, **orienta la política pública** (agua, educación,
-  vivienda) y facilita el seguimiento de la meta ODS 1.2.
-- El **enfoque monetario** usa una única línea de ingreso o consumo. Es útil, pero no ve privaciones
-  que ocurren *al mismo tiempo* en el mismo hogar, solo pobreza monetaria.
+Por qué medir privaciones simultáneas.
+:::
+::: {.s3-card}
+[2]{.s3-num} **[Conceptos y diseño del MPM](#s1-p2)**
 
+Dimensiones, indicadores, umbrales y pesos.
+:::
+::: {.s3-card}
+[3]{.s3-num} **[Los seis indicadores](#s1-p3)**
 
-#### Conceptos clave (despliegue cada uno)
+Pregunta, regla y código.
+:::
+::: {.s3-card}
+[4]{.s3-num} **[Cierre](#s1-p4)**
 
-::: {.callout-tip collapse="true" title="Dimensión"}
-Un aspecto del bienestar considerado intrínsecamente importante (educación, vivienda, ingreso). El
-MPM de Guinea Ecuatorial trabaja con **tres dimensiones**:
-
-1. Educación
-2. Acceso a infraestructura básica
-3. Pobreza monetaria
+Buenas prácticas, ejercicios y recursos.
+:::
 :::
 
-::: {.callout-tip collapse="true" title="Indicador"}
-La medida concreta y observable dentro de una dimensión. Una dimensión puede tener uno o varios
-indicadores. Aquí, **educación** tiene dos (logro y matrícula), **infraestructura** tiene tres
-(electricidad, saneamiento y agua) y la dimensión **monetaria** tiene uno (gasto per cápita): seis
-indicadores en total.
+#### [1]{.s3-num} De lo monetario a lo multidimensional {#s1-p1 .s3-stage}
+
+::: {.s3-grid .cols-2}
+::: {.s3-card}
+[Enfoque monetario]{.s3-kicker}
+
+Usa una sola línea de ingreso o consumo. Es útil, pero no ve las privaciones que ocurren **al mismo
+tiempo** en un mismo hogar.
+:::
+::: {.s3-card .is-accent}
+[Enfoque multidimensional]{.s3-kicker}
+
+Identifica **quién** es pobre y **en qué**, capta la **simultaneidad** de privaciones y, por ser
+descomponible, **orienta la política pública** y el seguimiento de la meta ODS 1.2.
+:::
 :::
 
-::: {.callout-tip collapse="true" title="Variable"}
-Las preguntas de la encuesta son las variables a partir de las cuales se construyen los indicadores (por ejemplo,
-`q3_05_grado` para el grado educativo, `q1_03_edad` para la edad).
+#### [2]{.s3-num} Conceptos y diseño del MPM {#s1-p2 .s3-stage}
+
+::: {.s3-grid .s3-steps}
+::: {.s3-card}
+[Dimensión]{.s3-kicker}
+Un aspecto del bienestar valioso en sí mismo.
+
+*Ej.: educación.*
+:::
+::: {.s3-card}
+[Indicador]{.s3-kicker}
+La medida observable dentro de una dimensión.
+
+*Ej.: logro educativo.*
+:::
+::: {.s3-card}
+[Variable]{.s3-kicker}
+La pregunta de la encuesta que alimenta el indicador.
+
+*Ej.: `q3_05_grado`.*
+:::
+::: {.s3-card}
+[Umbral]{.s3-kicker}
+El mínimo que separa al hogar privado del no privado.
+
+*Ej.: primaria completa.*
+:::
+::: {.s3-card}
+[Peso]{.s3-kicker}
+La importancia de cada indicador; los pesos suman 1.
+
+*Ej.: 1/6.*
+:::
 :::
 
+El insumo es la Segunda Encuesta Nacional de Hogares (ENH2) del INEGE [@inege2023enh2]. Con ella, el
+MPM de Guinea Ecuatorial combina **tres dimensiones con el mismo peso (1/3)**, repartido a partes
+iguales entre sus indicadores [@worldbank2025pea]:
 
+| Dimensión | Indicador | El hogar está privado si… | Peso |
+|---|---|---|---|
+| Educación | Logro educativo | ningún miembro de 15 años o más completó la primaria | 1/6 |
+| Educación | Matrícula escolar | algún niño de 7 a 14 años no asiste a la escuela | 1/6 |
+| Infraestructura | Electricidad | no tiene electricidad para el alumbrado | 1/9 |
+| Infraestructura | Saneamiento | el baño no es mejorado o se comparte con otros hogares | 1/9 |
+| Infraestructura | Agua | la fuente de agua no es mejorada | 1/9 |
+| Monetaria | Pobreza monetaria | el gasto per cápita es menor a 3,00 USD al día (PPA 2021) | 1/3 |
 
-#### Dada la Segunda Encuesta Nacional de Hogares (ENH2)
-El insumo es la ENH2 del Instituto Nacional de Estadística de Guinea Ecuatorial (INEGE)
-[@inege2023enh2]. Sus módulos alimentan directamente cada dimensión y sus indicadores.
+: Diseño del MPM de Guinea Ecuatorial {.striped .hover}
 
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-bookmarks'></i> El IPM Global (OPHI-PNUD)"}
-El IPM Global 2025 cubre 109 países [@alkire2025globalmpi]. Usa tres dimensiones con peso $1/3$ cada
-una, y reparte ese peso a partes iguales entre los indicadores de cada dimensión.
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-globe2'></i> El IPM Global de OPHI-PNUD y por qué no se calcula con la ENH2"}
+El IPM Global 2025 cubre 109 países con tres dimensiones de peso $1/3$ (salud, educación y nivel de
+vida), repartido a partes iguales entre sus indicadores [@alkire2025globalmpi].
 
 ![Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y ponderaciones.](files/estructura_ipm_global.svg){#fig-estructura-global fig-align="center" width="95%" fig-alt="Infográfico con las tres dimensiones del IPM Global (salud, educación y nivel de vida), sus indicadores y pesos."}
+
+Su dimensión de salud exige **nutrición** (talla y peso medidos a los miembros del hogar) y
+**mortalidad infantil** (historia de fecundidad). La ENH2 no tiene ninguno de los dos: su sección de
+salud solo registra enfermedades autorreportadas en los últimos 30 días. Por eso el curso trabaja con
+el MPM de tres dimensiones, que sí es viable con la ENH2.
 :::
 
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-bookmarks'></i> Medida de Pobreza Multidimensional (MPM Banco Mundial)"}
+#### [3]{.s3-num} Los seis indicadores en Stata {#s1-p3 .s3-stage}
 
-Las tres dimensiones del MPM Banco Mundial, teniendo en cuenta los módulos de la encuesta y su correspondencia con las dimensiones
+Cada pestaña muestra la regla, las preguntas del cuestionario que la alimentan y extractos del
+código de `01_privaciones_MPM.do`. Algunas variables base (`asistencia_escolar`, `electricity`, `imp_san_rec`,
+`imp_wat_rec`, `pcexp_ppp`) llegan construidas desde la limpieza de la base; el do-file documenta cómo
+se obtienen.
 
-![Estructura del MPM de Guinea Ecuatorial: dimensiones, indicadores, pesos y umbrales de privación.](files/estructura_ipm_sesion1.svg){#fig-estructura-mpm fig-align="center" width="95%" fig-alt="Infográfico con las tres dimensiones del MPM (educación, infraestructura y monetaria), sus indicadores, pesos y umbrales de privación."}
+::: {.panel-tabset .s3-tabs}
+
+##### Logro educativo
+
+::: {.s3-card .is-accent}
+[MPM · privado si…]{.s3-kicker}
+
+Ningún miembro de **15 años o más** (edad del 9.º grado si se empieza primaria a los 7) completó la
+**primaria** (`educat7 >= 3`).
 :::
 
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-bookmarks'></i> Diseño del MPM"}
+**Preguntas:** 3.04 `q3_04_escuela` (¿asistió alguna vez?) y 3.05 `q3_05_grado` (grado más alto) →
+`educat7` → `dep_educ_com`
 
-| Dimensión | Indicador | Variable base | Umbral de privación (hogar privado si…) | Peso |
-|---|---|---|---|---|
-| Educación | Logro educativo | `educat7`, `q1_03_edad` | ningún adulto (edad ≥ 15) ha completado primaria | 1/6 |
-| Educación | Matrícula escolar | `asistencia_escolar`, `q1_03_edad` | al menos un niño (7–14) no está matriculado | 1/6 |
-| Infraestructura | Electricidad | `electricity` | el hogar no tiene acceso a electricidad | 1/9 |
-| Infraestructura | Saneamiento | `imp_san_rec` | el hogar no tiene saneamiento mejorado | 1/9 |
-| Infraestructura | Agua | `imp_wat_rec` | el hogar no tiene agua potable mejorada | 1/9 |
-| Monetaria | Pobreza monetaria | `pcexp_ppp` | gasto per cápita bajo la línea (PPA 2021) | 1/3 |
-
-:::
-
-
-#### De la variable al indicador: construcción en Stata (despliegue cada indicador)
-
-Extractos reales de `01_privaciones_MPM.do` (variante estándar MPM). Cada indicador es una decisión
-de medición explícita y reproducible.
-
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-alt'></i> Logro educativo"}
-Un hogar está privado si **ningún adulto** (en edad de haber alcanzado el grado 9) ha completado al
-menos la educación primaria.
-
-En Guinea Ecuatorial la primaria comienza a los 7 años, por lo que a los 15 años debería estar
-completo el 9º grado:
-
-1. **Adulto**: persona con edad ≥ `$eduage` años.
-2. **Nivel educativo requerido**: primaria completa (Grado 9 = ESBA 3, es decir `educat7 >= 3`).
-
-**El cuestionario:** pregunta, respuestas y efecto sobre el logro educativo.
-
-**(3.04)** ¿[Nombre] ha asistido alguna vez a la escuela? (`q3_04_escuela`)
-
-| Respuesta | Efecto |
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver respuestas y código"}
+| Grado alcanzado (3.05) | `educat7` |
 |---|---|
-| 1 = Sí | Pasa a mirar el grado alcanzado (3.05) |
-| 2 = No, tiene 20 años o menos | Nunca estudió → `educat7 = 1` "Ninguno" |
-| 3 = No, es mayor de 20 años | Nunca estudió → `educat7 = 1` "Ninguno" |
+| 0 Ninguno, 1 Preescolar, o nunca asistió (3.04) | 1 Ninguno |
+| 2–6 Grados 1 a 5 | 2 Primaria incompleta |
+| 7 Grado 6 | 3 Primaria completa |
+| 8–12 y 14 ESBA 1–4, Bach 1, FP básica | 4 Secundaria incompleta |
+| 13 y 15 Bach 2, FP avanzada | 5 Secundaria completa |
+| 17 Diplomado no universitario | 6 Post-secundaria no universitaria |
+| 16, 18 y 19 Universidad (no egresado), graduado, posgrado | 7 Universidad |
 
-**(3.05)** ¿Cuál es el grado educativo más alto que alcanzó? (`q3_05_grado`, 0–19)
-
-| Grado alcanzado | `educat7` resultante |
-|---|---|
-| 0 Ninguno, 1 Preescolar | 1 — Ninguno |
-| 2 Grado1, 3 Grado2, 4 Grado3, 5 Grado4, 6 Grado5 | 2 — Primaria incompleta |
-| 7 Grado6 | 3 — Primaria completa |
-| 8 ESBA1, 9 ESBA2, 10 ESBA3, 11 ESBA4, 12 Bach1, 14 FormTecBásica | 4 — Secundaria incompleta |
-| 13 Bach2, 15 FormTecAvanzada | 5 — Secundaria completa |
-| 17 Diplomado No universitario | 6 — Post-secundaria no universitaria |
-| 16 FormUniv (no egresado), 18 Graduado Universitario, 19 Postgrado | 7 — Universidad (finalizada o no) |
-
-**Cómo se desarrolla — paso a paso:**
-
-1. **Fija los umbrales.** Edad de "adulto" (`$eduage = 15`) y nivel mínimo exigido (primaria completa).
-2. **Construye `educat7`.** Resume el mayor nivel alcanzado en 7 categorías a partir de las preguntas 3.04 y 3.05.
-3. **Marca a cada adulto que cumple.** `temp2 = 1` en cada persona de 15+ años con al menos primaria completa (`educat7 >= 3`).
-4. **Resume de personas a hogar.** Suma esas marcas por hogar (`bys hhid: egen ... = sum()`): número de adultos que alcanzan el nivel.
-5. **Decide la privación.** El hogar es privado (`dep_educ_com = 1`) solo si ese conteo es 0, es decir, si ningún adulto llegó a primaria completa.
-
-*Código (tal como está en `01_privaciones_MPM.do`):*
+: De la pregunta 3.05 a `educat7` {.striped}
 
 ```stata
-global lbage  7
-global eduage 15
+global eduage 15     // Edad mínima para considerar "adulto" en educación
 
-gen educat7 = .
-replace educat7 = 1 if (inlist(q3_04_escuela, "No y tiene 20 años o menos de edad", "No y es mayor de 20 años") | q3_04_escuela == "")
-replace educat7 = 1 if inlist(q3_05_grado, 0, 1)
-replace educat7 = 2 if inlist(q3_05_grado, 2, 3, 4, 5, 6)
-replace educat7 = 3 if inlist(q3_05_grado, 7)
-replace educat7 = 4 if inlist(q3_05_grado, 8, 9, 10, 11, 12, 14)
-replace educat7 = 5 if inlist(q3_05_grado, 13, 15)
-replace educat7 = 6 if inlist(q3_05_grado, 17)
-replace educat7 = 7 if inlist(q3_05_grado, 16, 18, 19)
-label define educat7                          ///
-    1 "Ninguno"                                ///
-    2 "Primaria incompleta"                    ///
-    3 "Primaria completa"                      ///
-    4 "Secundaria incompleta"                  ///
-    5 "Secundaria completa"                    ///
-    6 "Post-secundaria pero no universidad"    ///
-    7 "Universidad (finalizada o no)"
-label val educat7 educat7
-label var educat7 "Mayor nivel educación alcanzado (7 categorias)"
+// Paso 1 · mayor nivel alcanzado en 7 categorías (3.04 y 3.05 -> educat7)
+gen educat7=.
+replace educat7 = 1 if (inlist(q3_04_escuela,"No y tiene 20 años o menos de edad","No y es mayor de 20 años") | q3_04_escuela=="")
+replace educat7 = 1 if inlist(q3_05_grado,0,1)
+replace educat7 = 2 if inlist(q3_05_grado,2,3,4,5,6)
+replace educat7 = 3 if inlist(q3_05_grado,7)
+replace educat7 = 4 if inlist(q3_05_grado,8,9,10,11,12,14)
+replace educat7 = 5 if inlist(q3_05_grado,13,15)
+replace educat7 = 6 if inlist(q3_05_grado,17)
+replace educat7 = 7 if inlist(q3_05_grado,16,18,19)
 
-gen temp2 = 1 if q1_03_edad >= $eduage & q1_03_edad ~= . & educat7 >= 3 & educat7 ~= .
+// Paso 2 · adultos de 15+ con primaria completa, contados por hogar
+gen temp2 = 1 if q1_03_edad>=$eduage & q1_03_edad~=. & educat7>=3 & educat7~=.
 bys hhid: egen temp3 = sum(temp2)
+
+// Paso 3 · privado si ningún adulto cumple
 gen dep_educ_com = 0
-replace dep_educ_com = 1 if temp3 == 0
-la var dep_educ_com "MPM: Privado si el hogar NO tiene adultos $eduage+ con primaria completa"
+replace dep_educ_com = 1 if temp3==0
 ```
 :::
 
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-alt'></i> Matrícula escolar"}
-Un hogar está privado si tiene **al menos un niño en edad escolar (7 a 14 años) que no asiste** a la
-escuela.
+##### Matrícula escolar
 
-**El cuestionario:** pregunta, respuestas y efecto sobre la matrícula escolar.
+::: {.s3-card .is-accent}
+[MPM · privado si…]{.s3-kicker}
 
-**(3.08)** ¿Asiste o asistió [Nombre] a una escuela o institución educativa durante el año escolar
-2021-2022? (`q3_08_asistio`)
+Algún niño o niña de **7 a 14 años** no asiste a la escuela (curso 2021–2022). Un hogar sin niños de
+esa edad no está privado.
+:::
 
-| Respuesta | Efecto |
-|---|---|
-| Sí | Matriculado |
-| No | No matriculado |
+**Pregunta:** 3.08 `q3_08_asistio` → `asistencia_escolar` → `dep_educ_enr`
 
-**Cómo se desarrolla — paso a paso:**
-
-1. **Fija el rango de edad escolar.** De `$lbage = 7` a `$ubage = 14` años.
-2. **Construye la asistencia.** `asistencia_escolar = 1` si el niño asistió en 2021/2022 (pregunta 3.08), 0 si no.
-3. **Delimita el universo y cuéntalo por hogar.** Marca a los niños de 7–14 y suma por hogar (`cant_edadescolar`), para distinguir el hogar *sin* niños del hogar *con* niños todos matriculados.
-4. **Marca a cada niño no matriculado.** En edad escolar y que no asiste; deja `missing` a quien está fuera del rango.
-5. **Resume por hogar.** Suma los no matriculados por hogar (`cant_no_matriculados`).
-6. **Decide la privación.** Privado si hay al menos uno (`cant_no_matriculados > 0`); y `0` si el hogar no tiene niños en edad escolar (el indicador no le aplica).
-
-*Código (tal como está en `01_privaciones_MPM.do`):*
-
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver código"}
 ```stata
-global lbage 7
-global ubage 14
+global lbage 7       // Edad de inicio de primaria
+global ubage 14      // Se considera hasta 8vo grado (ESBA 2) como edad escolar
+// asistencia_escolar viene de la limpieza: gen asistencia_escolar = (q3_08_asistio=="Sí")
 
-gen asistencia_escolar = (q3_08_asistio == "Sí")
-label var asistencia_escolar "Asistió a institución educativa 2021/2022"
-
-gen edad_escolar = (q1_03_edad >= $lbage & q1_03_edad <= $ubage)
+// Paso 1 · universo: niños y niñas de 7 a 14 años
+gen edad_escolar = (q1_03_edad>=$lbage & q1_03_edad<=$ubage)
 bys hhid: egen cant_edadescolar = sum(edad_escolar)
 
-gen no_matriculado = (q1_03_edad >= $lbage & q1_03_edad <= $ubage & asistencia_escolar != 1)
-replace no_matriculado = . if q1_03_edad < $lbage | q1_03_edad > $ubage
+// Paso 2 · niños de 7-14 que no asisten, contados por hogar
+gen no_matriculado = (q1_03_edad>=$lbage & q1_03_edad<=$ubage & asistencia_escolar!=1)
+replace no_matriculado=. if q1_03_edad<$lbage | q1_03_edad>$ubage
 bys hhid: egen cant_no_matriculados = sum(no_matriculado)
 
+// Paso 3 · basta un niño; hogar sin niños de 7-14 años -> no privado
 gen dep_educ_enr = 0
-replace dep_educ_enr = 1 if cant_no_matriculados > 0
-replace dep_educ_enr = 0 if cant_edadescolar == 0
-
-drop edad_escolar no_matriculado cant_no_matriculados cant_edadescolar
-la var dep_educ_enr "MPM: Privado si el hogar tiene al menos un niño/a en edad escolar no matriculado"
+replace dep_educ_enr = 1 if cant_no_matriculados>0
+replace dep_educ_enr = 0 if cant_edadescolar==0
 ```
 :::
 
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-alt'></i> Electricidad"}
-El hogar está privado si carece del acceso a electricidad.
+##### Electricidad
 
-**El cuestionario:** pregunta, respuestas y efecto sobre el acceso a electricidad.
+::: {.s3-card .is-accent}
+[MPM · privado si…]{.s3-kicker}
 
-**(2.31)** ¿Cuál es la principal fuente de energía que se utiliza en este hogar para el alumbrado?
-(`q2_31_energiaLuz`)
+El hogar **no tiene electricidad** como fuente principal de alumbrado.
 
-| Fuente de energía | Clasificación |
-|---|---|
-| 1 = Electricidad de la red pública | Mejorado |
-| 2 = Placa solar | Mejorado |
-| 3 = Generador (gasolina) | Mejorado |
-| 4 = Generador (gasoil) | Mejorado |
-| 5 = Petróleo/Keroseno | No mejorado |
-| 6 = Gas (lámpara) | No mejorado |
-| 7 = Batería/Pila | No mejorado |
-| 8 = Vela | No mejorado |
-| 9 = Leña | No mejorado |
-| 10 = Otro | No mejorado |
-
-**Cómo se desarrolla — paso a paso:**
-
-1. **Construye el acceso.** Recodifica la fuente de alumbrado (2.31): las opciones 1 a 4 (red pública, placa solar, generador) cuentan como electricidad (`electricity = 1`); el resto, no (`electricity = 0`).
-2. **Decide la privación.** El hogar es privado (`dep_infra_elec = 1`) si no tiene acceso a electricidad (`electricity == 0`). Como el alumbrado se pregunta una sola vez por vivienda, el dato ya está a nivel de hogar y no hace falta agregar.
-
-*Código (tal como está en `01_privaciones_MPM.do`):*
-
-```stata
-recode q2_31_energiaLuz (1/4=1 "Improved electricity") (nonmissing=0 "Not improved electricity"), gen(electricity)
-label var electricity "Hogar con acceso a electricidad (mejorado). Recodificado de 2.31 (q2_31_energiaLuz)"
-
-gen dep_infra_elec = (electricity == 0) if electricity ~= .
-la var dep_infra_elec "MPM: Privado si el hogar no tiene acceso a electricidad"
-```
+[Cuentan como electricidad: 1 red pública, 2 placa solar, 3–4 generador. No cuentan: petróleo o
+queroseno, gas, batería, vela, leña u otro.]{.s3-muted}
 :::
 
+**Pregunta:** 2.31 `q2_31_energiaLuz` → `electricity` → `dep_infra_elec`
 
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-alt'></i> Saneamiento mejorado"}
-
-El hogar está privado si carece de acceso a saneamiento mejorado. A diferencia de electricidad, aquí la ENH2 encadena varias preguntas —sobre el tipo de instalación, su conexión y si es de uso exclusivo— que hay que combinar siguiendo la definición estándar internacional (JMP/OMS-UNICEF, la misma que usa el GMD del Banco Mundial): el hogar accede a saneamiento mejorado si su instalación separa higiénicamente las excretas Y es de uso exclusivo del hogar; basta con fallar una de las dos condiciones para quedar clasificado como "no mejorado".
-
-Las preguntas que permiten reconstruir esa definición:
-
-**El cuestionario:** pregunta, respuestas y efecto sobre el saneamiento mejorado.
-
-**(2.28)** ¿Qué tipo de aseo/baño utiliza principalmente este hogar? (`q2_28_aseo`)
-
-| Respuesta | Efecto |
-|---|---|
-| 1 = W.C. / inodoro | Candidato a mejorado → depende de 2.28B/2.28C |
-| 2 = Letrina | Siempre mejorado, no depende de 2.28D/2.28E |
-| 3 = Hoyo áspero / agujero abierto | No mejorado |
-| 4 = Baño público | No mejorado |
-| 5 = Sin baño (en la naturaleza) | No mejorado |
-| 6 = Otro | No mejorado |
-
-**(2.28A)** ¿El WC/inodoro está dentro o fuera de la vivienda? (`q2_28A_intext`) — solo descriptiva,
-no decide mejorado/no mejorado. Se pregunta solo a quienes respondieron 1 = W.C. en 2.28.
-
-| Respuesta |
-|---|
-| 1 = Interior |
-| 2 = Exterior |
-
-**(2.28B)** El WC/inodoro ¿está conectado a fuente de agua para descarga? (`q2_28B_fuente`)
-
-| Respuesta | Efecto |
-|---|---|
-| 1 = Sí | Junto con `q2_28_aseo == 1` → Mejorado |
-| 2 = No | Pasa a mirar 2.28C |
-
-**(2.28C)** El WC/inodoro ¿está conectado a…? (`q2_28C_conectado`) — solo si 2.28B = No
-
-| Respuesta | Efecto |
-|---|---|
-| 1 = Sistema de alcantarillado | Mejorado |
-| 2 = Conectado a tubería que va al río/mar | Mejorado |
-| 3 = Conectado a pozo ciego | Mejorado |
-
-Sin responder o fuera de estos códigos, queda missing.
-
-**(2.28D)** La Letrina ¿está conectada a fuente de agua para descarga? (`q2_28D_fuente`)
-**(2.28E)** La Letrina ¿está conectada a…? (`q2_28E_conectado`)
-
-Existen en el cuestionario pero **no** se usan para clasificar la Letrina como mejorada o no
-(ver PASO 2 más abajo: toda Letrina entra igual).
-
-**(2.29)** ¿El baño es de uso exclusivo del hogar o compartido? (`q2_29_aseoExclusivo`)
-
-| Respuesta | Efecto |
-|---|---|
-| 1 = Exclusivo del hogar | Mantiene el resultado de 2.28 |
-| 2 = Compartido con otro hogar | Fuerza a no mejorado, sin importar 2.28 |
-| 3 = Compartido con varios hogares | Fuerza a no mejorado |
-| 4 = Otro | Fuerza a no mejorado |
-
-**Cómo se desarrolla — paso a paso:**
-
-1. **Examen de uso (2.29).** Construye `toiletshared`: 1 si el baño se comparte, 0 si es exclusivo del hogar.
-2. **Examen de tecnología (2.28 + 2.28B/2.28C).** Clasifica el tipo de baño en 14 categorías (`toilet14`): el W.C. según cómo descarga, la letrina siempre entra, y hoyo/público/sin baño/otro quedan aparte.
-3. **Colapsa a 6 categorías** (`toilet6`) siguiendo el estándar GMD.
-4. **Combina los dos exámenes en `imp_san_rec`.** Mejorado = tecnología adecuada (`toilet6` 1–4); pero si el baño se comparte (`toiletshared == 1`), se fuerza a **no mejorado** aunque la tecnología sea buena.
-5. **Decide la privación.** Privado (`dep_infra_imps = 1`) si `imp_san_rec == 0`.
-
-*Código (tal como está en `01_privaciones_MPM.do`):*
-
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver código"}
 ```stata
+// electricity viene de la limpieza: gen electricity = (inlist(q2_31_energiaLuz,1,2,3,4))
+gen dep_infra_elec = (electricity==0) if electricity~=.
+```
+
+El alumbrado se pregunta una vez por vivienda, así que el dato ya está a nivel de hogar.
+:::
+
+##### Saneamiento
+
+::: {.s3-card .is-accent}
+[MPM · privado si…]{.s3-kicker}
+
+El baño **no es de tecnología mejorada** **o** se **comparte** con otros hogares (estándar JMP de
+OMS-UNICEF): basta con fallar uno de los dos criterios.
+
+[Tecnología mejorada: W.C. con descarga de agua o conectado a alcantarillado, río/mar o pozo ciego, y
+letrina. No mejorada: hoyo abierto, baño público, sin baño u otro.]{.s3-muted}
+:::
+
+**Preguntas:** 2.28 tipo de baño, 2.28B–C conexión del W.C. y 2.29 uso exclusivo → `imp_san_rec` →
+`dep_infra_imps`
+
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver código"}
+```stata
+// imp_san_rec viene de la limpieza; así se construye:
 recode q2_29_aseoExclusivo (2/4 = 1) (nonmissing = 0), gen(toiletshared)
-label define toilet_exclusivo 1 "Toilet shared" 0 "Toilet exclusive"
-label val toiletshared toilet_exclusivo
-label var toiletshared "Baño compartido (1) vs exclusivo (0), recodificado de 2.29"
-
 gen toilet14 = .
-replace toilet14 = 1  if q2_28_aseo == 1 & q2_28B_fuente == 1
-replace toilet14 = 2  if q2_28_aseo == 1 & q2_28B_fuente == 2 & inlist(q2_28C_conectado, 1, 2)
-replace toilet14 = 3  if q2_28_aseo == 1 & q2_28B_fuente == 2 & q2_28C_conectado == 3
-replace toilet14 = 5  if q2_28_aseo == 2
-replace toilet14 = 10 if q2_28_aseo == 3
-replace toilet14 = 8  if q2_28_aseo == 4
-replace toilet14 = 13 if q2_28_aseo == 5
-replace toilet14 = 14 if q2_28_aseo == 6
-label var toilet14 "Tipo de baño, 14 categorías (recodificado de 2.28/2.28B/2.28C)"
-
+replace toilet14 = 1  if q2_28_aseo==1 & q2_28B_fuente==1                                   // WC conectado a agua
+replace toilet14 = 2  if q2_28_aseo==1 & q2_28B_fuente==2 & inlist(q2_28C_conectado,1,2)    // WC sin agua -> alcantarillado o río/mar
+replace toilet14 = 3  if q2_28_aseo==1 & q2_28B_fuente==2 & q2_28C_conectado==3             // WC sin agua -> pozo ciego
+replace toilet14 = 5  if q2_28_aseo==2                                                      // Letrina
+replace toilet14 = 10 if q2_28_aseo==3                                                      // Hoyo áspero
+replace toilet14 = 8  if q2_28_aseo==4                                                      // Baño público
+replace toilet14 = 13 if q2_28_aseo==5                                                      // Sin baño
+replace toilet14 = 14 if q2_28_aseo==6                                                      // Otro
 recode toilet14 (1/3=1) (5=2) (7=3) (6=4) (13=5) (else=9), gen(toilet6)
-replace toilet6 = . if toilet14 == .
-label var toilet6 "Tipo de baño, 6 categorías (recodificado de toilet14, siguiendo GMD)"
-
+replace toilet6=. if toilet14==.
 recode toilet6 (1/4=1 "Improved sanitation") (nonmissing=0 "Not improved sanitation"), gen(imp_san_rec)
-replace imp_san_rec = 0 if toiletshared == 1
-label var imp_san_rec "Hogar con acceso a saneamiento mejorado (tecnología adecuada Y uso exclusivo)"
+replace imp_san_rec = 0 if toiletshared==1   // aunque la tecnología sea buena, si se comparte -> No mejorado
 
-gen dep_infra_imps = (imp_san_rec == 0) if imp_san_rec ~= .
-la var dep_infra_imps "MPM: Privado si el hogar no tiene acceso a saneamiento mejorado"
+// Privación
+gen dep_infra_imps = (imp_san_rec==0) if imp_san_rec~=.
 ```
 :::
 
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-alt'></i> Agua mejorada"}
-El hogar está privado si carece del acceso a agua mejorada.
+##### Agua mejorada
 
-**El cuestionario:** pregunta, respuestas y efecto sobre "mejorado".
+::: {.s3-card .is-accent}
+[MPM · privado si…]{.s3-kicker}
 
-**(2.25)** ¿De dónde obtienen principalmente el agua para todo uso, las personas de este hogar?
-(`q2_25_aguaTomar`)
+La fuente principal de agua **no es mejorada**. El pozo público solo cuenta en zona urbana, y ningún
+pozo cuenta si el hogar trata el agua (se lee como señal de que no la considera segura).
 
-| Fuente de agua | Clasificación |
-|---|---|
-| 1 = Grifo dentro de la vivienda | Mejorado |
-| 2 = Grifo fuera de la vivienda | Mejorado |
-| 3 = Grifo público | Mejorado |
-| 4 = Pozo público | Mejorado, pero ver PASO 2 y 3 (puede bajar a no mejorado) |
-| 5 = Pozo privado | Mejorado, pero ver PASO 3 (puede bajar a no mejorado) |
-| 6 = Río o lago | No mejorado (agua superficial) |
-| 7 = Manantial | No mejorado (el cuestionario no distingue protegido/no protegido) |
-| 8 = Camión cisterna o tonel | No mejorado |
-| 9 = Agua embotellada | No mejorado |
-| 10 = Otra vivienda/empresa/institución | No mejorado |
-| 11 = Otro | No mejorado |
+[Mejoradas: grifo dentro o fuera de la vivienda, grifo público y pozos (con esas salvedades). No
+mejoradas: río o lago, manantial, camión cisterna, agua embotellada, otra vivienda u otro.]{.s3-muted}
+:::
 
-**(2.26)** ¿A qué distancia... y cuánto tiempo tarda para traerlo a casa? Distancia (km) / Tiempo
-(horas) — solo descriptiva, no decide mejorado/no mejorado.
+**Preguntas:** 2.25 `q2_25_aguaTomar`, 2.27 `q2_27_tratamientoAgua` y zona (`rural`) → `imp_wat_rec`
+→ `dep_infra_impw`
 
-**(2.27)** En su casa ¿qué tratamiento le dan principalmente al agua para beber?
-(`q2_27_tratamientoAgua`)
-
-| Respuesta | Efecto |
-|---|---|
-| 1 = Ninguno | Mantiene el resultado de 2.25 (no degrada el pozo) |
-| 2 = La hierven | Degrada el pozo (4 o 5) a no mejorado |
-| 3 = La filtran | Degrada el pozo a no mejorado |
-| 4 = Le ponen lejía o cloro | Degrada el pozo a no mejorado |
-| 5 = Beben agua embotellada | Degrada el pozo a no mejorado |
-| 6 = Otro | Degrada el pozo a no mejorado |
-
-**(rural)** Zona del hogar, ya construida en la limpieza (`cod_CV_CP`: 1 = Urbano, 2 = Rural).
-`rural = 1` si es zona rural, `0` si es urbano. Solo afecta al pozo público (`2.25 == 4`): en zona
-rural **siempre** es no mejorado, sin importar el tratamiento del agua.
-
-**Cómo se desarrolla — paso a paso:**
-
-1. **Fuente en 14 categorías (2.25).** Recodifica la fuente principal a la escala estándar GMD (`water14`).
-2. **Excepción rural del pozo público.** En zona rural (`rural == 1`), el pozo público (`water14 == 4`) baja a "no protegido" (10).
-3. **Excepción por tratamiento.** Si el hogar trata el agua del pozo (público o privado, 2.27 distinto de "Ninguno"), la fuente baja a no mejorada — se lee como señal de que el hogar no la considera potable.
-4. **Agua mejorada (`imp_wat_rec`).** Categorías 1–6 y 8 cuentan como mejoradas; el resto, no.
-5. **Decide la privación.** Privado (`dep_infra_impw = 1`) si `imp_wat_rec == 0`.
-
-*Código (tal como está en `01_privaciones_MPM.do`):*
-
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver código"}
 ```stata
+// imp_wat_rec viene de la limpieza; así se construye:
 recode q2_25_aguaTomar (1=1) (2=2) (3=3) (4=4) (5=5) (6=13) (7=9) (8=12) (9=7) (10=14) (11=14) (nonmissing=0), gen(water14)
-label var water14 "Fuente de agua, 14 categorías (recodificado de 2.25)"
-label define water14 1 "Agua entubada dentro de la vivienda"  ///
-                      2 "Agua entubada al patio/parcela"      ///
-                      3 "Grifo o pilón público"                ///
-                      4 "Pozo entubado o perforado (público)"  ///
-                      5 "Pozo protegido (privado)"              ///
-                      6 "Manantial protegido"                   ///
-                      7 "Agua embotellada"                      ///
-                      8 "Agua de lluvia"                        ///
-                      9 "Manantial no protegido"                ///
-                      10 "Pozo no protegido"                    ///
-                      11 "Carro con tanque/tambor pequeño"      ///
-                      12 "Camión cisterna"                      ///
-                      13 "Agua superficial"                     ///
-                      14 "Otro", replace
-label val water14 water14
-
-replace water14 = 10 if water14 == 4 & rural == 1
-replace water14 = 10 if inlist(q2_25_aguaTomar, 4, 5) & q2_27_tratamientoAgua != "Ninguno"
-
+replace water14 = 10 if water14==4 & rural==1                                             // pozo público rural
+replace water14 = 10 if inlist(q2_25_aguaTomar, 4,5) & q2_27_tratamientoAgua!= "Ninguno"  // pozo con agua tratada
 recode water14 (1/6 8=1 "Access to improve water source") (nonmissing=0 "No access to improve water source"), gen(imp_wat_rec)
-label var imp_wat_rec "Hogar con acceso a fuente de agua mejorada. Recodificada desde water14 siguiendo GMD"
 
-clonevar drinking_water = imp_wat_rec
-label var drinking_water "Hogar con acceso a fuente de agua mejorada. Igual a imp_wat_rec"
-
-gen dep_infra_impw = (imp_wat_rec == 0) if imp_wat_rec ~= .
-la var dep_infra_impw "MPM: Privado si el hogar no tiene acceso a agua potable mejorada"
+// Privación
+gen dep_infra_impw = (imp_wat_rec==0) if imp_wat_rec~=.
 ```
 :::
 
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-alt'></i> Pobreza monetaria"}
-Compara el gasto per cápita en PPA contra la línea internacional de la variante MPM: **3,00 USD por
-persona y día en PPA 2021**, la línea de pobreza del Banco Mundial para países de ingreso bajo,
-actualizada en junio de 2025 [@worldbank2025povertylines]. La Sesión 3 usa una línea más alta (8,30 USD,
-ingreso medio-alto) para la variante MPM+.
+##### Pobreza monetaria
 
-**Cómo se desarrolla — paso a paso:**
+::: {.s3-card .is-accent}
+[MPM · privado si…]{.s3-kicker}
 
-1. **Construye el bienestar per cápita diario en PPA 2021.** Divide el gasto (`pcexp`) por el IPC, por el factor PPA y por 365 días → `welfare_ppp`.
-2. **Decide la privación.** Privado (`dep_poor1 = 1`) si `welfare_ppp < 3` (línea de 3,00 USD del MPM). Es un solo indicador con peso 1/3, así que un hogar bajo la línea alcanza el corte $k$ solo con esta carencia.
+El gasto per cápita es menor a **3,00 USD por persona y día** (PPA 2021), la línea de pobreza extrema
+del Banco Mundial actualizada en junio de 2025 [@worldbank2025povertylines]. Es un solo indicador con
+peso 1/3. La Sesión 3 usa una línea más alta (8,30 USD) para el MPM+.
+:::
 
-*Código (tal como está en `01_privaciones_MPM.do`):*
+**Variable:** `pcexp_ppp` → `dep_poor1`
 
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver código"}
 ```stata
-gen ipc = 1.070633
-gen ppp = 287.6907
-
-gen welfare_ppp = pcexp / ipc / ppp / 365
-gen dep_poor1 = welfare_ppp < 3 if welfare_ppp ~= .
-label var dep_poor1 "Pobreza monetaria internacional. Línea: 3.00 USD - PPA 2021"
-
-apoverty pcexp_ppp [aw = weight_hh], varpl(zref) gen(monetary)
+// pcexp_ppp viene de la limpieza: pcexp/ipc/ppp/365, con ipc = 1.070633 y ppp = 287.6907
+gen welfare_ppp = pcexp_ppp
+gen dep_poor1 = welfare_ppp< 3 if welfare_ppp~=.
 ```
 :::
 
-::: {.callout-warning collapse="true" icon=false title="<i class='bi bi-arrow-right-circle'></i> Buenas prácticas de medición"}
-1. **Cada elección debe ser justificable** —normativa, empírica o políticamente.
-2. **El nivel de análisis importa.** La privación se define a nivel de **hogar** y se atribuye a todas
-   las personas del hogar (ponderando por `weight_hh*hhsize`).
-3. **Reproducibilidad.** Umbrales como `$eduage` o `$lbage`/`$ubage` se fijan como *globals* al
-   inicio, de modo que cambiarlos es transparente y trazable.
 :::
 
-::: {.callout-important collapse="true" title="¿Por qué no se calculó el IPM Global de OPHI en Guinea Ecuatorial?"}
-El IPM Global de OPHI-PNUD requiere tres dimensiones —salud, educación y nivel de vida— con dos
-indicadores específicos de salud: nutrición, medida mediante datos antropométricos (talla y peso
-tomados directamente a los miembros del hogar), y mortalidad infantil, obtenida a partir de un
-módulo de historia de fecundidad.
+#### [4]{.s3-num} Cierre {#s1-p4 .s3-stage}
 
-La Segunda Encuesta Nacional de Hogares (ENH2) de Guinea Ecuatorial no incluye ninguno de los dos:
-su Sección 4 de Salud registra enfermedades autorreportadas en los últimos 30 días (donde
-"desnutrición" es solo una opción dentro de una lista de padecimientos, no una medición
-antropométrica), y no existe un módulo de historia de fecundidad que permita calcular mortalidad
-infantil. Al no contar con las variables necesarias para construir la dimensión de salud tal como
-la define la metodología de OPHI, no fue posible calcular el IPM Global con esta encuesta. Por ese
-motivo, el curso trabaja con el MPM (Medida de Pobreza Multidimensional) de tres dimensiones
-—educación, infraestructura y pobreza monetaria—, que sí es viable con las variables disponibles
-en la ENH2.
+::: {.s3-grid .cols-2}
+::: {.s3-card}
+[Buenas prácticas]{.s3-kicker}
+
+- Cada elección (umbral, edad, peso) debe poder **justificarse**.
+- La privación se define en el **hogar** y se atribuye a todos sus miembros.
+- Los umbrales se fijan como *globals* (`$eduage`, `$lbage`, `$ubage`): cambiarlos es transparente.
 :::
-
-
-#### Recursos complementarios (OPHI)
-
-- [Portal de formación en línea de OPHI](https://ophi.org.uk/training/online-training-portal) [@ophi_trainingportal]: materiales introductorios sobre el IPM y el método AF.
-- [Método Alkire-Foster (OPHI)](https://ophi.org.uk/research/af-method) [@ophi_afmethod]: página de referencia del método AF.
-- Guía paso a paso para diseñar un IPM nacional [@undpophi2019handbook].
-- Manual de referencia del método [@alkire2015multidimensional].
-
-#### Ejercicios de la Sesión 1
+::: {.s3-card .is-dark}
+[Para practicar]{.s3-kicker}
 
 1. ¿Por qué la privación se define a nivel de hogar y no de individuo?
 2. ¿Cuántas dimensiones tiene el MPM de Guinea Ecuatorial y cuáles son?
 3. ¿Qué diferencia hay entre un indicador y una variable?
+:::
+:::
 
+**Recursos complementarios**
+
+- [Portal de formación en línea de OPHI](https://ophi.org.uk/training/online-training-portal) [@ophi_trainingportal].
+- [Método Alkire-Foster (OPHI)](https://ophi.org.uk/research/af-method) [@ophi_afmethod].
+- Guía para diseñar un IPM nacional [@undpophi2019handbook].
+- Manual de referencia del método [@alkire2015multidimensional].
 
 ## Sesión 2
 
 ### Cálculo del IPM y sus descomposiciones con `mpitb` {.unnumbered}
 
 ::: {.course-materials}
-**Materiales · Sesión 2**  
+**Materiales · Sesión 2**\
 [Presentación (PDF)](files/presentacion_sesion2.pdf){.btn .btn-outline-primary .btn-sm role="button" download="presentacion_sesion2.pdf"}
+[Do-file 3 · Cálculo manual](files/scripts/03_calculo_mpm.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm.do"}
+[Do-file 3 · mpitb](files/scripts/03_calculo_mpm_mpitb.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm_mpitb.do"}
 :::
 
-**Objetivo.** Calcular el IPM y sus descomposiciones aplicando el método Alkire-Foster:
-identificación de hogares pobres, cálculo de la incidencia ($H$), la intensidad ($A$) y el IPM ($M_0$),
-y descomposiciones por indicador y por grupo poblacional.
+**Objetivo.** Calcular el IPM con el método Alkire-Foster, primero a mano y después con `mpitb`, y
+descomponerlo por indicador y por grupo de población.
 
-#### Repaso: de la matriz de indicadores al IPM
+::: {.s3-grid .s3-route}
+::: {.s3-card}
+[1]{.s3-num} **[El método Alkire-Foster](#s2-p1)**
 
-Con lo definido en la Sesión 1 (dimensiones, indicadores, umbrales y ponderaciones) se construye,
-para cada hogar, una **matriz de logros**; al aplicar los umbrales de privación se obtiene la
-**matriz de privaciones** $g_{ij}$ (1 si el hogar está privado, 0 si no). El método Alkire-Foster
-parte exactamente de esa matriz.
+El doble corte, con un ejemplo.
+:::
+::: {.s3-card}
+[2]{.s3-num} **[A mano y con `mpitb`](#s2-p2)**
 
-| Hogar | Educación | Agua | Saneamiento | Electricidad | Monetario | Peso total $c_i$ |
-|---|---|---|---|---|---|---|
-| H1 | 1 | 0 | 0 | 0 | 1 | 0.40 |
-| H2 | 0 | 0 | 0 | 0 | 0 | 0.00 |
-| H3 | 1 | 1 | 1 | 0 | 1 | 0.80 |
-| H4 | 0 | 1 | 0 | 0 | 0 | 0.13 |
-| H5 | 1 | 0 | 1 | 1 | 1 | 0.60 |
+El mismo cálculo, dos caminos.
+:::
+::: {.s3-card}
+[3]{.s3-num} **[Resultados del MPM](#s2-p3)**
 
-: Ejemplo de matriz de privaciones (1 = privado; $c_i$ = conteo ponderado) {.striped .hover}
+$H$, $A$, $M_0$ y sus descomposiciones.
+:::
+::: {.s3-card}
+[4]{.s3-num} **[Cierre](#s2-p4)**
 
-#### El método Alkire-Foster paso a paso (despliegue cada paso)
-
-El método AF usa una **doble identificación (dual cutoff)**: un umbral *dentro* de cada indicador y
-otro *entre* indicadores.
-
-::: {.callout-tip collapse="true" title="Paso 1 · Matriz de privaciones"}
-Para cada hogar $i$ e indicador $j$, se define $g_{ij}=1$ si el hogar está privado y $g_{ij}=0$ en
-caso contrario.
+Comprobaciones, ejercicios y recursos.
+:::
 :::
 
-::: {.callout-tip collapse="true" title="Paso 2 · Puntaje de privación ponderado"}
-Se suma sobre indicadores usando los pesos $w_j$ (con $\sum_j w_j = 1$):
+#### [1]{.s3-num} El método Alkire-Foster {#s2-p1 .s3-stage}
 
-$$
-c_i \;=\; \sum_{j=1}^{d} w_j \, g_{ij}
-$$
+El método parte de la matriz de privaciones de la Sesión 1 ($g_{ij} = 1$ si el hogar $i$ está privado
+en el indicador $j$) y aplica un **doble corte**: un umbral dentro de cada indicador y otro, $k$, entre
+indicadores [@alkire2011counting].
+
+![El método Alkire-Foster: de la matriz de privaciones a $H$, $A$ y $M_0$, con el doble corte ($k = 1/3$).](files/flujo_af.svg){#fig-flujo-af fig-align="center" width="100%" fig-alt="Diagrama de flujo con matriz de privaciones, puntaje ponderado, la decisión c_i ≥ k, las ramas pobre / no pobre, y el cálculo de H, A y M0 con sus descomposiciones."}
+
+::: {.s3-grid .s3-formulas}
+::: {.s3-card}
+[Puntaje]{.s3-kicker}
+$c_i = \sum_j w_j\, g_{ij}$
+:::
+::: {.s3-card}
+[Incidencia]{.s3-kicker}
+$H = q / n$
+:::
+::: {.s3-card}
+[Intensidad]{.s3-kicker}
+$A = \frac{1}{q}\sum_i c_i(k)$
+:::
+::: {.s3-card .is-dark}
+[IPM]{.s3-kicker}
+$M_0 = H \times A$
+:::
 :::
 
-::: {.callout-tip collapse="true" title="Paso 3 · Identificación (segundo umbral k)"}
-Un hogar es **pobre multidimensional** si su puntaje alcanza el umbral $k$. Aquí $k = 1/3$ (33 %):
+$n$ es la población, $q$ el número de pobres ($c_i \geq k$) y $c_i(k)$ el puntaje censurado, que vale 0
+para los no pobres.
 
-$$
-i \text{ es pobre} \iff c_i \geq k
-$$
+**Ejemplo con cinco hogares** (pesos del MPM y $k = 1/3$):
 
-Valores bajos de $k$ se acercan al enfoque de unión; valores altos, al de intersección.
+::: {.s3-scroll}
+| Hogar | Logro | Matrícula | Electr. | Saneam. | Agua | Monet. | $c_i$ | ¿Pobre? |
+|---|---|---|---|---|---|---|---|---|
+| *Peso $w_j$* | *1/6* | *1/6* | *1/9* | *1/9* | *1/9* | *1/3* | | |
+| H1 | 1 | 0 | 0 | 0 | 0 | 1 | 1/2 = 0,50 | **Sí** |
+| H2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | No |
+| H3 | 1 | 0 | 1 | 1 | 1 | 1 | 5/6 = 0,83 | **Sí** |
+| H4 | 0 | 0 | 0 | 0 | 1 | 0 | 1/9 = 0,11 | No |
+| H5 | 0 | 0 | 1 | 1 | 1 | 0 | 1/3 = 0,33 | **Sí** |
+
+: Matriz de privaciones (1 = privado) y puntaje $c_i$ {.striped}
 :::
 
-::: {.callout-tip collapse="true" title="Paso 4 · Censura"}
-$c_i(k) = c_i$ si $c_i \geq k$, y $c_i(k)=0$ en caso contrario. Solo cuentan las privaciones de quienes
-son pobres.
+::: {.s3-card .is-dark}
+$H = 3/5 = 60\,\%$ · $A = (1/2 + 5/6 + 1/3)/3 = 5/9 \approx 0{,}56$ · $M_0 = H \times A = 1/3 \approx 0{,}33$
 :::
 
-::: {.callout-tip collapse="true" title="Paso 5 · Agregación ($H$, $A$, $M_0$)"}
-$$
-H = \frac{q}{n}, \qquad A = \frac{\sum_{i=1}^{n} c_i(k)}{q}, \qquad M_0 = H \times A
-$$
+H5 está justo en el corte ($c_i = k$) y cuenta como pobre. H4 tiene una privación, pero queda por
+debajo de $k$: se censura y no entra en el índice. Dos propiedades hacen al método útil para la
+política pública: $M_0$ se **descompone por indicador** (las contribuciones suman $M_0$) y **por
+grupo** (el $M_0$ nacional es el promedio de los grupos ponderado por población).
 
-$n$ es la población total y $q$ el número de pobres. La **incidencia** $H$ es la proporción de pobres;
-la **intensidad** $A$ es el promedio de privaciones de los pobres; y el **IPM** $M_0$ combina ambas.
-:::
+#### [2]{.s3-num} A mano y con `mpitb` {#s2-p2 .s3-stage}
 
-![Flujo del método Alkire-Foster: de la matriz de privaciones a $H$, $A$ y $M_0$, aplicando el doble corte ($k = 1/3$).](files/flujo_af.svg){#fig-flujo-af fig-align="center" width="100%" fig-alt="Diagrama de flujo con matriz de privaciones, puntaje ponderado, la decisión c_i ≥ k, las ramas pobre / no pobre, y el cálculo de H, A y M0 con sus descomposiciones."}
+Con una fila por hogar, los seis indicadores 0/1 y el diseño muestral declarado (`svyset`), el IPM se
+puede calcular **a mano** con comandos básicos de Stata o con `mpitb`, el paquete de OPHI
+[@suppa2023mpitb]. Ambos caminos dan lo mismo: con la ENH2, $H = 0{,}1991$ y $M_0 = 0{,}0859$
+(`03_calculo_mpm.do` lo verifica; diferencia < $10^{-6}$).
 
-::: {.callout-note collapse="true" title="Ejemplo numérico: cálculo de $H$, $A$ y $M_0$"}
-Con la matriz anterior y $k = 1/3$:
-
-| Hogar | $c_i$ | ¿Pobre? | Contribuye a $A$ |
-|---|---|---|---|
-| H1 | 0.40 | Sí | 0.40 |
-| H2 | 0.00 | No | — |
-| H3 | 0.80 | Sí | 0.80 |
-| H4 | 0.13 | No | — |
-| H5 | 0.60 | Sí | 0.60 |
-
-$q = 3$ pobres de $n = 5$ → $H = 0.60$. $A = (0.40+0.80+0.60)/3 = 0.60$. Por tanto
-$M_0 = H \times A = 0.36$.
-:::
-
-::: {.callout-important collapse="true" title="Propiedades que dan robustez al método"}
-- **Monotonicidad dimensional:** si una persona pobre pierde un logro adicional, $M_0$ no puede disminuir.
-- **Descomponibilidad por subgrupo:** el IPM nacional es el promedio ponderado por población de los
-  IPM de cada grupo.
-- **Descomponibilidad por indicador:** $M_0$ se reescribe como la suma de la contribución de cada
-  indicador. Estas dos descomposiciones son las que hacen que el método sea tan útil para la política pública.
-:::
-
-#### De los indicadores a las privaciones
-
-::: {.callout-note collapse="true" title="Generar las variables de privación (01_privaciones_MPM.do)"}
-El cálculo del IPM parte de las **seis privaciones binarias** (0 = no privado, 1 = privado), una por
-indicador. Educación (`dep_educ_com`, `dep_educ_enr`) se construyó paso a paso en la Sesión 1; aquí se
-completa infraestructura y monetaria y se reúnen las seis.
-
-**Cómo se desarrolla — paso a paso:**
-
-1. **Recupera las variables base** que la limpieza y la Sesión 1 dejaron listas: `electricity` (acceso a
-   luz, recodificada de 2.31), `imp_san_rec` (saneamiento mejorado) e `imp_wat_rec` (agua mejorada).
-2. **Genera la privación de cada indicador de infraestructura**: privado si la variable de acceso vale 0.
-3. **Construye la privación monetaria**: el bienestar per cápita diario (`welfare_ppp`) por debajo de la
-   línea de 3,00 USD (PPA 2021) de la variante MPM base.
-4. **Reúne las seis columnas** `dep_*`: una fila por hogar, una columna por indicador.
-
-*Código (tal como está en `01_privaciones_MPM.do`):*
-
-```stata
-recode q2_31_energiaLuz (1/4=1) (nonmissing=0), gen(electricity)
-
-gen dep_infra_elec = (electricity==0) if electricity~=.
-gen dep_infra_imps = (imp_san_rec==0) if imp_san_rec~=.
-gen dep_infra_impw = (imp_wat_rec==0) if imp_wat_rec~=.
-
-gen double welfare_ppp = pcexp_ppp
-gen dep_poor1 = welfare_ppp < 3 if welfare_ppp~=.
-```
-
-(La construcción completa de `imp_san_rec` e `imp_wat_rec` —y de las dos privaciones de educación— está
-en la Sesión 1.) El resultado es la **matriz de privaciones** $g_{ij}$: una fila por hogar con una
-columna de privación por cada uno de los 6 indicadores.
-:::
-
-#### Cálculo manual paso a paso (sin `mpitb`)
-
-Antes de usar el paquete conviene calcular el IPM **a mano**, con comandos base de Stata. Así se ve
-exactamente *qué hace `mpitb` por dentro*. El do-file `03_calculo_mpm.do` implementa este cálculo
-manual y **comprueba que da el mismo $H$ y $M_0$ que `mpitb`** (diferencia < $10^{-6}$).
-
-Se parte de la base ya preparada: **una fila por hogar**, con los 6 indicadores de privación (0/1) y el
-diseño muestral declarado con `svyset` (ponderador `hhweight` y estratos).
-
-::: {.callout-tip collapse="true" title="Manual · Paso 1 — Fijar los pesos"}
-Ponderación anidada equitativa: cada dimensión pesa $1/3$ y ese peso se reparte por igual entre sus
-indicadores.
-
-| Indicador(es) | Cálculo | Peso $w_j$ |
+::: {.s3-bridge}
+| Paso | A mano | Con `mpitb` |
 |---|---|---|
-| `e_com`, `e_enr` — educación | $\tfrac12\cdot\tfrac13$ | $1/6$ cada uno |
-| `i_elec`, `i_imps`, `i_impw` — infraestructura | $\tfrac13\cdot\tfrac13$ | $1/9$ cada uno |
-| `poor1` — monetario | $1\cdot\tfrac13$ | $1/3$ |
+| Pesos y puntaje | `gen c_equal = (1/3)*(…) + …` | `mpitb set` + `weights(equal)` |
+| Identificar | `gen poor_multi = (c_equal >= 1/3)` | `klist(33)` |
+| Censurar | `gen c_censored = c_equal * poor_multi` | interno |
+| Agregar | `svy: mean poor_multi c_censored` | `measures(all) svy` |
+| Subgrupos | `svy, subpop(if …): mean …` | `over(area prov cities)` |
+| Por indicador | `hd`, `hdk` y contribuciones a mano | `indmeasures(all) aux(hd)` |
 
-$$
-\tfrac16+\tfrac16+\tfrac19+\tfrac19+\tfrac19+\tfrac13 = 1 \;\;\checkmark
-$$
+: Del cálculo manual a `mpitb` {.striped .hover}
+
 :::
 
-::: {.callout-tip collapse="true" title="Manual · Paso 2 — Puntaje de privación ponderado (c_equal)"}
-Para cada hogar se suma el peso de los indicadores en los que está privado
-($c_h=\sum_j w_j\,d_{hj}$):
+`mpitb` automatiza en dos comandos lo que a mano se vuelve largo: errores estándar, descomposiciones
+por indicador y todos los subgrupos a la vez.
 
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver el código a mano (03_calculo_mpm.do)"}
 ```stata
-gen c_equal = (1/6)*e_com + (1/6)*e_enr +                ///
-              (1/9)*i_elec + (1/9)*i_imps + (1/9)*i_impw + ///
-              (1/3)*poor1
-label var c_equal "Puntaje de privación (pesos iguales)"
-```
-`c_equal` va de 0 (ninguna privación) a 1 (privado en todo).
-:::
+use "${gdStata}/Data Clean $MPM/DataDeprivations${MPM}.dta", clear
+rename dep_* *      // dep_educ_com -> educ_com, dep_infra_elec -> infra_elec, etc.
+rename infra_* i_*  // infra_elec   -> i_elec, infra_imps -> i_imps, infra_impw -> i_impw
+rename educ_* e_*   // educ_com     -> e_com, educ_enr -> e_enr
+duplicates drop hhid, force   // 1 fila por hogar (requisito del método AF)
+gen hhweight = weight_hh * hhsize
+egen strata = group(cod_provincia cod_CV_CP)
+svyset hhid [iw=hhweight], clear strata(strata)
 
-::: {.callout-tip collapse="true" title="Manual · Paso 3 — Identificar a los pobres (k = 33 %)"}
-Un hogar es pobre multidimensional si su puntaje alcanza el umbral $k = 1/3$:
+// Pesos anidados (1/3 por dimensión, repartido entre sus indicadores) y puntaje
+gen c_equal = (1/3)*( (1/2)*e_com + (1/2)*e_enr ) + ///
+              (1/3)*( (1/3)*i_elec + (1/3)*i_imps + (1/3)*i_impw ) + ///
+              (1/3)*(1)*poor1
 
-```stata
+// Identificar (k = 1/3) y censurar
 gen poor_multi = (c_equal >= 1/3)
-label var poor_multi "Pobre multidimensional (k=33)"
-```
-:::
-
-::: {.callout-tip collapse="true" title="Manual · Paso 4 — Censurar el puntaje"}
-Solo cuentan las privaciones de los pobres; a los no pobres se les pone 0:
-
-```stata
 gen c_censored = c_equal * poor_multi
-label var c_censored "Puntaje de privación censurado"
-```
-:::
 
-::: {.callout-tip collapse="true" title="Manual · Paso 5 — Agregar (H, A y M0) con diseño muestral"}
-La clave del método: $H$ y $M_0$ son simplemente **medias ponderadas**.
-
-```stata
+// Agregar: H y M0 en toda la población; A solo entre los pobres
 svy: mean poor_multi c_censored
+svy, subpop(if poor_multi==1): mean c_equal
 ```
 
-- media de `poor_multi` $\rightarrow$ **$H$** (incidencia, % de población pobre).
-- media de `c_censored` $\rightarrow$ **$M_0$** (IPM ajustado).
-- la intensidad se recupera como $A = M_0 / H$.
-
-Se usa `svy: mean` (y no `summarize`) para que $H$ y $M_0$ apliquen el ponderador y los estratos, y
-lleven el **error estándar correcto**. Para desagregar por subgrupo se usa `subpop()`, **no** `if`, y
-así la varianza del diseño complejo se calcula bien. Por ejemplo, solo para el área rural:
-
-```stata
-svy, subpop(if area == "Rural"): mean poor_multi c_censored
-```
-El script recorre con un bucle todos los subgrupos de `area` y `prov` de esta forma.
+Para los subgrupos se usa `subpop()` y no `if`: así la varianza del diseño complejo se calcula bien.
 :::
 
-::: {.callout-important collapse="true" title="El puente: el cálculo manual da lo mismo que mpitb"}
-Con la matriz del ejemplo inicial ($k=1/3$) el cálculo a mano daba $H=0{,}60$, $A=0{,}60$ y
-$M_0=0{,}36$. Con los datos reales de la ENH2, este **mismo procedimiento manual** produce
-exactamente los mismos $H=0{,}1991$ y $M_0=0{,}0859$ que `mpitb`: el do-file `03_calculo_mpm.do` lo
-verifica de forma automática (diferencia < $10^{-6}$).
-
-Cada paso manual tiene su equivalente exacto en `mpitb`:
-
-| A mano (Stata base) | Con `mpitb` |
-|---|---|
-| `gen c_equal = (1/6)*e_com + …` (pesos) | `mpitb set … ` + `weights(equal)` |
-| `gen poor_multi = c_equal >= 1/3` | `klist(33)` |
-| `gen c_censored = c_equal*poor_multi` | censura interna |
-| `svy: mean poor_multi c_censored` | `mpitb est … measures(all) svy` |
-| bucle con `subpop()` por grupo | `over(area prov cities)` |
-| calcular a mano `hd`/`hdk`/contribuciones | `indmeas(all) aux(hd)` |
-
-: Del cálculo manual al comando `mpitb` {.striped .hover}
-
-**¿Entonces para qué `mpitb`?** Porque hacerlo a mano se vuelve tedioso y propenso a errores cuando
-además se necesitan **errores estándar e intervalos** de cada medida, las **descomposiciones por
-indicador** (`hd`, `hdk`, `actb`, `pctb`) y **todos los subgrupos** a la vez. Eso es justo lo que
-`mpitb` automatiza en dos líneas.
-:::
-
-#### Cálculo del IPM con `mpitb` (despliegue cada paso)
-
-Es el **mismo cálculo** que acabamos de hacer a mano, pero automatizado y con errores estándar,
-intervalos y descomposiciones incluidos. El paquete `mpitb` [@suppa2023mpitb], desarrollado y
-mantenido por OPHI, implementa el método AF: **definir** la estructura (`mpitb set`), **estimar**
-(`mpitb est`) y **leer** los resultados.
-Requiere una base en formato *wide* (una fila por hogar, una columna 0/1 por indicador), un
-ponderador muestral y, si aplica, variables de estrato y conglomerado para `svyset`.
-
-::: {.callout-note collapse="true" title="0 · Instalación"}
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver el código con mpitb (03_calculo_mpm_mpitb.do)"}
 ```stata
 ssc install moremata, replace
 ssc install mpitb, replace
-which mpitb
-help mpitb
-```
-:::
 
-::: {.callout-note collapse="true" title="1 · Preparar los datos"}
-```stata
 use "${gdStata}/Data Clean $MPM/DataDeprivations${MPM}.dta", clear
-
-rename dep_* *
-rename infra_* i_*
-rename educ_* e_*
-
+rename dep_educ_com    e_com
+rename dep_educ_enr    e_enr
+rename dep_infra_elec  i_elec
+rename dep_infra_imps  i_imps
+rename dep_infra_impw  i_impw
+rename dep_poor1       poor1
 duplicates drop hhid, force
-```
-:::
-
-::: {.callout-note collapse="true" title="2 · Definir la estructura del índice (mpitb set)"}
-```stata
-mpitb set, name(GNQ) ///
-    d1(e_com e_enr, na(educ)) ///
-    d2(i_elec i_imps i_impw, na(infra)) ///
-    d3(poor1, na(mon))
-```
-
-- **Dimensión 1 (educ):** logro educativo (`e_com`) y matrícula (`e_enr`).
-- **Dimensión 2 (infra):** electricidad (`i_elec`), saneamiento (`i_imps`) y agua (`i_impw`).
-- **Dimensión 3 (mon):** pobreza monetaria (`poor1`).
-:::
-
-::: {.callout-note collapse="true" title="3 · Declarar el diseño muestral"}
-```stata
-gen hhweight = weight_hh*hhsize
+gen hhweight = weight_hh * hhsize
 egen strata = group(cod_provincia cod_CV_CP)
 svyset hhid [iw = hhweight], clear strata(strata)
-```
-Utilice el diseño complejo de la encuesta (ponderadores y estratos) para obtener errores estándar
-correctos.
-:::
-
-::: {.callout-note collapse="true" title="4 · Estimar el IPM (mpitb est)"}
-```stata
 rename (cod_CV_CP cod_provincia) (area prov)
 
-mpitb est, name(GNQ) klist(33) weights(equal) ///
-    measures(all) indmeas(all) aux(hd) svy ///
+mpitb set, name(GNQ) ///
+    d1(e_com e_enr,          name(educ))  ///
+    d2(i_elec i_imps i_impw, name(infra)) ///
+    d3(poor1,                name(mon))   ///
+    description(MPM Guinea Ecuatorial - especificacion del curso) ///
+    replace
+
+mpitb est, name(GNQ) ///
+    klist(33) ///
+    weights(equal) ///
+    measures(all) ///
+    indmeasures(all) ///
+    aux(hd) ///
+    svy ///
     over(area prov cities) ///
-    lsave("${gdStata}/${MPM}_results.dta", replace) lfr(myresults, replace) ///
+    lframe(myresults, replace) ///
+    lsave("${gdStata}/${MPM}_results.dta", replace) ///
     dtasave("${gdStata}/${MPM}_results_microdata.dta", replace)
-```
 
-- `klist(33)` — umbral de pobreza $k = 33\%$ ($1/3$). Utilice `klist(20 25 33 40)` para el análisis de sensibilidad.
-- `weights(equal)` — ponderaciones iguales entre dimensiones.
-- `measures(all)` — calcula $M_0$, $H$, $A$ y medidas asociadas.
-- `indmeas(all)` con `aux(hd)` — descomposiciones **por indicador**.
-- `over(area prov cities)` — descomposiciones **por grupo poblacional**.
-- `svy` — usa el diseño muestral declarado con `svyset`.
-:::
-
-::: {.callout-note collapse="true" title="5 · Referencia completa de opciones de `mpitb est`"}
-`mpitb est` acepta más opciones de las usadas arriba. Esta es la referencia de las principales,
-agrupadas por función.
-
-**Especificación y umbral (obligatorias)**
-
-| Opción | Qué hace |
-|---|---|
-| `name(GNQ)` | Nombre del índice definido con `mpitb set`. |
-| `klist(33)` | Uno o varios umbrales de pobreza $k$ (1–100). Ej.: `klist(20 33 50)` para sensibilidad. |
-| `weights(equal)` | Esquema de ponderación: `equal` (anidado igual), `dimw` (pesos por dimensión) o `indw` (pesos por indicador). |
-
-**Qué medidas calcular**
-
-| Opción | Valores | Significado |
-|---|---|---|
-| `measures()` | `M0` `H` `A` · `all` | Medidas **agregadas** del método AF. |
-| `indmeas()` | `hdk` `actb` `pctb` · `all` | Medidas **por indicador**: headcount censurado y contribuciones. |
-| `aux()` | `hd` `mv` `N` · `all` | Auxiliares: `hd` (headcount no censurado), `mv` (valores perdidos), `N` (tamaño muestral). |
-
-**Desagregación y diseño muestral**
-
-| Opción | Qué hace |
-|---|---|
-| `over(area prov cities)` | Desagrega por subgrupos → descomposición **por población**. |
-| `svy` | Usa el diseño declarado con `svyset` (errores estándar correctos). |
-
-**Guardar resultados y utilidades**
-
-| Opción | Qué hace |
-|---|---|
-| `lsave("…".dta, replace)` | Guarda las estimaciones "largas" en un `.dta`. |
-| `lfr(myresults, replace)` | Deja los resultados en un *frame* en memoria (equivale a `lframe`). |
-| `dtasave("…".dta, replace)` | Guarda el microdato con el puntaje de privación `c_equal`. |
-| `cotyear()` · `cotframe()` | Cambios en el tiempo entre rondas (si hay panel/varias encuestas). |
-
-: Opciones de `mpitb est` {.striped .hover}
-
-La llamada del curso combina `measures(all) indmeas(all) aux(hd)` para obtener, en una sola corrida,
-las medidas agregadas, las de cada indicador y el headcount no censurado.
-:::
-
-#### Interpretación de la salida de `mpitb est`
-
-Cada fila del frame de resultados es una combinación **medida × nivel × subgrupo × indicador × $k$**.
-Sus columnas:
-
-| Campo | Significado |
-|---|---|
-| `measure` | Medida reportada. Agregadas: `M0`, `H`, `A`. Por indicador: `hdk`, `actb`, `pctb`. Auxiliar: `hd`. |
-| `loa` | Nivel de agregación: `nat` (nacional) o el nombre del `over()` (`area`, `prov`, `cities`). |
-| `subg` | Código del subgrupo dentro de `loa` (p. ej. Urbano/Rural en `area`). |
-| `indicator` | Indicador de la fila (solo en las medidas por indicador). |
-| `k` | Umbral de pobreza $k$ evaluado. |
-| `wgts` | Esquema de ponderación usado (`equal`). |
-| `b` | Estimación puntual de la medida. |
-| `se` | Error estándar (ajustado por el diseño si se usó `svy`). |
-| `ll` / `ul` | Límites inferior y superior del intervalo de confianza. |
-| `pval` / `tval` | Valor-p y estadístico $t$ de la estimación. |
-
-: Campos de la base de resultados de `mpitb` {.striped .hover}
-
-#### Lectura de resultados (despliegue cada tabla)
-
-::: {.callout-note collapse="true" title="Medidas nacionales: incidencia, intensidad e IPM"}
-```stata
+// Leer los resultados
 cwf myresults
-li measure b se if inlist(measure,"M0","H","A") & loa == "nat" & k == 33, noob
+list measure b se if inlist(measure,"M0","H","A") & loa == "nat" & k == 33, noobs
+tabdisp indicator measure if inlist(measure,"hd","hdk") & loa == "nat" ///
+    & inlist(k,33,.), cellvar(b)
+cwf default
 ```
+:::
 
-```text
-  +---------------------------+
-  | measure        b       se |
-  |---------------------------|
-  |      M0   0.0859   0.0032 |   <- IPM (adjusted headcount ratio)
-  |       H   0.1991   0.0067 |   <- Incidencia (% población pobre)
-  |       A   0.4314   0.0051 |   <- Intensidad (privaciones promedio)
-  +---------------------------+
-```
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-list-check'></i> Referencia: opciones de mpitb est y columnas de resultados"}
+| Opción | Qué hace |
+|---|---|
+| `klist(33)` | Corte $k$ en %; admite varios, p. ej. `klist(20 33 50)` |
+| `weights(equal)` | Pesos anidados iguales; también `dimw()` o `indw()` |
+| `measures(all)` | $M_0$, $H$ y $A$ |
+| `indmeasures(all)` | Por indicador: `hdk`, `actb` y `pctb` |
+| `aux(hd)` | Privación sin censurar (`hd`); también `mv` y `N` |
+| `svy` · `over()` | Diseño muestral y desagregación por subgrupos |
+| `lframe()` · `lsave()` · `dtasave()` | Resultados en un *frame*, en un `.dta` y microdato con `c_equal` |
 
-Con $k = 33\%$, el **19,9 %** de los hogares de Guinea Ecuatorial es identificado como pobre
-multidimensional ($H = 0{,}1991$), y entre esos hogares pobres la privación promedio es del
-**43,1 %** de las dimensiones ponderadas ($A = 0{,}4314$). El IPM resultante es
-$M_0 = H \times A = 0{,}0859$.
+: Opciones de `mpitb est` usadas en el curso {.striped}
 
-Recuerde $M_0 = H \times A$: $H$ responde *¿cuántos son pobres?* y $A$, *¿qué tan pobres son?*
+Cada fila de resultados combina `measure` (medida), `loa` (nivel: `nat`, `area`, `prov`, `cities`),
+`subg` (subgrupo), `indicator`, `k` y `wgts`, con la estimación `b`, su error estándar `se`, el
+intervalo `ll`–`ul` y `pval`/`tval`.
+:::
+
+#### [3]{.s3-num} Resultados del MPM {#s2-p3 .s3-stage}
+
+::: {.s3-grid .s3-results}
+::: {.s3-card .s3-stat}
+[H · incidencia]{.s3-kicker}
+
+[19,9 %]{.s3-big}
+
+de las personas vive en hogares pobres multidimensionales
+:::
+::: {.s3-card .s3-stat}
+[A · intensidad]{.s3-kicker}
+
+[43,1 %]{.s3-big}
+
+de los indicadores ponderados, en promedio, entre los pobres
+:::
+::: {.s3-card .s3-stat .is-dark}
+[M₀ = H × A]{.s3-kicker}
+
+[0,0859]{.s3-big}
+
+índice de pobreza multidimensional
+:::
+:::
+
+[ENH2 completa (7.069 hogares), $k = 33\,\%$ y ponderador de personas `weight_hh × hhsize`. Errores
+estándar: $H$ 0,0067 · $A$ 0,0051 · $M_0$ 0,0032.]{.s3-muted}
 
 <!-- REVISAR: resultados incorporados el 2026-08-11 a partir de
 Pueba/Do-files/00_maestro.log y Pueba/1-Data/MPM_results.dta (corrida de mpitb con klist(33),
 weights(equal), datos ENH2 n=7.069 hogares). Verifica que esta corrida sea la que quieres publicar
 como oficial antes de compartir el sitio (por ejemplo, que no haya una corrida más reciente o con
 otra especificación de dimensiones/umbrales). -->
-:::
 
-::: {.callout-note collapse="true" title="Descomposición por indicador"}
-```stata
-tabdisp indicator measure if inlist(measure,"hd","hdk") & loa == "nat" & inlist(k,33,.), cell(b)
+**¿Qué indicadores pesan más en el $M_0$?** Contribución porcentual $pctb_j = w_j\, hdk_j / M_0$,
+donde $hdk_j$ es el porcentaje de personas privadas **y** pobres; las seis suman 100 %.
+
+```{=html}
+<div class="s3-stack" role="img" aria-label="Contribución al M0: pobreza monetaria 34,1 %, logro educativo 8,6 %, matrícula 2,7 %, electricidad 16,1 %, saneamiento 20,1 %, agua 18,4 %.">
+  <div class="s3-bar100">
+    <i style="width:34.1%;background:#c05f3f">34,1 %</i><i style="width:8.6%;background:#34689e"></i><i style="width:2.7%;background:#6a9bcc"></i><i style="width:16.1%;background:#0b5d55">16,1 %</i><i style="width:20.1%;background:#0f857b">20,1 %</i><i style="width:18.4%;background:#12b3a8">18,4 %</i>
+  </div>
+  <div class="s3-legend">
+    <span><i class="sw" style="background:#c05f3f"></i>Pobreza monetaria 34,1 %</span>
+    <span><i class="sw" style="background:#34689e"></i>Logro educativo 8,6 %</span>
+    <span><i class="sw" style="background:#6a9bcc"></i>Matrícula 2,7 %</span>
+    <span><i class="sw" style="background:#0b5d55"></i>Electricidad 16,1 %</span>
+    <span><i class="sw" style="background:#0f857b"></i>Saneamiento 20,1 %</span>
+    <span><i class="sw" style="background:#12b3a8"></i>Agua 18,4 %</span>
+  </div>
+</div>
 ```
 
-```text
---------------------------
-          |    measure
-indicator |     hd     hdk
-----------+---------------
-    e_com | 0.0772  0.0442
-    e_enr | 0.0270  0.0141
-   i_elec | 0.1809  0.1241
-   i_imps | 0.3706  0.1553
-   i_impw | 0.3135  0.1424
-    poor1 | 0.0879  0.0879
---------------------------
-  hd  = tasa de privación sin censurar (toda la población)
-  hdk = tasa de privación censurada (solo entre los pobres) -> base de la contribución
-```
+La **infraestructura** aporta el 54,6 % del índice, la **pobreza monetaria** el 34,1 % y la
+**educación** el 11,3 %: reducir el IPM pasa, sobre todo, por cerrar brechas de servicios básicos e
+ingreso [@alkire2015multidimensional].
 
-Los dos indicadores con mayor privación censurada (`hdk`, la que efectivamente contribuye al IPM)
-son **saneamiento** (`i_imps`, 15,5 %) y **agua** (`i_impw`, 14,2 %), seguidos de
-**electricidad** (`i_elec`, 12,4 %): la dimensión de infraestructura concentra la mayor parte de la
-privación entre los hogares pobres.
-:::
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-table'></i> Ver la tabla por indicador (hd, hdk, actb, pctb)"}
+$hd$ es el porcentaje de personas privadas en el indicador; $hdk$, el de privadas **y** pobres. La
+contribución absoluta es $actb_j = w_j \times hdk_j$ y su suma es exactamente $M_0$.
 
-::: {.callout-note collapse="true" title="Descomposición por indicador: contribución al IPM (actb, pctb)"}
-La descomposición más comunicable responde *¿qué privaciones pesan más en el IPM?*. Con `indmeas(all)`,
-`mpitb` reporta la **contribución absoluta** (`actb`) y **porcentual** (`pctb`) de cada indicador. La
-clave es que las contribuciones **suman exactamente el IPM** (y el 100 %):
+| Indicador | Peso | `hd` | `hdk` | `actb` | `pctb` |
+|---|---|---|---|---|---|
+| Logro educativo | 1/6 | 0,0772 | 0,0442 | 0,0074 | 8,6 % |
+| Matrícula escolar | 1/6 | 0,0270 | 0,0141 | 0,0024 | 2,7 % |
+| Electricidad | 1/9 | 0,1809 | 0,1241 | 0,0138 | 16,1 % |
+| Saneamiento | 1/9 | 0,3706 | 0,1553 | 0,0173 | 20,1 % |
+| Agua | 1/9 | 0,3135 | 0,1424 | 0,0158 | 18,4 % |
+| Pobreza monetaria | 1/3 | 0,0879 | 0,0879 | 0,0293 | 34,1 % |
+| **Total** | **1** | | | **0,0859** $= M_0$ | **100 %** |
 
-$$
-\text{actb}_j = w_j \times \text{hdk}_j, \qquad
-\text{pctb}_j = \frac{\text{actb}_j}{M_0}\times 100, \qquad
-\sum_j \text{actb}_j = M_0 .
-$$
+: Privación y contribución de cada indicador ($k = 33\,\%$) {.striped .hover}
 
-```stata
-tabdisp indicator measure if inlist(measure,"actb","pctb") & loa=="nat" & k==33, cell(b)
-```
+En pobreza monetaria $hd = hdk$: como su peso (1/3) es igual a $k$, todo pobre monetario es pobre
+multidimensional.
 
-| Indicador | Peso $w_j$ | `hdk` | `actb` | `pctb` (%) |
-|---|---|---|---|---|
-| Logro educativo (`e_com`) | 1/6 | 0,0442 | 0,0074 | 8,6 |
-| Matrícula (`e_enr`) | 1/6 | 0,0141 | 0,0024 | 2,7 |
-| Electricidad (`i_elec`) | 1/9 | 0,1241 | 0,0138 | 16,1 |
-| Saneamiento (`i_imps`) | 1/9 | 0,1553 | 0,0173 | 20,1 |
-| Agua (`i_impw`) | 1/9 | 0,1424 | 0,0158 | 18,4 |
-| Pobreza monetaria (`poor1`) | 1/3 | 0,0879 | 0,0293 | 34,1 |
-| **Total** | **1** | — | **0,0859** $= M_0$ | **100** |
-
-: Contribución de cada indicador al IPM nacional ($k = 33\%$) {.striped .hover}
-
-Agrupando por dimensión, **infraestructura** aporta el **54,6 %** del IPM (saneamiento 20,1 % + agua
-18,4 % + electricidad 16,1 %), la **pobreza monetaria** el **34,1 %** y **educación** el **11,3 %**.
-La lectura de política es directa: reducir el IPM de Guinea Ecuatorial pasa, sobre todo, por cerrar
-brechas de **servicios básicos** e **ingreso**.
-
-<!-- REVISAR: actb y pctb se calcularon a partir de la salida real de hdk (callout anterior) y los
-pesos del diseño (educación 1/6 c/u; infraestructura 1/9 c/u; monetario 1/3), con actb_j = w_j*hdk_j y
+<!-- REVISAR: actb y pctb se calcularon a partir de la salida real de hdk y los pesos del diseño
+(educación 1/6 c/u; infraestructura 1/9 c/u; monetario 1/3), con actb_j = w_j*hdk_j y
 pctb_j = actb_j/M0. Se cumple la identidad Sum(actb) = M0 = 0.0859. Deberían coincidir con la salida
 directa de `mpitb est ... indmeas(all)` (measures actb/pctb); confírmalo contra tu corrida antes de
 publicar. -->
 :::
 
-::: {.callout-note collapse="true" title="Descomposición por grupo poblacional"}
-```stata
-use "${gdStata}/${MPM}_results.dta", clear
-sort measure loa subg
-list measure loa subg b se if measure=="M0", noob
+**¿Dónde es mayor la pobreza?** $M_0$ por área y por provincia; la línea marca el nacional (0,0859):
+
+```{=html}
+<div class="s3-hb" style="--ref:34.36%" role="img" aria-label="M0 por área: rural 0,1865, resto urbano 0,0530, Malabo 0,0124. Por provincia: Kié-Ntem 0,2026, Centro Sur 0,1545, Wele-Nzas 0,0998, Annobón 0,0832, Bioko Sur 0,0809, Litoral 0,0540, Bioko Norte 0,0128. Nacional 0,0859.">
+  <div class="s3-legend"><span><i class="sw" style="background:#c05f3f"></i>Por encima del nacional</span><span><i class="sw" style="background:#34689e"></i>Por debajo</span></div>
+  <div class="s3-hb-group">Área</div>
+  <div class="s3-row"><span>Rural</span><div class="s3-t1"><i class="hi" style="width:74.6%"></i></div><span class="s3-val"><b>0,1865</b></span></div>
+  <div class="s3-row"><span>Resto urbano</span><div class="s3-t1"><i style="width:21.2%"></i></div><span class="s3-val"><b>0,0530</b></span></div>
+  <div class="s3-row"><span>Malabo</span><div class="s3-t1"><i style="width:5.0%"></i></div><span class="s3-val"><b>0,0124</b></span></div>
+  <div class="s3-hb-group">Provincia</div>
+  <div class="s3-row"><span>Kié-Ntem</span><div class="s3-t1"><i class="hi" style="width:81.0%"></i></div><span class="s3-val"><b>0,2026</b></span></div>
+  <div class="s3-row"><span>Centro Sur</span><div class="s3-t1"><i class="hi" style="width:61.8%"></i></div><span class="s3-val"><b>0,1545</b></span></div>
+  <div class="s3-row"><span>Wele-Nzas</span><div class="s3-t1"><i class="hi" style="width:39.9%"></i></div><span class="s3-val"><b>0,0998</b></span></div>
+  <div class="s3-row"><span>Annobón</span><div class="s3-t1"><i style="width:33.3%"></i></div><span class="s3-val"><b>0,0832</b></span></div>
+  <div class="s3-row"><span>Bioko Sur</span><div class="s3-t1"><i style="width:32.4%"></i></div><span class="s3-val"><b>0,0809</b></span></div>
+  <div class="s3-row"><span>Litoral</span><div class="s3-t1"><i style="width:21.6%"></i></div><span class="s3-val"><b>0,0540</b></span></div>
+  <div class="s3-row"><span>Bioko Norte</span><div class="s3-t1"><i style="width:5.1%"></i></div><span class="s3-val"><b>0,0128</b></span></div>
+</div>
 ```
 
-```text
-  loa       subg          M0
-  ----------------------------------
-  nat       (nacional)    0.0859
+El IPM rural (0,1865) es más de cuatro veces el urbano (0,0402), y Malabo tiene el más bajo del país.
+Por provincia, Kié-Ntem concentra la mayor pobreza multidimensional y Bioko Norte la menor.
 
-  area      Urbano        0.0402
-  area      Rural         0.1865
+#### [4]{.s3-num} Cierre {#s2-p4 .s3-stage}
 
-  cities    Malabo        0.0124
-  cities    Resto urbano  0.0530
-  cities    Rural         0.1865
+::: {.s3-grid .cols-2}
+::: {.s3-card}
+[Antes de publicar un IPM]{.s3-kicker}
 
-  prov      Litoral       0.0540
-  prov      Bioko Norte   0.0128
-  prov      Bioko Sur     0.0809
-  prov      Centro Sur    0.1545
-  prov      Kié-Ntem      0.2026
-  prov      Wele-Nzas     0.0998
-  prov      Annobón       0.0832
-  ----------------------------------
-```
+- Una fila por hogar e indicadores estrictamente 0/1, con los *missing* revisados.
+- `svyset` con estrato y ponderador de **personas** (`weight_hh × hhsize`).
+- $M_0 = H \times A$ se cumple y se probó la sensibilidad a $k$.
+- Do-file completo y reproducible, no solo los resultados.
+:::
+::: {.s3-card .is-dark}
+[Para practicar]{.s3-kicker}
 
-La pobreza multidimensional es marcadamente más alta en el área **rural** ($M_0 = 0{,}1865$) que en
-la **urbana** ($M_0 = 0{,}0402$), y dentro de lo urbano, **Malabo** tiene el IPM más bajo del país
-($M_0 = 0{,}0124$). Por provincia, **Kié-Ntem** concentra la mayor pobreza multidimensional
-($M_0 = 0{,}2026$) y **Bioko Norte** la menor ($M_0 = 0{,}0128$).
+1. Cambie `klist(33)` por `klist(20 33 50)`: ¿cómo varían $H$, $A$ y $M_0$?
+2. ¿Qué dos indicadores contribuyen más al IPM nacional?
+3. Compare el IPM urbano y el rural y redacte dos frases de política.
+:::
 :::
 
-::: {.callout-note collapse="true" title="Microdatos con identificación de pobreza"}
-```stata
-use "${gdStata}/${MPM}_results_microdata.dta", clear
-gen poor_multi = (c_equal >= 1/3)
-tab poor_multi [aw = hhweight]
-```
+::: {.callout-tip collapse="true" icon=false title="<i class='bi bi-tools'></i> Más utilidades de mpitb"}
+- **Frames** (Stata 16+): `cwf myresults` abre los resultados sin tocar la base; `cwf default` vuelve
+  a ella y `frames dir` lista los frames en memoria.
+- **Guardar:** `lsave()` guarda la tabla de resultados (la usa `04_exportar_figuras.do`) y `dtasave()`
+  el microdato con `c_equal`, del que se recupera `poor_multi = (c_equal >= 1/3)`.
+- **Sensibilidad:** con `klist(20 33 50)`, a mayor $k$ baja $H$ y sube $A$.
+- **Cambios en el tiempo:** con dos o más rondas comparables, `cotyear()` y `cotframe()` estiman el
+  cambio y su significancia. La ENH2 es una sola ronda, así que aquí no aplica.
 :::
 
-#### Utilidades más importantes de `mpitb`
-
-Más allá de `set` y `est`, estas son las utilidades que más se usan en la práctica.
-
-::: {.callout-tip collapse="true" title="Trabajar con los resultados en memoria (frames)"}
-`mpitb est` deja los resultados en un *frame* (`lfr`) **sin tocar** tu base original. Se navega con
-`cwf myresults` (cambia al frame de resultados), `cwf default` (vuelve a la base original) y
-`frames dir` (lista los frames en memoria):
-
-```stata
-cwf myresults
-cwf default
-frames dir
-```
-Los *frames* (Stata 16+) permiten tener la base y los resultados abiertos a la vez.
-:::
-
-::: {.callout-tip collapse="true" title="Guardar y reutilizar (lsave, dtasave)"}
-- `lsave(archivo.dta, replace)` — guarda la tabla de resultados para graficar o exportar después (es
-  lo que consume `04_exportar_figuras.do`).
-- `dtasave(micro.dta, replace)` — guarda el microdato con el puntaje `c_equal`, con el que se
-  reconstruye la identificación de pobreza:
-
-```stata
-use "micro.dta", clear
-gen poor_multi = (c_equal >= 1/3)
-tab poor_multi [aw = hhweight]
-```
-(El corte `1/3` es el mismo $k = 33\,\%$ del índice.)
-:::
-
-::: {.callout-tip collapse="true" title="Análisis de sensibilidad al umbral k"}
-Pasar varios valores en `klist()` calcula todo el barrido en una sola corrida:
-
-```stata
-mpitb est, name(GNQ) klist(20 33 50) weights(equal) measures(all) svy over(area)
-```
-Compare cómo cambian $H$, $A$ y $M_0$: a mayor $k$, **menor** $H$ (menos hogares cruzan el umbral) y
-**mayor** $A$ (los que quedan están más privados).
-:::
-
-::: {.callout-tip collapse="true" title="Cambios en el tiempo (si hay más de una ronda)"}
-Con dos o más rondas comparables, `mpitb` estima el cambio y prueba su significancia:
-
-```stata
-mpitb est, name(GNQ) klist(33) weights(equal) measures(all) svy ///
-    cotyear(anio) cotframe(cambios, replace)
-```
-La ENH2 es una sola ronda, por lo que aquí no aplica; se incluye como referencia para el monitoreo
-futuro del IPM de Guinea Ecuatorial.
-:::
-
-::: {.callout-note collapse="true" title="Hoja de comandos de la Sesión 2"}
-Toda la sesión en una pantalla, lista para adaptar. Sigue cinco pasos:
-
-0. **Instalar** los paquetes (`moremata`, `mpitb`).
-1. **Definir la estructura** del índice con `mpitb set` (3 dimensiones, 6 indicadores).
-2. **Declarar el diseño muestral**: ponderador a nivel de personas y estrato, con `svyset`.
-3. **Estimar** con `mpitb est` (medidas agregadas, por indicador y por subgrupo) y guardar resultados y microdato.
-4. **Leer** los resultados desde el *frame* con `list` y `tabdisp`.
-
-```stata
-ssc install moremata, replace
-ssc install mpitb, replace
-
-mpitb set, name(GNQ) d1(e_com e_enr, na(educ)) ///
-    d2(i_elec i_imps i_impw, na(infra)) d3(poor1, na(mon))
-
-gen hhweight = weight_hh*hhsize
-egen strata = group(cod_provincia cod_CV_CP)
-svyset hhid [iw = hhweight], clear strata(strata)
-
-mpitb est, name(GNQ) klist(33) weights(equal) ///
-    measures(all) indmeas(all) aux(hd) svy over(area prov cities) ///
-    lsave("resultados.dta", replace) lfr(myresults, replace) ///
-    dtasave("microdatos.dta", replace)
-
-cwf myresults
-li measure b se if inlist(measure,"M0","H","A") & loa=="nat" & k==33, noob
-tabdisp indicator measure if inlist(measure,"hdk","pctb") & loa=="nat" & k==33, cell(b)
-```
-:::
-
-::: {.callout-warning collapse="true" title="Errores comunes al usar mpitb"}
-- Incluir variables que **no son estrictamente binarias** (0/1) dentro de `d1()`/`d2()`/`d3()`.
-- No declarar correctamente el `svyset` antes de usar la opción `svy`.
-- Olvidar `duplicates drop` antes de `mpitb set`, generando conteos incorrectos por hogares
-  duplicados.
-- Confundir el peso del hogar (`weight_hh`) con el peso ajustado por tamaño (`weight_hh*hhsize`)
-  cuando el análisis es a nivel de personas.
-- No revisar los valores perdidos (missing) en los indicadores antes de calcular el IPM.
-:::
-
-::: {.callout-important collapse="true" title="Lista de comprobación antes de publicar un IPM"}
-- **Datos:** ¿sin duplicados por hogar? ¿indicadores realmente binarios (0/1)?
-- **Diseño muestral:** ¿`svyset` declarado con estrato y peso correctos? ¿ponderación coherente con la
-  unidad de análisis?
-- **Resultados:** ¿$M_0 = H \times A$ se cumple exactamente? ¿se probó la sensibilidad a distintos
-  valores de $k$?
-- **Reproducibilidad:** ¿se guardó el do-file completo, no solo los resultados?
-:::
-
-#### Recursos complementarios (OPHI y `mpitb`)
+**Recursos complementarios**
 
 - [Introducción técnica al método Alkire-Foster (OPHI)](https://ophi.org.uk/research/af-method) [@ophi_afmethod].
 - Artículo original del método [@alkire2011counting].
 - Documentación del paquete `mpitb` [@suppa2023mpitb].
-
-#### Ejercicios de la Sesión 2
-
-1. Cambie `klist(33)` por `klist(20 33 50)` y observe cómo varían $H$, $A$ y $M_0$.
-2. Identifique los **dos indicadores que más contribuyen** al IPM nacional.
-3. Compare el IPM entre área urbana y rural y redacte dos frases de política.
 
 ## Sesión 3
 
@@ -1302,874 +911,428 @@ tabdisp indicator measure if inlist(measure,"hdk","pctb") & loa=="nat" & k==33, 
 [Do-file 4 · Figuras](files/scripts/04_exportar_figuras.do){.btn .btn-outline-secondary .btn-sm role="button" download="04_exportar_figuras.do"}
 :::
 
-::: {.s3-lead}
-Esta sesión es un **taller**: se parte de la pregunta del cuestionario, se escribe la regla de
-privación, se revisa el código de Stata y se termina con el índice calculado con `mpitb`. El **MPM+**
-es el mismo MPM de las sesiones anteriores con **umbrales más exigentes**, pensados para un país de
-ingreso medio-alto como Guinea Ecuatorial [@worldbank2025pea].
-:::
-
-#### Objetivos del taller {.unnumbered}
-
-::: {.s3-grid .cols-2}
-::: {.s3-card}
-[1]{.s3-num} **Traducir una definición en una regla programable.** Identificar la población
-elegible, las variables fuente y el umbral que separa al hogar privado del no privado.
-:::
-::: {.s3-card}
-[2]{.s3-num} **Reconstruir el código del MPM+.** Escribir en Stata la lógica de privación de los
-seis indicadores.
-:::
-::: {.s3-card}
-[3]{.s3-num} **Leer el resultado de cada indicador.** Interpretar qué proporción de personas queda
-privada y qué revela el umbral más exigente.
-:::
-::: {.s3-card}
-[4]{.s3-num} **Calcular el índice con `mpitb`.** Agregar las seis privaciones en $H$, $A$ y $M_0$ y
-compararlas con el MPM estándar.
-:::
-:::
-
-#### Ruta de la sesión {.unnumbered}
+**Objetivo.** Construir el **MPM+**, el mismo MPM de las sesiones anteriores con **umbrales más
+exigentes**, pensados para un país de ingreso medio-alto: de la pregunta del cuestionario a la regla
+de privación, de la regla al código y, con `mpitb`, al índice [@worldbank2025pea].
 
 ::: {.s3-grid .s3-route}
 ::: {.s3-card}
-[Introducción]{.s3-kicker}
+[1]{.s3-num} **[Del MPM al MPM+](#s3-p1)**
 
-**[Del MPM al MPM+](#s3-intro)**
-
-Qué cambia, con qué datos se trabaja y cómo se prepara la base.
+Qué cambia y por qué.
 :::
 ::: {.s3-card}
-[Etapa 1]{.s3-kicker}
+[2]{.s3-num} **[Los seis indicadores](#s3-p2)**
 
-**[Preguntas y pistas](#s3-etapa1)**
-
-Trabajo individual: proponer la regla y el código de cada indicador.
+Regla, resultado y código.
 :::
 ::: {.s3-card}
-[Etapa 2]{.s3-kicker}
+[3]{.s3-num} **[Del indicador al índice](#s3-p3)**
 
-**[Paso a paso en el código](#s3-etapa2)**
-
-Revisión del do-file del MPM+ y del resultado de cada indicador.
+$H$, $A$ y $M_0$ con `mpitb`.
 :::
 ::: {.s3-card}
-[Etapa 3]{.s3-kicker}
+[4]{.s3-num} **[Cierre](#s3-p4)**
 
-**[Del indicador al índice](#s3-etapa3)**
-
-$H$, $A$ y $M_0$ con `mpitb`; contribuciones y comparación con el MPM.
-:::
-::: {.s3-card}
-[Cierre]{.s3-kicker}
-
-**[Repaso y recursos](#s3-cierre)**
-
-Kahoot, ideas clave, taller de diseño y lecturas.
+Repaso, ideas clave y recursos.
 :::
 :::
 
-::: {.s3-card .is-dark}
-**Hilo conductor.** El MPM+ conserva la estructura del MPM (3 dimensiones, 6 indicadores, mismos
-pesos y $k = 1/3$) y **solo eleva los umbrales**. Cada indicador recorre el mismo camino:
-**pregunta → regla → código → resultado**.
-:::
+#### [1]{.s3-num} Del MPM al MPM+ {#s3-p1 .s3-stage}
 
-<!-- ================================================================== -->
+La estructura no cambia: **3 dimensiones, 6 indicadores, los mismos pesos y $k = 1/3$**. Lo que cambia
+son los **umbrales**. El MPM estándar verifica mínimos básicos (acceso a servicios, matrícula,
+primaria completa y la línea de pobreza extrema de 3,00 USD). El MPM+ mide la **calidad y
+continuidad** de los servicios y la **trayectoria escolar**, exige **secundaria básica** y usa la línea
+de **8,30 USD** de los países de ingreso medio-alto. Ambos juegos de umbrales provienen de la
+Evaluación de Pobreza y Equidad del Banco Mundial para Guinea Ecuatorial, calculada sobre la ENH2
+[@worldbank2025pea; @worldbank2025povertylines; @inege2023enh2].
 
-#### Introducción · Del MPM al MPM+ {#s3-intro .s3-stage}
+![Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadores, pesos y umbrales de privación.](files/estructura_ipm_mpmplus.svg){#fig-estructura-mpmplus fig-align="center" width="88%" fig-alt="Infográfico con las tres dimensiones del MPM+ (educación, infraestructura y monetaria), sus indicadores, pesos y umbrales de privación."}
 
-##### Lo que ya se construyó con el MPM estándar {.s3-sub}
-
-En las sesiones 1 y 2 se definieron seis privaciones con **umbrales básicos**, se identificó como
-pobre al hogar con un puntaje ponderado $c_i \geq k = 1/3$ y se agregaron los resultados en $H$, $A$ y
-$M_0 = H \times A$ [@alkire2011counting].
-
-::: {.s3-grid .cols-3}
-::: {.s3-card}
-[Educación · 1/3]{.s3-kicker}
-
-Logro educativo · Matrícula escolar
-
-*Peso por indicador: 1/6*
-:::
-::: {.s3-card}
-[Infraestructura · 1/3]{.s3-kicker}
-
-Electricidad · Saneamiento · Agua mejorada
-
-*Peso por indicador: 1/9*
-:::
-::: {.s3-card}
-[Monetaria · 1/3]{.s3-kicker}
-
-Pobreza monetaria
-
-*Peso del indicador: 1/3*
-:::
-:::
-
-##### ¿Qué es el MPM+ y qué se busca con él? {.s3-sub}
-
-::: {.s3-grid .cols-2}
-::: {.s3-card}
-[MPM estándar · mínimos básicos]{.s3-kicker}
-
-- Verifica el **acceso** a servicios y la **matrícula** escolar.
-- Exige **primaria completa** a algún adulto de 15+.
-- Línea monetaria de pobreza extrema: **3,00 USD** PPA 2021.
-:::
-::: {.s3-card .is-accent}
-[MPM+ · estándares de ingreso medio-alto]{.s3-kicker}
-
-- Mide la **calidad y continuidad** de los servicios, no solo el acceso.
-- Considera la **trayectoria escolar** y exige **secundaria básica** a algún adulto de 20+.
-- Línea monetaria de ingreso medio-alto: **8,30 USD** PPA 2021.
-:::
-:::
-
-**Intención:** hacer visibles privaciones que el MPM estándar no capta en un país de ingreso
-medio-alto y orientar mejor la política pública. Los umbrales de ambas variantes provienen de la
-**Evaluación de Pobreza y Equidad (PEA)** del Banco Mundial para Guinea Ecuatorial, calculada sobre la
-ENH2 [@worldbank2025pea; @inege2023enh2].
-
-![Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadores, pesos y umbrales de privación más exigentes.](files/estructura_ipm_mpmplus.svg){#fig-estructura-mpmplus fig-align="center" width="95%" fig-alt="Infográfico con las tres dimensiones del MPM+ (educación, infraestructura y monetaria), sus indicadores, pesos y umbrales de privación."}
-
-##### El MPM+ frente al MPM, umbral por umbral {.s3-sub}
-
-Solo cambian los **umbrales** (la raya que separa "privado" de "no privado"). Cinco de los seis
-indicadores se endurecen; el saneamiento se mantiene igual.
-
-| Indicador | MPM estándar · privado si… | MPM+ · privado si… |
-|---|---|---|
-| Logro educativo | Ningún adulto **15+** completó **primaria** | Ningún adulto **20+** alcanzó **secundaria básica** (ESBA 4) |
-| Matrícula escolar | Algún niño de 7–14 años **no matriculado** | Algún niño de 7–14 años **no matriculado o con 2+ años de rezago** |
-| Electricidad | **Sin acceso** a electricidad | Sin acceso **o con cortes de luz** (>30 min) el último mes |
-| Saneamiento | Baño no mejorado **o compartido** | **Igual** que en el MPM |
-| Agua mejorada | Fuente no mejorada (el pozo público solo cuenta si es urbano y no se trata el agua) | Fuente no mejorada: el **pozo público nunca** cuenta y el **pozo privado** no cuenta si se trata el agua |
-| Pobreza monetaria | Consumo diario < **3,00 USD** PPA 2021 | Consumo diario < **8,30 USD** PPA 2021 |
-
-: MPM frente a MPM+ (`01_privaciones_MPM.do` vs. `01_privaciones_MPMplus.do`) {.striped .hover}
-
-Las dos líneas monetarias son líneas internacionales de pobreza del Banco Mundial (junio de 2025):
-3,00 USD para países de **ingreso bajo** y 8,30 USD para países de **ingreso medio-alto**
-[@worldbank2025povertylines].
-
-##### Antes de empezar: datos y preparación de la base {.s3-sub}
-
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-database'></i> La base de práctica: sample_data.dta"}
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-database'></i> Datos de práctica y cómo activar el MPM+"}
 Las cifras de esta sesión se calculan con `sample_data.dta`, una muestra aleatoria del **10 % de los
-hogares de la ENH2** (generada con `06_Sample_dataraw.do` y `set seed 12345`, por lo que siempre sale
-la misma). Al ser una muestra, los porcentajes no coinciden exactamente con los de la encuesta
-completa.
+hogares de la ENH2** (707 hogares; `06_Sample_dataraw.do`, `set seed 12345`). Al ser una muestra, no
+coinciden exactamente con los resultados de la encuesta completa.
 
-::: {.s3-grid .cols-3}
-::: {.s3-card .s3-stat}
-[2.625]{.s3-big}
-
-personas (1 fila = 1 persona)
-:::
-::: {.s3-card .s3-stat}
-[707]{.s3-big}
-
-hogares
-:::
-::: {.s3-card .s3-stat}
-[10 %]{.s3-big}
-
-de los hogares de la ENH2
-:::
-:::
-
-| Indicador | Variables de la base |
-|---|---|
-| Logro educativo | `q1_03_edad`, `q3_04_escuela`, `q3_05_grado` |
-| Matrícula escolar | `q1_03_edad`, `q3_08_asistio`, `q3_11_gradoAsistido` |
-| Electricidad | `q2_31_energiaLuz`, `q2_33_SinElect` |
-| Saneamiento | `q2_28_aseo`, `q2_28B_fuente`, `q2_28C_conectado`, `q2_29_aseoExclusivo` |
-| Agua mejorada | `q2_25_aguaTomar`, `q2_27_tratamientoAgua` |
-| Pobreza monetaria | `pcexp_ppp` |
-| Pesos y diseño | `weight_hh_pov`, `hhsize`, `cod_provincia`, `cod_CV_CP` |
-
-: Variables que usa cada indicador {.striped .hover}
-
-Para usarla basta con indicar la base en `00_maestro.do`:
+La base y la variante se eligen en `00_maestro.do`. Con `MPMplus` se ejecuta
+`01_privaciones_MPMplus.do` en lugar de `01_privaciones_MPM.do`; el resto del flujo no cambia y cada
+variante guarda sus propios resultados (`MPM_results.dta`, `MPMplus_results.dta`).
 
 ```stata
-* En 00_maestro.do: qué base usar
 global database "sample_data.dta"
-
-* En 01_privaciones_MPMplus.do
-use "$gdData/${database}", clear
-clonevar hhid = interview__key   // identificador del hogar
-```
-:::
-
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-tools'></i> Preparación de la base: Pasos A, B y C"}
-Antes de construir los indicadores, el do-file prepara la base en tres pasos, **idénticos** en el MPM
-y en el MPM+:
-
-- **Paso A · Muestra de pobreza.** Todo el cálculo usa `weight_hh_pov`. En `sample_data.dta` los 707
-  hogares lo tienen, por eso el `drop` queda comentado (`//`).
-- **Paso B · Variables geográficas.** `provincia`, `rural` y `cities` (Malabo, resto urbano, rural)
-  son los cortes por los que `mpitb` desagrega.
-- **Paso C · Quintiles.** `quintile` divide `pcexp_ppp` en cinco grupos.
-
-```stata
-** Paso A — Muestra de análisis de pobreza (-> weight_hh_pov)
-// drop if missing(weight_hh_pov)
-
-** Paso B — Variables geográficas (-> provincia, rural, cities)
-decode cod_provincia, gen(provincia)
-gen rural = (cod_CV_CP==2) if !missing(cod_CV_CP)
-gen cities = .
-    replace cities = 1 if cod_CV_CP==1 & cod_provincia==2   // Malabo
-    replace cities = 2 if cod_CV_CP==1 & cod_provincia!=2   // Resto urbano
-    replace cities = 3 if cod_CV_CP==2                      // Rural
-
-** Paso C — Quintiles de gasto per cápita (-> quintile)
-xtile quintile = pcexp_ppp [aw = weight_hh_pov], nq(5)
-```
-:::
-
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-toggles'></i> Activar la variante MPM+ en el pipeline (00_maestro.do)"}
-No hace falta reescribir nada: el do-file maestro elige la variante con un solo *global*. Con
-`MPMplus`, el maestro llama a `01_privaciones_MPMplus.do` en lugar de `01_privaciones_MPM.do`, y el
-resto del pipeline (cálculo con `mpitb` y figuras) sigue igual.
-
-```stata
 global MPM "MPMplus"
-
-if ("$MPM" == "MPM") {
-    include "$gdDo/01_privaciones_MPM.do"
-}
-else if ("$MPM" == "MPMplus") {
-    include "$gdDo/01_privaciones_MPMplus.do"
-}
 ```
-
-Todos los productos se guardan con el sufijo de la variante (`DataDeprivationsMPMplus.dta`,
-`MPMplus_results.dta`), de modo que MPM y MPM+ **no se pisan** y pueden compararse.
 :::
 
-<!-- ================================================================== -->
+#### [2]{.s3-num} Los seis indicadores {#s3-p2 .s3-stage}
 
-#### Etapa 1 · Preguntas y pistas {#s3-etapa1 .s3-stage}
+Cada pestaña muestra la regla del MPM+, el porcentaje de personas que vive en hogares privados y la
+solución en Stata, tomada de `01_privaciones_MPMplus.do`.
 
-**Trabajo individual.** Para cada indicador hay una pregunta y cuatro pistas. Escriba la **regla de
-privación** y el **código** antes de abrir la Etapa 2. En todos los casos la variable resultante
-vale 1 si el hogar está privado y 0 si no, y se verifica con `tab <variable> [iw=weight_hh_pov]`.
-
-::: {.callout-note collapse="true" icon=false title="1 · Logro educativo — ¿cuándo está privado el hogar?"}
-**MPM estándar:** privado si ningún adulto de 15+ tiene primaria completa.
-
-**Pistas**
-
-1. **El "adulto" ya no es 15+.** El MPM+ eleva la edad de referencia → `q1_03_edad`
-2. **El umbral ya no es la primaria.** ¿Qué nivel educativo mínimo? → `q3_05_grado`
-3. **Regla de hogar.** Basta con que UNA persona lo cumpla para que el hogar NO esté privado.
-4. **Caso particular.** Un hogar joven sin nadie de esa edad, pero con una persona de 18–19 años ya educada.
-
-::: {.s3-task}
-**Su tarea:** construir `dep_educ_com` · **Población:** hogares (la regla se agrega por `hhid`).\
-*Para reflexionar:* ¿por qué tiene sentido elevar la edad de referencia cuando se eleva el nivel educativo exigido?
-:::
-:::
-
-::: {.callout-note collapse="true" icon=false title="2 · Matrícula escolar — ¿cuándo está privado el hogar?"}
-**MPM estándar:** privado si algún niño de 7–14 años no está matriculado.
-
-**Pistas**
-
-1. **Universo.** Solo niños y niñas en edad escolar, de 7 a 14 años → `q1_03_edad`
-2. **No basta con estar matriculado.** Hay un segundo criterio nuevo → `q3_08_asistio`, `q3_11_gradoAsistido`
-3. **Edad vs. grado esperado.** Un niño de 12 años cursa 4.º grado: ¿está privado o solo tiene un leve rezago?
-4. **Regla de hogar.** Un solo niño privado basta para privar al hogar.
-
-::: {.s3-task}
-**Su tarea:** construir `dep_educ_enr` · **Población:** hogares con niños de 7–14 años (sin niños → no privado).\
-*Para reflexionar:* ¿por qué la matrícula, por sí sola, puede ocultar problemas en la trayectoria escolar?
-:::
-:::
-
-::: {.callout-note collapse="true" icon=false title="3 · Electricidad — ¿cuándo está privado el hogar?"}
-**MPM estándar:** privado si el hogar no tiene acceso a electricidad.
-
-**Pistas**
-
-1. **Primer criterio: la fuente de alumbrado.** ¿Qué fuentes cuentan como electricidad? → `q2_31_energiaLuz`
-2. **El MPM+ considera la calidad,** no solo el acceso → `q2_33_SinElect`
-3. **Un hogar CON electricidad puede quedar privado.** ¿Por qué?
-4. **Considere la fiabilidad.** Días sin luz (más de 30 minutos) en el último mes.
-
-::: {.s3-task}
-**Su tarea:** construir `dep_infra_elec` · **Población:** todos los hogares.\
-*Para reflexionar:* ¿qué diferencia hay entre medir el acceso a la electricidad y medir la calidad del servicio?
-:::
-:::
-
-::: {.callout-note collapse="true" icon=false title="4 · Saneamiento — ¿cuándo está privado el hogar?"}
-**MPM estándar:** privado si el baño no es mejorado o es compartido con otros hogares.
-
-**Pistas**
-
-1. **El tipo de baño.** ¿Basta con conocer la tecnología, o también importa cómo se usa? → `q2_28_aseo`, `q2_29_aseoExclusivo`
-2. **Un inodoro con descarga.** ¿Es mejorado por ser W.C., o depende de a dónde va la descarga?
-3. **Un baño adecuado, pero compartido.** ¿Sigue siendo mejorado si lo usan varios hogares?
-4. **¿Cambia el umbral en el MPM+?** Compárelo con la regla del estándar. ¿Por qué podría mantenerse igual?
-
-::: {.s3-task}
-**Su tarea:** construir `dep_infra_imps` · **Población:** todos los hogares.\
-*Para reflexionar:* ¿por qué un baño compartido no se considera mejorado, aunque su tecnología sea adecuada?
-:::
-:::
-
-::: {.callout-note collapse="true" icon=false title="5 · Agua mejorada — ¿cuándo está privado el hogar?"}
-**MPM estándar:** privado si la fuente no es mejorada; el pozo público solo cuenta si es urbano y no se trata el agua.
-
-**Pistas**
-
-1. **La fuente para beber.** ¿Basta con conocer la fuente, o hace falta otra pregunta? → `q2_25_aguaTomar`
-2. **Un pozo público en zona urbana.** El estándar lo acepta como mejorado. ¿Se mantiene en el MPM+?
-3. **Pozo privado con agua tratada.** ¿Indica agua segura o una fuente insegura? → `q2_27_tratamientoAgua`
-4. **Un grifo público compartido.** ¿Es mejorado aunque el agua no llegue a la vivienda?
-
-::: {.s3-task}
-**Su tarea:** construir `dep_infra_impw` · **Población:** todos los hogares.\
-*Para reflexionar:* ¿por qué el tratamiento del agua puede leerse como información sobre la calidad de la fuente?
-:::
-:::
-
-::: {.callout-note collapse="true" icon=false title="6 · Pobreza monetaria — ¿cuándo es pobre el hogar?"}
-**MPM estándar:** pobre si el consumo diario por persona es menor a 3,00 USD PPA 2021.
-
-**Pistas**
-
-1. **Compare el bienestar per cápita con una línea de pobreza** → `pcexp_ppp` (USD PPA 2021)
-2. **La línea se eleva.** Considere la clasificación de ingreso del país.
-3. **La línea depende del nivel de ingreso.** En un país de ingreso medio-alto, ¿es adecuada la línea de 3,00 USD?
-4. **Un único indicador** con peso 1/3 en el índice.
-
-::: {.s3-task}
-**Su tarea:** construir `dep_poor1` · **Población:** hogares con agregado de consumo válido.\
-*Para reflexionar:* ¿qué implica que este único indicador pese 1/3 en el índice?
-:::
-:::
-
-::: {.callout-important collapse="true" icon=false title="<i class='bi bi-people'></i> Puesta en común (abrir después del trabajo individual)"}
-| Indicador | MPM+ · privado si… | Qué se busca |
-|---|---|---|
-| Logro educativo | Ningún adulto de 20+ con secundaria básica (ESBA 4) | Un nivel educativo acorde con un país de ingreso medio-alto |
-| Matrícula escolar | Algún niño de 7–14 no matriculado o con 2+ años de rezago | Observar la trayectoria escolar, no solo la matrícula |
-| Electricidad | Sin acceso o con cortes de luz el último mes | Medir la calidad y continuidad del servicio |
-| Saneamiento | Sin cambios: igual que el MPM | Mantener el estándar internacional, que ya era exigente |
-| Agua mejorada | Pozo público nunca mejorado; pozo privado según tratamiento | Asegurar que el agua para beber venga de una fuente segura |
-| Pobreza monetaria | Consumo diario < 8,30 USD PPA 2021 | Usar la línea de un país de ingreso medio-alto |
-
-: Qué busca medir cada indicador del MPM+ {.striped .hover}
-
-Contraste estas reglas con las propuestas del grupo antes de pasar al código.
-:::
-
-<!-- ================================================================== -->
-
-#### Etapa 2 · Paso a paso en el código {#s3-etapa2 .s3-stage}
-
-Extractos de `01_privaciones_MPMplus.do`, en el mismo orden del do-file. Elija un indicador en las
-pestañas: cada uno muestra la **regla**, el **resultado** con `sample_data.dta` y los **pasos** del
-código.
-
-::: {.callout-tip collapse="true" title="Parámetros de edad de la variante MPM+"}
-El MPM+ sube la edad de "adulto" de 15 a **20 años** (edad a la que, empezando primaria a los 7, ya se
-debería haber completado la secundaria básica). Las edades escolares no cambian.
-
-```stata
-global lbage  7    // Edad de inicio de primaria
-global ubage  14   // Hasta 8.º grado (ESBA 2) como edad escolar
-global eduage 20   // ESBA / secundaria básica
-```
+::: {.callout-tip icon=false title="<i class='bi bi-pencil-square'></i> Ejercicio"}
+Antes de abrir la solución, escriba la variable `dep_*` de cada indicador (1 = hogar
+privado, 0 = no privado) a partir de las variables indicadas y compruebe el resultado con
+`tab dep_* [iw = weight_hh_pov]`.
 :::
 
 ::: {.panel-tabset .s3-tabs}
 
-##### 1 · Logro educativo
+##### Logro educativo
 
 ::: {.s3-grid .s3-rule}
 ::: {.s3-card .is-accent}
-[Regla MPM+]{.s3-kicker}
+[MPM+ · privado si…]{.s3-kicker}
 
-Privado si **ningún adulto de 20+ años alcanzó ESBA 4** (secundaria básica). Excepción: un hogar
-joven sin adultos de 20+ pero con una persona de 18–19 que ya llegó a ESBA 4 no está privado.
+Ningún adulto de **20 años o más** alcanzó **ESBA 4** (secundaria básica). Excepción: un hogar sin
+adultos de 20+, pero con una persona de 18–19 años que ya llegó a ESBA 4, no está privado.
+
+[MPM: ningún adulto de 15+ completó primaria.]{.s3-muted}
 :::
 ::: {.s3-card .s3-stat}
-[Resultado · personas]{.s3-kicker}
-
 [31,0 %]{.s3-big}
 
-vive en hogares privados
+de las personas\
+[MPM: 8,1 %]{.s3-muted}
 :::
 :::
 
-**Paso 0a · De texto a número (3.05 → `q3_05_grado_num`).** La respuesta de la 3.05 es texto; para
-preguntar "¿llegó a ESBA 4 o más?" se convierte en un código de 0 a 19, en el orden del cuestionario.
-`label(grado_educ)` respeta ese orden (sin ella, `encode` numeraría por orden alfabético) y
-`noextend` detiene el código si aparece un texto que no está en la lista.
+**Variables:** `q1_03_edad`, `q3_05_grado` → `dep_educ_com`
 
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver la solución en Stata"}
 ```stata
-label define grado_educ ///
-    0  "Ninguno" ///
-    1  "Pre-escolar" ///
-    2  "Grado 1 (primaria ciclo 1)" ///
-    3  "Grado 2 (primaria ciclo 1)" ///
-    4  "Grado 3 (primaria ciclo 1)" ///
-    5  "Grado 4 (primaria ciclo 2)" ///
-    6  "Grado 5 (primaria ciclo 2)" ///
-    7  "Grado 6 (primaria ciclo 2)" ///
-    8  "ESBA 1 (Educacion Secundaria Basica)" ///
-    9  "ESBA 2 (Educacion Secundaria Basica)" ///
-    10 "ESBA 3 (Educacion Secundaria Basica)" ///
-    11 "ESBA 4 (Educacion Secundaria Basica)" ///
-    12 "Bach 1 (Bachillerato)" ///
-    13 "Bach 2 (Bachillerato)" ///
-    14 "Formación técnica y profesional básica" ///
-    15 "Formación técnica y profesional avanzada" ///
-    16 "Formación Universitaria (no egresado)" ///
-    17 "Diplomado No universitario" ///
-    18 "Graduado Universitario (Licenciado, Ingeniero, otro)" ///
-    19 "Post grado (Maestria, PhD/ Doctorado)", replace
+global eduage 20     // ESBA/secundaria básica
+
+// Paso 0 · la 3.05 (texto) a código 0-19, en el orden del cuestionario (11 = ESBA 4)
 encode q3_05_grado, gen(q3_05_grado_num) label(grado_educ) noextend
-```
 
-**Paso 0b · Nivel educativo en 7 categorías (`educat7`).** Se conserva para el MPM estándar y para las
-figuras. El MPM+ **no** lo usa porque la categoría 4 junta ESBA 1 (código 8) con ESBA 4 (código 11);
-por eso trabaja directamente con `q3_05_grado_num >= 11`.
-
-```stata
-gen educat7=.
-replace educat7 = 1 if (inlist(q3_04_escuela,"No y tiene 20 años o menos de edad","No y es mayor de 20 años") | q3_04_escuela=="")
-replace educat7 = 1 if inlist(q3_05_grado_num,0,1)
-replace educat7 = 2 if inlist(q3_05_grado_num,2,3,4,5,6)
-replace educat7 = 3 if inlist(q3_05_grado_num,7)
-replace educat7 = 4 if inlist(q3_05_grado_num,8,9,10,11,12,14)
-replace educat7 = 5 if inlist(q3_05_grado_num,13,15)
-replace educat7 = 6 if inlist(q3_05_grado_num,17)
-replace educat7 = 7 if inlist(q3_05_grado_num,16,18,19)
-```
-
-**Paso 1 · De las personas al hogar.** `temp2` marca a cada persona que cumple las dos condiciones
-(20+ años y ESBA 4 o más); `bys hhid: egen sum()` cuenta cuántas hay en cada hogar. Como `egen sum`
-trata los *missing* como 0, `temp3 == 0` significa "ningún adulto alcanza el nivel".
-
-```stata
+// Paso 1 · adultos de 20+ con ESBA 4 o más, contados por hogar
 gen temp2 = 1 if q1_03_edad>=$eduage & q1_03_edad~=. & q3_05_grado_num>=11 & q3_05_grado_num~=.
 bys hhid: egen temp3 = sum(temp2)
-```
 
-**Paso 2 · Excepción de hogares jóvenes.** Si el hogar no tiene a nadie de 20+ pero sí exactamente a
-una persona de 18–19 con ESBA 4 o más, cuenta como si tuviera un adulto que cumple.
-
-```stata
+// Paso 2 · excepción: nadie de 20+, pero una persona de 18-19 años con ESBA 4
 gen menores_ESBA = (q1_03_edad>=18 & q3_05_grado_num>=11 & q3_05_grado_num~=.)
 bys hhid: egen menores_ESBA_count = sum(menores_ESBA)
 gen check_adults = (q1_03_edad>=$eduage)
 bys hhid: egen adults_count = sum(check_adults)
 replace temp3 = 1 if menores_ESBA_count==1 & adults_count==0
-```
 
-**Paso 3 · Decidir la privación.**
-
-```stata
+// Paso 3 · privado si ningún adulto cumple
 gen dep_educ_com = 0
 replace dep_educ_com = 1 if temp3==0
-la var dep_educ_com "MPM+: Privado si el hogar NO tiene adultos $eduage+ con secundaria completa"
 ```
 
-##### 2 · Matrícula escolar
+La etiqueta `grado_educ` (0 = Ninguno … 19 = Posgrado) se define en el do-file justo antes de
+`encode`. Como `egen sum()` cuenta los *missing* como 0, `temp3 == 0` significa que ningún adulto
+alcanza el nivel.
+:::
+
+##### Matrícula escolar
 
 ::: {.s3-grid .s3-rule}
 ::: {.s3-card .is-accent}
-[Regla MPM+]{.s3-kicker}
+[MPM+ · privado si…]{.s3-kicker}
 
-Privado si al menos un niño o niña de **7–14 años no está matriculado**, **o está matriculado con 2+
-años de rezago** respecto al grado esperado. Hogar sin niños de esa edad → no privado.
+Algún niño o niña de **7 a 14 años** no está matriculado **o** va **2 años o más** por detrás del grado
+que le corresponde. Un hogar sin niños de esa edad no está privado.
+
+[MPM: algún niño de 7–14 años no matriculado.]{.s3-muted}
 :::
 ::: {.s3-card .s3-stat}
-[Resultado · personas]{.s3-kicker}
-
 [18,0 %]{.s3-big}
 
-vive en hogares privados
+de las personas\
+[MPM: 2,2 %]{.s3-muted}
 :::
 :::
 
-**Paso 0a · Asistencia escolar (3.08).**
+**Variables:** `q1_03_edad`, `q3_08_asistio`, `q3_11_gradoAsistido` → `dep_educ_enr`
 
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver la solución en Stata"}
 ```stata
+// Paso 0 · asistencia (3.08) y rezago (3.11): edad al iniciar el curso menos edad teórica del grado
 gen asistencia_escolar = (q3_08_asistio=="Sí")
-```
-
-**Paso 0b · Rezago escolar (3.11 + edad).** Se toma la edad al empezar el curso (`edad_n = edad − 1`,
-porque la 3.11 se refiere al curso 2021–22) y se le resta la edad teórica del grado que cursa
-(Pre-escolar = 6 años, Grado 1 = 7… Bach 2 = 18). Los adelantados se llevan a 0. Hay rezago relevante
-si la diferencia es de **2 años o más**.
-
-```stata
 gen edad_n = q1_03_edad-1
 gen rezago = (edad_n - 6) if q3_11_gradoAsistido == "Pre-escolar"
 replace rezago = (edad_n - 7) if q3_11_gradoAsistido == "Grado 1 (primaria ciclo 1)"
-replace rezago = (edad_n - 8) if q3_11_gradoAsistido == "Grado 2 (primaria ciclo 1)"
-replace rezago = (edad_n - 9) if q3_11_gradoAsistido == "Grado 3 (primaria ciclo 1)"
-replace rezago = (edad_n - 10) if q3_11_gradoAsistido == "Grado 4 (primaria ciclo 2)"
-replace rezago = (edad_n - 11) if q3_11_gradoAsistido == "Grado 5 (primaria ciclo 2)"
-replace rezago = (edad_n - 12) if q3_11_gradoAsistido == "Grado 6 (primaria ciclo 2)"
-replace rezago = (edad_n - 13) if q3_11_gradoAsistido == "ESBA 1 (Educacion Secundaria Basica)"
-replace rezago = (edad_n - 14) if q3_11_gradoAsistido == "ESBA 2 (Educacion Secundaria Basica)"
-replace rezago = (edad_n - 15) if q3_11_gradoAsistido == "ESBA 3 (Educacion Secundaria Basica)"
-replace rezago = (edad_n - 16) if q3_11_gradoAsistido == "ESBA 4 (Educacion Secundaria Basica)"
-replace rezago = (edad_n - 17) if q3_11_gradoAsistido == "Bach 1 (Bachillerato)"
-replace rezago = (edad_n - 18) if q3_11_gradoAsistido == "Bach 2 (Bachillerato)"
+// ... una línea por grado, hasta Bach 2 (edad teórica 18)
 replace rezago = 0 if rezago < 0
 gen rezago_escolar = (rezago>1)
-```
 
-| Niño/a | `edad_n` | Edad teórica | `rezago` | ¿Incumple? |
-|---|---|---|---|---|
-| 10 años, Grado 3 | 9 | 9 | 0 | No |
-| 11 años, Grado 3 | 10 | 9 | 1 | No |
-| 12 años, Grado 3 | 11 | 9 | **2** | **Sí** |
-| 13 años, no matriculado | — | — | — | **Sí** |
-
-: Ejemplos de rezago {.striped}
-
-**Paso 1 · El universo: niños de 7 a 14 años.** `educ_enr_size` distingue al hogar **sin niños** en
-edad escolar del hogar **con niños que cumplen**.
-
-```stata
+// Paso 1 · universo: niños y niñas de 7 a 14 años
 gen temp2a = 1 if q1_03_edad>=$lbage & q1_03_edad<=$ubage
 bys hhid: egen educ_enr_size = sum(temp2a)
-```
 
-**Paso 2 · ¿Incumple cada niño?** Dos vías: no matriculado, o matriculado con rezago.
-
-```stata
-gen temp2 = 1 if q1_03_edad>=$lbage & q1_03_edad<=$ubage & asistencia_escolar==0  // no matriculado
-replace temp2 = 1 if q1_03_edad>=$lbage & q1_03_edad<=$ubage & asistencia_escolar==1 & rezago_escolar==1  // con rezago
+// Paso 2 · cada niño: no matriculado, o matriculado con rezago
+gen temp2 = 1 if q1_03_edad>=$lbage & q1_03_edad<=$ubage & asistencia_escolar==0
+replace temp2 = 1 if q1_03_edad>=$lbage & q1_03_edad<=$ubage & asistencia_escolar==1 & rezago_escolar==1
 bys hhid: egen temp3 = sum(temp2)
-```
 
-**Paso 3 · Resultado a nivel hogar.** Un niño que incumple basta; el hogar sin niños queda en 0 porque
-el método necesita un valor para todos los hogares.
-
-```stata
+// Paso 3 · basta un niño; hogar sin niños de 7-14 años -> no privado
 gen dep_educ_enr = 0
 replace dep_educ_enr = 1 if temp3>0 & temp3~=.
-replace dep_educ_enr = 0 if educ_enr_size ==0  // hogar sin niños en edad escolar: no privado
+replace dep_educ_enr = 0 if educ_enr_size ==0
 ```
 
-::: {.callout-warning appearance="simple" title="Atención a los missing"}
-En Stata el *missing* es mayor que cualquier número: `(rezago > 1)` vale 1 si `rezago` es missing.
-Ocurre cuando la 3.11 no coincide con la lista de grados. Conviene contar esos casos (en
-`sample_data.dta` hay 0):
-
-```stata
-count if inrange(q1_03_edad,$lbage,$ubage) & asistencia_escolar==1 & missing(rezago)
-```
+**Ejemplo.** Un niño de 12 años en Grado 3: `edad_n` = 11 (la 3.11 se refiere al curso anterior) y la
+edad teórica del Grado 3 es 9, así que el rezago es 2 → privado. Con 11 años en el mismo grado, el
+rezago es 1 → no privado. En Stata un *missing* es mayor que cualquier número, por lo que conviene
+verificar que ningún niño matriculado quede con `rezago` vacío (en `sample_data.dta` no hay casos).
 :::
 
-##### 3 · Electricidad
+##### Electricidad
 
 ::: {.s3-grid .s3-rule}
 ::: {.s3-card .is-accent}
-[Regla MPM+]{.s3-kicker}
+[MPM+ · privado si…]{.s3-kicker}
 
-Privado si **no tiene acceso a electricidad** (fuentes 1–4 de la 2.31), **o si lo tiene pero sufrió
-cortes de luz** de más de 30 minutos en el último mes (2.33).
+El hogar **no tiene electricidad** (códigos 1–4 de la 2.31) **o**, teniéndola, sufrió **cortes de más de
+30 minutos** algún día del último mes (2.33).
+
+[MPM: solo cuenta la falta de acceso.]{.s3-muted}
 :::
 ::: {.s3-card .s3-stat}
-[Resultado · personas]{.s3-kicker}
-
 [52,9 %]{.s3-big}
 
-vive en hogares privados
+de las personas\
+[MPM: 15,3 %]{.s3-muted}
 :::
 :::
 
-**Paso 1 · Acceso a electricidad (igual que en el MPM).** Red pública, placa solar y generador
-(códigos 1–4 de la 2.31) cuentan como electricidad. `inlist()` vale 1 si el código está en la lista.
+**Variables:** `q2_31_energiaLuz`, `q2_33_SinElect` → `dep_infra_elec`
 
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver la solución en Stata"}
 ```stata
+// Paso 1 · acceso a electricidad (igual que en el MPM)
 gen electricity = inlist(q2_31_energiaLuz,1,2,3,4) if !missing(q2_31_energiaLuz)
-```
 
-**Paso 2 · Privación de la variante MPM.** `(electricity==0)` es una comparación lógica: vale 1 si el
-hogar no tiene electricidad. `if electricity~=.` evita que un hogar sin respuesta cuente como "no
-privado".
-
-```stata
+// Paso 2 · privación de la variante MPM
 gen dep_infra_elec = (electricity==0) if electricity~=.
-```
 
-**Paso 3 · Solo MPM+: un corte de luz también priva.** La 2.33 pregunta cuántos días el hogar estuvo
-sin energía más de 30 minutos en el último mes. Solo la responden los hogares con cortes (el mínimo
-es 1), por eso basta con que no sea *missing*.
-
-```stata
+// Paso 3 · solo MPM+: un corte de luz también priva
 replace dep_infra_elec = 1 if electricity==1 & q2_33_SinElect!=.
-la var dep_infra_elec "MPM+: Privado si el hogar no tiene acceso a electricidad o tuvo corte de luz el último mes"
 ```
 
-| Hogar | Días sin luz | MPM | MPM+ |
-|---|---|---|---|
-| Red pública, sin cortes | — | 0 | 0 |
-| Red pública, 2 días sin luz | 2 | 0 | **1** |
-| Placa solar, 15 días sin luz | 15 | 0 | **1** |
-| Alumbrado con vela | no aplica | 1 | 1 |
-
-: Cómo queda cada hogar {.striped}
-
-::: {.callout-tip appearance="simple" title="Nota de mantenimiento"}
-Si en otra ronda se codificara 0 = "ningún corte", habría que usar
-`q2_33_SinElect > 0 & !missing(q2_33_SinElect)`.
+La 2.33 solo la responden los hogares que tuvieron cortes (el mínimo es 1 día), por eso basta con que
+no sea *missing*.
 :::
 
-##### 4 · Saneamiento
+##### Saneamiento
 
 ::: {.s3-grid .s3-rule}
 ::: {.s3-card .is-accent}
-[Regla MPM+ (igual que el MPM)]{.s3-kicker}
+[MPM+ · privado si… (igual que el MPM)]{.s3-kicker}
 
-Privado si el baño **no es de tecnología mejorada** (W.C. o letrina) **o no es de uso exclusivo** del
-hogar. Mejorado = cumple **los dos** criterios (estándar JMP OMS-UNICEF).
+El baño **no es de tecnología mejorada** (W.C. o letrina) **o** se **comparte** con otros hogares.
+Mejorado significa cumplir los dos criterios (estándar JMP de OMS-UNICEF).
+
+[El umbral ya era exigente y no cambia.]{.s3-muted}
 :::
 ::: {.s3-card .s3-stat}
-[Resultado · personas]{.s3-kicker}
-
 [37,5 %]{.s3-big}
 
-vive en hogares privados
+de las personas\
+[MPM: 37,5 %]{.s3-muted}
 :::
 :::
 
-**Paso 0 · Los dos criterios en código (`imp_san_rec`).** Primero el uso compartido (2.29), luego el
-tipo de baño en 14 categorías (2.28 + 2.28B/C), su colapso a 6 categorías y, por último, la regla
-"mejorado solo si la tecnología es adecuada **y** no se comparte".
+**Variables:** `q2_28_aseo`, `q2_28B_fuente`, `q2_28C_conectado`, `q2_29_aseoExclusivo` → `dep_infra_imps`
 
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver la solución en Stata"}
 ```stata
-** Exclusividad del baño (2.29, texto -> toiletshared)
+// Paso 0 · ¿se comparte el baño? (2.29)
 gen toiletshared = (q2_29_aseoExclusivo != "Exclusivo del Hogar") if q2_29_aseoExclusivo != ""
-
-** Tipo de baño en 14 categorías (2.28 + 2.28B/2.28C -> toilet14)
-gen toilet14 = .
-    replace toilet14 = 1  if q2_28_aseo==1 & q2_28B_fuente=="Sí"   // WC conectado a agua
-    replace toilet14 = 2  if q2_28_aseo==1 & q2_28B_fuente=="No" & ///
-                             inlist(q2_28C_conectado,"Sistema de alcantarillado","Conectado a tubería que va al rio/mar")
-    replace toilet14 = 3  if q2_28_aseo==1 & q2_28B_fuente=="No" & q2_28C_conectado=="Conectado a pozo ciego"
-    replace toilet14 = 5  if q2_28_aseo==2   // Letrina
-    replace toilet14 = 10 if q2_28_aseo==3   // Hoyo áspero
-    replace toilet14 = 8  if q2_28_aseo==4   // Baño público
-    replace toilet14 = 13 if q2_28_aseo==5   // Sin baño
-    replace toilet14 = 14 if q2_28_aseo==6   // Otro
-
-** Colapso a 6 categorías (toilet14 -> toilet6)
-recode toilet14 (1/3=1) (5=2) (7=3) (6=4) (13=5) (else=9), gen(toilet6)
-    replace toilet6=. if toilet14==.
-
-** Saneamiento mejorado (toilet6 + toiletshared -> imp_san_rec)
+// ... tipo de baño en 14 categorías (toilet14) y en 6 (toilet6): ver el do-file
 recode toilet6 (1/4=1 "Improved sanitation") (nonmissing=0 "Not improved sanitation"), gen(imp_san_rec)
-    replace imp_san_rec = 0 if toiletshared==1   // si se comparte -> No mejorado
-```
+replace imp_san_rec = 0 if toiletshared==1   // si se comparte -> No mejorado
 
-**Paso 1 · De "mejorado" a la privación.** Una sola línea invierte la variable: mejorado → 0, no
-mejorado → 1.
-
-```stata
+// Paso 1 · privación
 gen dep_infra_imps = (imp_san_rec==0) if imp_san_rec~=.
-la var dep_infra_imps "MPM+: Privado si el hogar no tiene acceso a saneamiento mejorado"
 ```
+:::
 
-| Hogar | Criterio 1 · tecnología | Criterio 2 · exclusivo | Privado |
-|---|---|---|---|
-| W.C. con descarga, exclusivo | Cumple | Cumple | 0 |
-| W.C. con descarga, compartido | Cumple | **No cumple** | **1** |
-| Letrina propia | Cumple | Cumple | 0 |
-| Hoyo abierto propio | **No cumple** | Cumple | **1** |
-| Baño público | **No cumple** | **No cumple** | **1** |
-
-: Cómo queda cada hogar {.striped}
-
-##### 5 · Agua mejorada
+##### Agua mejorada
 
 ::: {.s3-grid .s3-rule}
 ::: {.s3-card .is-accent}
-[Regla MPM+]{.s3-kicker}
+[MPM+ · privado si…]{.s3-kicker}
 
-Privado si la fuente para beber **no es mejorada**. El **pozo público nunca** cuenta como mejorado, y
-el **pozo privado** tampoco si el hogar trata el agua.
+La fuente de agua para beber **no es mejorada**. El **pozo público nunca** cuenta como mejorado, y el
+**pozo privado** tampoco si el hogar trata el agua.
+
+[MPM: el pozo público cuenta si es urbano y no se trata el agua.]{.s3-muted}
 :::
 ::: {.s3-card .s3-stat}
-[Resultado · personas]{.s3-kicker}
-
 [30,2 %]{.s3-big}
 
-vive en hogares privados
+de las personas\
+[MPM: 27,8 %]{.s3-muted}
 :::
 :::
 
-**Paso 1 · Llevar la 2.25 a la escala estándar de 14 categorías.** La clave está en dos paréntesis:
-`(4=10)` manda el **pozo público** a "pozo no protegido" (nunca mejorado) y `(5=5)` deja el **pozo
-privado** como "pozo protegido"… salvo que el Paso 2 lo degrade.
+**Variables:** `q2_25_aguaTomar`, `q2_27_tratamientoAgua` → `dep_infra_impw`
 
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver la solución en Stata"}
 ```stata
+// Paso 1 · la 2.25 a 14 categorías: pozo público (4) -> 10, no protegido; pozo privado (5) -> 5
 recode q2_25_aguaTomar (1=1) (2=2) (3=3) (4=10) (5=5) (6=13) (7=9) (8=12) (9=7) (10=14) (11=14) ///
                        (nonmissing= 0), gen(water14)
-```
 
-**Paso 2 · Tratar el agua degrada el pozo privado.** Si el hogar hierve, filtra o clora el agua del
-pozo privado, se interpreta como señal de que él mismo no la considera potable. No se penaliza la
-conducta: se usa como información sobre la fuente. Un hogar con grifo que hierve el agua conserva su
-fuente como mejorada.
-
-```stata
+// Paso 2 · pozo privado con agua tratada -> no protegido
 replace water14 = 10 if inlist(q2_25_aguaTomar, 5) & q2_27_tratamientoAgua!= "Ninguno"
-```
 
-**Pasos 3 y 4 · De la fuente a la privación.** Mejorada = categorías 1 a 6 y 8.
-
-```stata
+// Pasos 3 y 4 · mejorada = categorías 1-6 y 8; privación
 recode water14 (1/6 8=1 "Acceso a fuente de agua mejorada") ///
                (nonmissing=0 "Sin acceso a fuente de agua mejorada"), gen(imp_wat_rec)
 gen dep_infra_impw = (imp_wat_rec==0) if imp_wat_rec~=.
 ```
 
-| Fuente | ¿Trata el agua? | `water14` | MPM+ |
-|---|---|---|---|
-| Pozo público (4) | No o sí | 10 | **No mejorado** |
-| Pozo privado (5) | No | 5 | Mejorado |
-| Pozo privado (5) | Sí | 5 → 10 | **No mejorado** |
+Tratar el agua del pozo privado se interpreta como señal de que el propio hogar no la considera
+segura: no se penaliza la conducta, se usa como información sobre la fuente.
+:::
 
-: Los dos pozos, caso por caso {.striped}
-
-##### 6 · Pobreza monetaria
+##### Pobreza monetaria
 
 ::: {.s3-grid .s3-rule}
 ::: {.s3-card .is-accent}
-[Regla MPM+]{.s3-kicker}
+[MPM+ · privado si…]{.s3-kicker}
 
-Privado si el **consumo per cápita diario es menor a 8,30 USD** (PPA 2021), la línea del Banco
-Mundial para países de ingreso medio-alto. Es un solo indicador con peso **1/3**.
+El **consumo per cápita es menor a 8,30 USD al día** (PPA 2021), la línea del Banco Mundial para
+países de ingreso medio-alto.
+
+[MPM: línea de pobreza extrema de 3,00 USD.]{.s3-muted}
 :::
 ::: {.s3-card .s3-stat}
-[Resultado · personas]{.s3-kicker}
-
 [52,0 %]{.s3-big}
 
-vive en hogares privados
+de las personas\
+[MPM: 7,9 %]{.s3-muted}
 :::
 :::
 
-**Paso 1 · Bienestar per cápita en dólares PPA por día.** `pcexp_ppp` ya viene calculada en la base
-(gasto anual per cápita ÷ IPC ÷ PPA ÷ 365); aquí solo se copia. `double` guarda más decimales, para
-que el redondeo no cambie la clasificación de hogares cerca de 8,30.
+**Variables:** `pcexp_ppp` → `dep_poor1`
 
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver la solución en Stata"}
 ```stata
 gen double welfare_ppp= pcexp_ppp
-```
-
-**Paso 2 · Indicador de privación.**
-
-```stata
 gen dep_poor1 = welfare_ppp< 8.30 if welfare_ppp~=.
-label var dep_poor1 "Pobreza monetaria internacional. Línea: 8.30 USD - PPA 2021"
 ```
 
-| Gasto diario por persona | MPM (3,00) | MPM+ (8,30) |
-|---|---|---|
-| 2,50 USD | 1 · privado | 1 · privado |
-| 5,00 USD | 0 | **1 · privado** |
-| 8,29 USD | 0 | **1 · privado** |
-| 12,00 USD | 0 | 0 |
-
-: Solo cambia la altura de la línea {.striped}
-
-**Consecuencia:** como el peso del indicador (1/3) es igual a $k$, un hogar pobre monetario ya es
-pobre multidimensional con esa sola privación.
+Como este indicador pesa 1/3, igual que $k$, un hogar pobre monetario ya es pobre multidimensional con
+esa sola privación.
+:::
 
 :::
 
-##### Panorama: las seis privaciones del MPM+, juntas {.s3-sub}
-
-Porcentaje de personas que vive en hogares privados en cada indicador (privación bruta, $hd$), con
-`sample_data.dta`:
+**En resumen.** Porcentaje de personas en hogares privados, por indicador ($hd$):
 
 ```{=html}
-<div class="s3-bars">
-  <div class="s3-bar"><span>Electricidad</span><div class="track"><div class="fill hi" style="width:52.9%"></div></div><b>52,9 %</b></div>
-  <div class="s3-bar"><span>Pobreza monetaria</span><div class="track"><div class="fill hi" style="width:52.0%"></div></div><b>52,0 %</b></div>
-  <div class="s3-bar"><span>Saneamiento</span><div class="track"><div class="fill" style="width:37.5%"></div></div><b>37,5 %</b></div>
-  <div class="s3-bar"><span>Logro educativo</span><div class="track"><div class="fill" style="width:31.0%"></div></div><b>31,0 %</b></div>
-  <div class="s3-bar"><span>Agua mejorada</span><div class="track"><div class="fill" style="width:30.2%"></div></div><b>30,2 %</b></div>
-  <div class="s3-bar"><span>Matrícula escolar</span><div class="track"><div class="fill" style="width:18.0%"></div></div><b>18,0 %</b></div>
+<div class="s3-pair" role="img" aria-label="Privación por indicador, MPM frente a MPM+: logro educativo 8,1 y 31,0 %; matrícula 2,2 y 18,0 %; electricidad 15,3 y 52,9 %; saneamiento 37,5 y 37,5 %; agua 27,8 y 30,2 %; pobreza monetaria 7,9 y 52,0 %.">
+  <div class="s3-legend"><span><i class="sw mpm"></i>MPM</span><span><i class="sw plus"></i>MPM+</span></div>
+  <div class="s3-row"><span>Logro educativo</span><div class="s3-track"><i class="mpm" style="width:8.1%"></i><i class="plus" style="width:31.0%"></i></div><span class="s3-val">8,1 → <b>31,0 %</b></span></div>
+  <div class="s3-row"><span>Matrícula escolar</span><div class="s3-track"><i class="mpm" style="width:2.2%"></i><i class="plus" style="width:18.0%"></i></div><span class="s3-val">2,2 → <b>18,0 %</b></span></div>
+  <div class="s3-row"><span>Electricidad</span><div class="s3-track"><i class="mpm" style="width:15.3%"></i><i class="plus" style="width:52.9%"></i></div><span class="s3-val">15,3 → <b>52,9 %</b></span></div>
+  <div class="s3-row"><span>Saneamiento</span><div class="s3-track"><i class="mpm" style="width:37.5%"></i><i class="plus" style="width:37.5%"></i></div><span class="s3-val">37,5 → <b>37,5 %</b></span></div>
+  <div class="s3-row"><span>Agua mejorada</span><div class="s3-track"><i class="mpm" style="width:27.8%"></i><i class="plus" style="width:30.2%"></i></div><span class="s3-val">27,8 → <b>30,2 %</b></span></div>
+  <div class="s3-row"><span>Pobreza monetaria</span><div class="s3-track"><i class="mpm" style="width:7.9%"></i><i class="plus" style="width:52.0%"></i></div><span class="s3-val">7,9 → <b>52,0 %</b></span></div>
 </div>
 ```
 
-Electricidad y pobreza monetaria son las privaciones más frecuentes: afectan a más de la mitad de las
-personas. Cada barra se calcula por separado, sean o no pobres multidimensionales.
+#### [3]{.s3-num} Del indicador al índice {#s3-p3 .s3-stage}
 
-<!-- ================================================================== -->
-
-#### Etapa 3 · Del indicador al índice {#s3-etapa3 .s3-stage}
-
-Con las seis privaciones construidas, el método Alkire-Foster las convierte en un solo índice. `mpitb`
-no es una caja negra: ejecuta los mismos cinco pasos del método con dos comandos [@suppa2023mpitb].
+Con las seis privaciones, `mpitb` aplica los cinco pasos del método Alkire-Foster vistos en la
+Sesión 2 [@alkire2011counting; @suppa2023mpitb]:
 
 ::: {.s3-grid .s3-steps}
 ::: {.s3-card}
-[1]{.s3-num} **Pesos**
+[`mpitb set`]{.s3-kicker}
+**1 · Pesos**
 
-¿Cuánto vale cada indicador? $w_j$
+1/6 · 1/9 · 1/3
 :::
 ::: {.s3-card}
-[2]{.s3-num} **Puntaje $c_i$**
+[`mpitb est`]{.s3-kicker}
+**2 · Puntaje**
 
-Suma ponderada de las privaciones del hogar
+$c_i = \sum_j w_j\, g_{ij}$
 :::
 ::: {.s3-card}
-[3]{.s3-num} **Identificar**
+[`mpitb est`]{.s3-kicker}
+**3 · Identificar**
 
-¿$c_i \geq k$? → pobre multidimensional
+pobre si $c_i \geq 1/3$
 :::
 ::: {.s3-card}
-[4]{.s3-num} **Censurar**
+[`mpitb est`]{.s3-kicker}
+**4 · Censurar**
 
-Al no pobre se le asigna $c_i(k) = 0$
+no pobre: $c_i = 0$
 :::
 ::: {.s3-card}
-[5]{.s3-num} **Agregar**
+[`mpitb est`]{.s3-kicker}
+**5 · Agregar**
 
-$H$, $A$ y $M_0 = H \times A$
+$H$, $A$ y $M_0$
 :::
 :::
 
-::: {.s3-grid .cols-2}
-::: {.s3-card}
-[Paso 1 · estructura y pesos]{.s3-kicker}
+::: {.s3-grid .s3-results}
+::: {.s3-card .s3-stat}
+[H · incidencia]{.s3-kicker}
 
-**`mpitb set`** describe las dimensiones y sus indicadores; de esa estructura se derivan los pesos.
+[59,9 %]{.s3-big}
+
+de las personas es pobre multidimensional\
+[MPM: 17,0 %]{.s3-muted}
 :::
-::: {.s3-card .is-dark}
-[Pasos 2 a 5 · cálculo]{.s3-kicker}
+::: {.s3-card .s3-stat}
+[A · intensidad]{.s3-kicker}
 
-**`mpitb est`** calcula el puntaje, identifica, censura y agrega; además descompone por indicador y
-por grupo.
+[57,0 %]{.s3-big}
+
+de las privaciones ponderadas, en promedio, entre los pobres\
+[MPM: 43,1 %]{.s3-muted}
+:::
+::: {.s3-card .s3-stat .is-dark}
+[M₀ = H × A]{.s3-kicker}
+
+[0,342]{.s3-big}
+
+índice de pobreza multidimensional\
+[MPM: 0,073]{.s3-muted}
 :::
 :::
 
-##### Paso 0 · Una fila por hogar, seis columnas 0/1 {.s3-sub}
+[Resultados nacionales con `sample_data.dta`, $k = 33\,\%$ y ponderador de personas
+`weight_hh_pov × hhsize`.]{.s3-muted}
 
-Se parte de la base de privaciones que dejó `01_privaciones_MPMplus.do`, se acortan los nombres y se
-declara el diseño muestral. El ponderador se multiplica por `hhsize` porque se busca el **% de
-personas** pobres, no de hogares.
+**¿Qué indicadores pesan más en el $M_0$?** Contribución porcentual $pctb_j = w_j \, hdk_j / M_0$,
+donde $hdk_j$ es el porcentaje de personas privadas **y** pobres; las seis suman 100 %.
+
+```{=html}
+<div class="s3-stack" role="img" aria-label="Contribución al M0: pobreza monetaria 50,8 %, logro educativo 12,0 %, matrícula 7,6 %, electricidad 11,9 %, saneamiento 10,1 %, agua 7,6 %.">
+  <div class="s3-bar100">
+    <i style="width:50.8%;background:#c05f3f">50,8 %</i><i style="width:12.0%;background:#34689e"></i><i style="width:7.6%;background:#6a9bcc"></i><i style="width:11.9%;background:#0b5d55"></i><i style="width:10.1%;background:#0f857b"></i><i style="width:7.6%;background:#12b3a8"></i>
+  </div>
+  <div class="s3-legend">
+    <span><i class="sw" style="background:#c05f3f"></i>Pobreza monetaria 50,8 %</span>
+    <span><i class="sw" style="background:#34689e"></i>Logro educativo 12,0 %</span>
+    <span><i class="sw" style="background:#6a9bcc"></i>Matrícula 7,6 %</span>
+    <span><i class="sw" style="background:#0b5d55"></i>Electricidad 11,9 %</span>
+    <span><i class="sw" style="background:#0f857b"></i>Saneamiento 10,1 %</span>
+    <span><i class="sw" style="background:#12b3a8"></i>Agua 7,6 %</span>
+  </div>
+</div>
+```
+
+La pobreza monetaria explica la mitad del índice: con la línea de 8,30 USD, el 52,0 % de las personas
+es pobre monetario y, como ese indicador pesa 1/3 = $k$, todas esas personas son pobres
+multidimensionales. Esta descomposición señala dónde actuar para reducir más el $M_0$
+[@alkire2015multidimensional].
+
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver el código: mpitb set y mpitb est"}
+Se parte de la base de privaciones, se deja una fila por hogar y se pondera por personas
+(`weight_hh_pov × hhsize`), porque se busca el porcentaje de personas pobres.
 
 ```stata
 use "${gdStata}/Data Clean $MPM/DataDeprivations${MPM}.dta", clear
@@ -2184,65 +1347,16 @@ gen hhweight = weight_hh_pov * hhsize      // ponderador de PERSONAS
 egen strata = group(cod_provincia cod_CV_CP)
 svyset hhid [iw = hhweight], clear strata(strata)
 rename (cod_CV_CP cod_provincia) (area prov)
-```
 
-##### Antes de `mpitb`: el puntaje $c_i$, a mano {.s3-sub}
-
-Para abrir la "caja negra", el mismo cálculo con la versión manual del curso (`03_calculo_mpm.do`) y
-cuatro hogares ilustrativos:
-
-```stata
-* Paso 2 · puntaje ponderado (pesos anidados)
-gen c_equal = (1/3)*( (1/2)*e_com + (1/2)*e_enr ) + ///
-   (1/3)*( (1/3)*i_elec + (1/3)*i_imps + (1/3)*i_impw ) + ///
-   (1/3)*(1)*poor1
-* Paso 3 · identificar con k = 1/3
-gen poor_multi = (c_equal >= 1/3)
-* Paso 4 · censurar: al no pobre se le asigna 0
-gen c_censored = c_equal * poor_multi
-* Paso 5 · agregar: H y M0; A solo entre los pobres
-svy: mean poor_multi c_censored
-svy, subpop(if poor_multi==1): mean c_equal
-```
-
-::: {.s3-scroll}
-| Hogar | com | enr | elec | san | agua | mon | $c_i$ | ¿Pobre? |
-|---|---|---|---|---|---|---|---|---|
-| *Peso $w_j$* | *1/6* | *1/6* | *1/9* | *1/9* | *1/9* | *1/3* | | |
-| H1 | 1 | 0 | 1 | 0 | 0 | 1 | 11/18 = 0,61 | **Sí** |
-| H2 | 0 | 0 | 1 | 0 | 0 | 0 | 1/9 = 0,11 | No |
-| H3 | 0 | 1 | 1 | 1 | 1 | 1 | 5/6 = 0,83 | **Sí** |
-| H4 | 0 | 0 | 0 | 1 | 1 | 0 | 2/9 = 0,22 | No |
-
-: $c_i = \sum_j w_j \, g_{ij}$; pobre si $c_i \geq 1/3$ {.striped}
-:::
-
-::: {.s3-card .is-dark}
-**Con estos cuatro hogares (sin ponderar):** $H = 2/4 = 50\,\%$ · $A = (0{,}61 + 0{,}83)/2 = 0{,}72$ ·
-$M_0 = H \times A = 0{,}36$
-:::
-
-##### Paso 1 · `mpitb set`: describir la estructura del índice {.s3-sub}
-
-No calcula nada todavía: solo registra las dimensiones y sus indicadores. No hace falta escribir 1/6,
-1/9 y 1/3: con `weights(equal)`, `mpitb` asigna 1/3 a cada dimensión y lo reparte en partes iguales
-entre sus indicadores (2 · 3 · 1 indicadores → pesos 1/6, 1/9 y 1/3).
-
-```stata
-* (una sola vez) instalar el paquete
-ssc install mpitb, replace
-
+// Paso 1 · estructura del índice; weights(equal) da 1/3 a cada dimensión
 mpitb set, name(GNQ) ///
     d1(e_com e_enr,          name(educ))  ///
     d2(i_elec i_imps i_impw, name(infra)) ///
     d3(poor1,                name(mon))   ///
     description(MPM Guinea Ecuatorial - especificacion del curso) ///
     replace
-```
 
-##### Paso 2 · `mpitb est`: un comando ejecuta los pasos 2 a 5 {.s3-sub}
-
-```stata
+// Pasos 2 a 5 · puntaje, identificación (k = 33 %), censura y agregación
 mpitb est, name(GNQ) klist(33) weights(equal) ///
     measures(all) indmeasures(all) aux(hd) ///
     svy over(area prov cities) ///
@@ -2251,148 +1365,13 @@ mpitb est, name(GNQ) klist(33) weights(equal) ///
     dtasave("${gdStata}/${MPM}_results_microdata.dta", replace)
 ```
 
-| Opción | Qué hace | Paso del método |
-|---|---|---|
-| `klist(33)` | Corte de pobreza $k = 33\,\%$ (admite una lista: `20 33 50`) | 3 · identificar |
-| `weights(equal)` | Pesos anidados iguales según la estructura de `mpitb set` | 1–2 · pesos y puntaje |
-| `measures(all)` | $M_0$, $H$ y $A$ | 5 · agregar |
-| `indmeasures(all) aux(hd)` | Por indicador: `hd`, `hdk` y contribuciones `actb` / `pctb` | Descomposición |
-| `svy` · `over(…)` | Errores estándar del diseño y desagregación por área, provincia y ciudad | Subgrupos |
-| `lframe()` `lsave()` `dtasave()` | Frame `myresults`; guarda resultados y microdato con `c_equal` | Almacenamiento |
-
-: Opciones de `mpitb est` usadas en el curso {.striped .hover}
-
-##### Paso 3 · Leer los resultados {.s3-sub}
-
-`mpitb` guarda todo en el frame `myresults`, en formato largo: una fila por medida × indicador ×
-subgrupo. `measure` dice qué se estimó, `loa` y `subg` el nivel y el subgrupo, `b` y `se` la
-estimación y su error estándar.
-
-```stata
-cwf myresults        // cambiar al frame de resultados
-
-* H, A y M0 nacionales
-list measure b se if inlist(measure,"M0","H","A") ///
-     & loa == "nat" & k == 33, noobs
-
-* Privación por indicador (sin / con censura)
-tabdisp indicator measure if inlist(measure,"hd","hdk") & loa == "nat" ///
-    & inlist(k,33,.), cellvar(b)
-
-cwf default          // volver a la base
-```
-
-::: {.callout-important collapse="true" icon=false title="<i class='bi bi-key'></i> Clave de respuesta con sample_data.dta (abrir después de correr el código)"}
-Resultados nacionales con $k = 33\,\%$ y ponderador `hhweight = weight_hh_pov × hhsize` (707 hogares):
-
-::: {.s3-grid .cols-3}
-::: {.s3-card .s3-stat}
-[H · incidencia]{.s3-kicker}
-
-[59,9 %]{.s3-big}
-
-de las personas vive en hogares pobres multidimensionales (se 0,026)
-:::
-::: {.s3-card .s3-stat}
-[A · intensidad]{.s3-kicker}
-
-[57,0 %]{.s3-big}
-
-de los indicadores ponderados, en promedio, entre los pobres (se 0,013)
-:::
-::: {.s3-card .s3-stat .is-dark}
-[M₀ · índice ajustado]{.s3-kicker}
-
-[0,342]{.s3-big}
-
-$= H \times A = 0{,}599 \times 0{,}570$ (se 0,017)
-:::
+Los resultados quedan en el frame `myresults`, una fila por medida, indicador y subgrupo; su lectura
+se explica en la Sesión 2.
 :::
 
-| Indicador | Privación bruta ($hd$) | Censurada ($hdk$): privado **y** pobre |
-|---|---|---|
-| Logro educativo | 31,0 % | 24,6 % |
-| Matrícula escolar | 18,0 % | 15,7 % |
-| Electricidad | 52,9 % | 36,7 % |
-| Saneamiento | 37,5 % | 31,1 % |
-| Agua mejorada | 30,2 % | 23,2 % |
-| Pobreza monetaria | 52,0 % | 52,0 % |
-
-: Privación por indicador, sin censurar y censurada {.striped .hover}
-
-En pobreza monetaria $hd = hdk$: todo pobre monetario es pobre multidimensional (su peso es 1/3 = $k$).
-:::
-
-##### ¿Qué indicadores pesan más en el $M_0$? {.s3-sub}
-
-La contribución porcentual de cada indicador es $pctb_j = w_j \cdot hdk_j / M_0$; las seis suman
-100 %. En `mpitb`: `list indicator b if measure=="pctb" & loa=="nat"`.
-
-```{=html}
-<div class="s3-bars">
-  <div class="s3-bar"><span>Pobreza monetaria</span><div class="track"><div class="fill hi" style="width:50.8%"></div></div><b>50,8 %</b></div>
-  <div class="s3-bar"><span>Logro educativo</span><div class="track"><div class="fill" style="width:12.0%"></div></div><b>12,0 %</b></div>
-  <div class="s3-bar"><span>Electricidad</span><div class="track"><div class="fill" style="width:11.9%"></div></div><b>11,9 %</b></div>
-  <div class="s3-bar"><span>Saneamiento</span><div class="track"><div class="fill" style="width:10.1%"></div></div><b>10,1 %</b></div>
-  <div class="s3-bar"><span>Matrícula escolar</span><div class="track"><div class="fill" style="width:7.6%"></div></div><b>7,6 %</b></div>
-  <div class="s3-bar"><span>Agua mejorada</span><div class="track"><div class="fill" style="width:7.6%"></div></div><b>7,6 %</b></div>
-</div>
-```
-
-La pobreza monetaria aporta la mitad del índice; la educación, 19,6 % entre sus dos indicadores. Para
-la política pública, esta descomposición indica dónde actuar para reducir más el $M_0$
-[@alkire2015multidimensional].
-
-##### MPM estándar vs. MPM+: ¿cuánto cambia la medición? {.s3-sub}
-
-Mismos datos, misma estructura y $k = 33\,\%$: **solo cambian los umbrales**.
-
-::: {.s3-grid .cols-3}
-::: {.s3-card .s3-stat}
-[H · incidencia]{.s3-kicker}
-
-MPM 17,0 % → [59,9 %]{.s3-big}
-:::
-::: {.s3-card .s3-stat}
-[A · intensidad]{.s3-kicker}
-
-MPM 43,1 % → [57,0 %]{.s3-big}
-:::
-::: {.s3-card .s3-stat}
-[M₀ · índice ajustado]{.s3-kicker}
-
-MPM 0,073 → [0,342]{.s3-big}
-:::
-:::
-
-| Indicador ($hd$, % de personas) | MPM estándar | MPM+ |
-|---|---|---|
-| Logro educativo | 8,1 % | 31,0 % |
-| Matrícula escolar | 2,2 % | 18,0 % |
-| Electricidad | 15,3 % | 52,9 % |
-| Saneamiento | 37,5 % | 37,5 % |
-| Agua mejorada | 27,8 % | 30,2 % |
-| Pobreza monetaria | 7,9 % | 52,0 % |
-
-: Privación bruta por indicador en las dos variantes (`MPM_results.dta` y `MPMplus_results.dta`, sobre `sample_data.dta`) {.striped .hover}
-
-**Lectura.** El mayor salto viene de la línea monetaria: con 8,30 USD, el 52,0 % es pobre monetario
-(7,9 % con 3,00 USD) y, como ese indicador pesa 1/3 = $k$, todas esas personas son pobres
-multidimensionales. El saneamiento no cambia: su umbral es el mismo.
-
-::: {.callout-tip collapse="true" icon=false title="<i class='bi bi-sliders'></i> Para ir más allá: ¿qué pasa si cambia el corte k?"}
-`03_calculo_mpm_mpitb.do` trae ejercicios opcionales que se activan con `global correr_extras 1`. El
-extra 1 estima el índice con varios cortes a la vez:
-
-```stata
-mpitb est, name(GNQ) ///
-    klist(20 33 50) ///
-    weights(equal) ///
-    measures(all) ///
-    svy ///
-    replace ///
-    lsave("${gdStata}/${MPM}_extra1_varios_k.dta", replace)
-```
+::: {.callout-note collapse="true" icon=false title="<i class='bi bi-sliders'></i> ¿Y si cambia el corte k?"}
+Con `klist(20 33 50)` se estima el índice con varios cortes a la vez (extra 1 de
+`03_calculo_mpm_mpitb.do`):
 
 | Corte $k$ | $H$ | $A$ | $M_0$ |
 |---|---|---|---|
@@ -2400,21 +1379,17 @@ mpitb est, name(GNQ) ///
 | **33 %** | **59,9 %** | **57,0 %** | **0,342** |
 | 50 % | 38,4 % | 66,6 % | 0,256 |
 
-: Sensibilidad del MPM+ al corte k (sample_data.dta) {.striped}
+: Sensibilidad del MPM+ al corte k (`sample_data.dta`) {.striped}
 
-Al subir $k$ baja $H$ (menos hogares cruzan el corte) y sube $A$ (los que quedan tienen más
-privaciones). Otros ejercicios del mismo archivo: **extra 2**, pesos distintos
-(`weights(dimw(.25 .25 .5))`); **extra 3**, quitar un indicador (índice sin electricidad); **extra 4**,
-redundancia entre indicadores (`mpitb assoc`).
+Al subir $k$ baja $H$, porque menos hogares cruzan el corte, y sube $A$, porque los que quedan tienen
+más privaciones.
 :::
 
-<!-- ================================================================== -->
-
-#### Cierre · Repaso y recursos {#s3-cierre .s3-stage}
+#### [4]{.s3-num} Cierre {#s3-p4 .s3-stage}
 
 ::: {.s3-grid .cols-2}
 ::: {.s3-card .is-dark}
-[Actividad]{.s3-kicker}
+[Repaso]{.s3-kicker}
 
 **¡Repasemos con Kahoot!** Entre en [kahoot.it](https://kahoot.it/) con el PIN que comparte la persona
 facilitadora.
@@ -2428,81 +1403,29 @@ facilitadora.
 :::
 :::
 
-##### Taller complementario: diseñar un IPM nacional {.s3-sub}
+**Para seguir: diseñe su propio IPM.** El MPM y el MPM+ son solo dos de las medidas posibles. Con el
+marco de OPHI, cada equipo puede diseñar la suya y justificar cada decisión
+[@undpophi2019handbook].
 
-El MPM y el MPM+ son dos puntos de un abanico de decisiones posibles. En este taller cada equipo
-diseña **su propia** medida con el marco de OPHI [@undpophi2019handbook]. El énfasis está en la
-deliberación: cada decisión debe justificarse.
+![Los ocho pasos para diseñar un IPM nacional, en tres fases: marco, diseño de la medida, y cálculo y difusión.](files/pasos_ipm.svg){#fig-pasos-ipm fig-align="center" width="100%" fig-alt="Infográfico con los ocho pasos para diseñar un IPM nacional agrupados en tres fases: marco (propósito y unidad), diseño de la medida (dimensiones, indicadores, umbrales y ponderaciones) y cálculo y difusión (umbral k y estimación)."}
 
-![Cómo se diseña un IPM nacional: los ocho pasos del marco de OPHI, en tres fases (marco, diseño de la medida, y cálculo y difusión).](files/pasos_ipm.svg){#fig-pasos-ipm fig-align="center" width="100%" fig-alt="Infográfico con los ocho pasos para diseñar un IPM nacional agrupados en tres fases: marco (propósito y unidad), diseño de la medida (dimensiones, indicadores, umbrales y ponderaciones) y cálculo y difusión (umbral k y estimación)."}
+::: {.callout-tip collapse="true" icon=false title="<i class='bi bi-people'></i> Actividad en equipos (40 min)"}
+1. **Dimensiones e indicadores (20 min).** Revisen la propuesta de tres dimensiones y decidan si la
+   mantienen, la amplían (por ejemplo, con salud o empleo, módulos que también tiene la ENH2) o la
+   ajustan. Escriban cada propuesta como **dimensión → indicador → variable de la ENH2**.
+2. **Umbrales, pesos y $k$ (20 min).** Definan un umbral para cada indicador (con el MPM y el MPM+
+   como referencia), un esquema de pesos y un valor de $k$, y justifiquen cada elección.
+3. **Presentación.** Completen la ficha y llévenla a Stata con la plantilla.
 
-::: {.callout-note collapse="true" icon=false title="<i class='bi bi-table'></i> Conociendo la ENH2: estructura y cobertura"}
-La Segunda Encuesta Nacional de Hogares (ENH2) [@inege2023enh2] contiene módulos de vivienda,
-servicios, activos, educación, salud, empleo y gasto de consumo, e incluye un agregado de bienestar
-per cápita en PPA 2021 (`pcexp_ppp`). Se trabaja con tres bases:
-
-| Base | Unidad | Contenido | Enlace |
-|---|---|---|---|
-| `Households.dta` | 1 fila por hogar | Vivienda, servicios, activos, gasto | `interview__key` |
-| `Individuals.dta` | 1 fila por persona | Edad, sexo, educación, salud, empleo (521 variables) | `interview__key` |
-| `Welfare` | Agregado de consumo | `pcexp_ppp`, líneas `zali0` y `zref` | — |
-
-: Las tres bases de trabajo de la ENH2 {.striped .hover}
-
-La muestra cubre **7.069 hogares**, en **dos regiones** (Continental e Insular) y **siete provincias**:
-
-| Provincia | Región | Hogares en la muestra |
+| Elemento | Propuesta del equipo | Justificación |
 |---|---|---|
-| Litoral | Continental | 1.493 |
-| Bioko Norte | Insular | 1.393 |
-| Wele-Nzás | Continental | 1.055 |
-| Kié-Ntem | Continental | 1.043 |
-| Bioko Sur | Insular | 987 |
-| Centro Sur | Continental | 915 |
-| Annobón | Insular | 183 |
+| Dimensiones | | |
+| Indicadores y variables | | |
+| Umbrales de privación | | |
+| Ponderaciones | | |
+| Umbral de pobreza $k$ | | |
 
-: Distribución de hogares por provincia (`CleanDB_Individual_POV.dta`, ENH2) {.striped .hover}
-
-<!-- REVISAR: se corrigió esta tabla el 2026-08-11. La versión anterior indicaba 7.257 hogares
-totales y una submuestra de 7.069 "con información completa para pobreza monetaria" (variable
-`weight_hh_pov`). No se encontró ningún archivo en Pueba/1-Data ni en el insumo crudo
-(GNQ-PA/1-Data/Clean data/II-ENH-2023/CleanDB_Individual_POV.dta, la fuente que usan los do-files)
-que respalde la cifra de 7.257 ni la variable `weight_hh_pov`: los tres archivos disponibles
-coinciden en 7.069 hogares con el desglose por provincia ahora mostrado. Si 7.257 proviene de un
-informe oficial de INEGE que yo no tengo en estas carpetas, avísame para restaurar esa cifra con la
-fuente correcta. -->
-:::
-
-::: {.callout-tip collapse="true" icon=false title="<i class='bi bi-1-circle'></i> Actividad 1 · Dimensiones e indicadores (20 min)"}
-La propuesta base usa tres dimensiones. La ENH2 tiene módulos de salud y empleo que podrían aportar
-indicadores si se justifican conceptualmente.
-
-| Dimensión | Indicador | Variable(s) ENH2 |
-|---|---|---|
-| Educación | Logro educativo de adultos | `q3_05_grado`, `q1_03_edad` |
-| Educación | Matrícula escolar de niños/as | `q3_08_asistio`, `q3_11_gradoAsistido`, `q1_03_edad` |
-| Infraestructura | Electricidad | `q2_31_energiaLuz`, `q2_33_SinElect` |
-| Infraestructura | Agua mejorada | `q2_25_aguaTomar`, `q2_27_tratamientoAgua` |
-| Infraestructura | Saneamiento mejorado | `q2_28_aseo`, `q2_29_aseoExclusivo` |
-| Monetaria | Consumo per cápita bajo la línea | `pcexp_ppp` |
-
-: Dimensión → indicador → variable {.striped .hover}
-
-1. En grupos, revisen la propuesta base de tres dimensiones.
-2. Decidan si la mantienen, la amplían (por ejemplo, salud) o la ajustan, **justificando cada cambio**.
-3. Para cada dimensión, propongan de 1 a 3 indicadores y la variable de la ENH2 que los mediría.
-4. Escriban su propuesta como **Dimensión → Indicador → Variable ENH2**.
-:::
-
-::: {.callout-tip collapse="true" icon=false title="<i class='bi bi-2-circle'></i> Actividad 2 · Umbrales, ponderaciones y k (20 min)"}
-1. Retomen la matriz de la Actividad 1.
-2. Para cada indicador, definan un umbral de privación concreto (usen el MPM y el MPM+ como referencia).
-3. Propongan un esquema de ponderación: igual entre dimensiones, o uno diferenciado y justificado.
-4. Elijan un valor de $k$ y expliquen por qué. Recuerden la sensibilidad: con $k = 20\,\%$ se identifica
-   a más hogares; con $k = 33\,\%$ se sigue el estándar internacional; con $k = 40$–$50\,\%$ solo
-   quedan los hogares con privaciones más severas.
-
-Plantilla para llevar la propuesta a Stata (reemplace lo que está entre `<…>`):
+: Ficha de diseño del IPM (una por equipo) {.striped}
 
 ```stata
 mpitb set, name(EQUIPO) ///
@@ -2515,36 +1438,11 @@ mpitb est, name(EQUIPO) klist(20 33 50) weights(equal) ///
 ```
 :::
 
-::: {.callout-tip collapse="true" icon=false title="<i class='bi bi-clipboard-check'></i> Ficha de diseño y presentación de resultados"}
-Cada equipo completa su ficha y la presenta:
-
-| Elemento | Propuesta del equipo | Justificación |
-|---|---|---|
-| Dimensiones | | |
-| Indicadores por dimensión | | |
-| Umbrales de privación | | |
-| Ponderaciones | | |
-| Umbral de pobreza $k$ | | |
-| Fuente(s) de datos | | |
-
-: Ficha de diseño del IPM (una por equipo) {.striped}
-
-**Para comunicar los resultados:** mapas por provincia, gráficos de contribución por indicador,
-diagramas de superposición de privaciones y un resumen ejecutivo sin tecnicismos.
-
-**Lista de comprobación:** dimensiones justificadas; cada indicador con su variable de la ENH2;
-umbrales documentados; ponderaciones y $k$ con sensibilidad probada; código reproducible.
-:::
-
-**Síntesis.** La fortaleza del método Alkire-Foster está en hacer **transparentes y debatibles** todas
-las elecciones de medición. Un buen IPM nacional no copia el índice global: lo **traduce**, con rigor
-técnico y legitimidad participativa, a la realidad del país.
-
-##### Recursos complementarios {.s3-sub}
+**Recursos complementarios**
 
 - Paquete `mpitb` para Stata [@suppa2023mpitb].
-- Guía de pasos para el diseño de un IPM nacional [@undpophi2019handbook].
-- Manual de referencia del método [@alkire2015multidimensional].
+- Guía para diseñar un IPM nacional [@undpophi2019handbook].
+- Manual de referencia del método Alkire-Foster [@alkire2015multidimensional].
 - [Portal de formación en línea de OPHI](https://ophi.org.uk/training/online-training-portal) [@ophi_trainingportal].
 - [Ejemplos de IPM nacionales en política pública (OPHI)](https://ophi.org.uk/national-mpi-and-policy) [@ophi2024nationalmpi].
 
@@ -2563,7 +1461,7 @@ técnico y legitimidad participativa, a la realidad del país.
   // Las pestañas se identifican por su TEXTO (## Presentación / ## Sesión 1 /
   // ## Sesión 2 / ## Sesión 3), no por el id numérico que genera Quarto: ese
   // id cambia si se añaden pestañas anidadas dentro de una sesión (la
-  // Sesión 3 tiene una en la Etapa 2).
+  // sesiones 1 y 3 tienen una con los seis indicadores).
   //   "Presentación" y "Sesión 1" -> SIEMPRE visibles (no aparecen en `unlocks`)
   //   "Sesión 2" / "Sesión 3"     -> se BLOQUEAN si tienen fecha en `unlocks`
   //

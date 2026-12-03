@@ -159,11 +159,14 @@ Estadística. Utilice las **pestañas** que encontrará a continuación para abr
 para ver más en detalle.
 
 ::: {.course-materials}
-**Materiales generales**  
-[Base de datos (.dta)](files/Individuals_data.dta){.btn .btn-outline-secondary .btn-sm role="button" download="Individuals_data.dta"}
-[Cuestionario / diccionario](files/Cuestionario.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="Cuestionario.xlsx"}
-[Data / MPM](files/MPM_SM26.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="MPM_SM26.xlsx"}
-[Data / OPHI](files/Table 1 National Results MPI 2025.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="Table 1 National Results MPI 2025.xlsx"}
+**Materiales generales** 
+Información sobre Guinea Equatorial
+[Base de datos (.dta)](files/01-data/sample_data.dta){.btn .btn-outline-secondary .btn-sm role="button" download="sample_data.dta"}
+[Cuestionario / diccionario](files/01-data/Cuestionario.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="Cuestionario.xlsx"}
+
+Información internacional de otros países
+[Data / MPM](files/01-data/MPM_SM26.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="MPM_SM26.xlsx"}
+[Data / OPHI](files/01-data/Table 1 National Results MPI 2025.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="Table 1 National Results MPI 2025.xlsx"}
 :::
 
 ::: {.panel-tabset}
@@ -176,7 +179,7 @@ Al finalizar el curso, las personas participantes podrán:
 
 - **Definir** las dimensiones, variables, indicadores, umbrales y ponderaciones de un MPM.
 - **Aplicar** el método Alkire-Foster para identificar hogares pobres.
-- **Calcular** la incidencia ($H$), la intensidad ($A$) y el Indice de Pobreza Multidimensional [IPM] ($M_0$) en Stata con `mpitb`.
+- **Calcular** la incidencia ($H$), la intensidad ($A$) y el Indice de Pobreza Multidimensional ($M_0$) en Stata con `mpitb`.
 - **Descomponer** el MPM por indicador y por grupo poblacional (nacional, área y provincia).
 - **Diseñar** de forma participativa un MPM para Guinea Ecuatorial.
 
@@ -184,9 +187,9 @@ Al finalizar el curso, las personas participantes podrán:
 
 | Sesión | Tema | Enfoque |
 |---|---|---|
-| **1** | Dimensiones, variables, indicadores, umbrales y ponderaciones | Conceptual y Técnico (Stata) |
-| **2** | Cálculo del IPM y sus descomposiciones con `mpitb` | Técnico (Stata) |
-| **3** | Construir el MPM+ indicador por indicador y calcular el índice con `mpitb` | Taller (Stata) |
+| **1** | Dimensiones, variables, indicadores, umbrales y ponderaciones | Conceptual y Técnico |
+| **2** | Cálculo del IPM y sus descomposiciones con `mpitb` | Técnico |
+| **3** | Construir el MPM+ indicador por indicador y calcular el índice con `mpitb` | Taller |
 
 : Progresión temática de las tres sesiones {.striped}
 
@@ -201,7 +204,7 @@ tiene. La pobreza multidimensional mide **privaciones simultáneas y superpuesta
 educación y nivel de vida, entre otras dimensiones, y permite responder no solo cuántos son pobres,
 sino en qué lo son [@sen1999development].
 
-![Estructura de la Medida de Pobreza Multidimensional de Guinea Ecuatorial: dimensiones, indicadores, umbrales de privación y ponderaciones.](files/estructura_ipm_sesion1.svg){#fig-estructura-portada fig-align="center" width="95%" fig-alt="Diagrama de la estructura del IPM con las dimensiones de educación, infraestructura e ingreso monetario, sus indicadores, umbrales y pesos."}
+![Estructura de la Medida de Pobreza Multidimensional de Guinea Ecuatorial: dimensiones, indicadores, umbrales de privación y ponderaciones.](files/04-imagen/estructura_ipm_sesion1.svg){#fig-estructura-portada fig-align="center" width="95%" fig-alt="Diagrama de la estructura del IPM con las dimensiones de educación, infraestructura e ingreso monetario, sus indicadores, umbrales y pesos."}
 
 
 ## Sesión 1
@@ -210,9 +213,9 @@ sino en qué lo son [@sen1999development].
 
 ::: {.course-materials}
 **Materiales · Sesión 1**\
-[Presentación (PDF)](files/presentacion_sesion1.pdf){.btn .btn-outline-primary .btn-sm role="button" download="presentacion_sesion1.pdf"}
-[Do-file 0 · Maestro](files/scripts/00_maestro.do){.btn .btn-outline-secondary .btn-sm role="button" download="00_maestro.do"}
-[Do-file 1 · Privaciones (MPM)](files/scripts/01_privaciones_MPM.do){.btn .btn-outline-secondary .btn-sm role="button" download="01_privaciones_MPM.do"}
+[Presentación (PDF)](files/03-presentation/presentacion_sesion1.pdf){.btn .btn-outline-primary .btn-sm role="button" download="presentacion_sesion1.pdf"}
+[Do-file 0 · Maestro](files/02-scripts/00_maestro.do){.btn .btn-outline-secondary .btn-sm role="button" download="00_maestro.do"}
+[Do-file 1 · Privaciones (MPM)](files/02-scripts/01_privaciones_MPM.do){.btn .btn-outline-secondary .btn-sm role="button" download="01_privaciones_MPM.do"}
 :::
 
 **Objetivo.** Sentar las bases del MPM: qué son una dimensión, un indicador, una variable, un umbral

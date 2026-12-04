@@ -448,7 +448,7 @@ OMS-UNICEF): basta con fallar uno de los dos criterios.
 
 : {.table-sm .s3-muted}
 
-:::
+
 **Preguntas:** 2.28 tipo de baño, 2.28B–C conexión del W.C. y 2.29 uso exclusivo → `imp_san_rec` →
 `dep_infra_imps`
 

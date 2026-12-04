@@ -160,6 +160,7 @@ para ver más en detalle.
 
 ::: {.course-materials}
 **Materiales generales** 
+
 Información sobre Guinea Equatorial
 [Base de datos (.dta)](files/01-data/sample_data.dta){.btn .btn-outline-secondary .btn-sm role="button" download="sample_data.dta"}
 [Cuestionario / diccionario](files/01-data/Cuestionario.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="Cuestionario.xlsx"}

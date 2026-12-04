@@ -175,16 +175,12 @@ para ver más en detalle.
 ::: {.course-materials}
 **Materiales generales** \
 
-
-Datos
 [Base de datos (.dta)](files/01-data/sample_data.dta){.btn .btn-outline-secondary .btn-sm role="button" download="sample_data.dta"}
-[Cuestionario / diccionario](files/01-data/Cuestionario.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="Cuestionario.xlsx"}
+[Cuestionario / diccionario](files/01-data/Cuestionario.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="Cuestionario.xlsx"}\
 
-MPM internacionales
 [Data / MPM](files/01-data/MPM_SM26.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="MPM_SM26.xlsx"}
-[Data / OPHI](files/01-data/Table 1 National Results MPI 2025.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="Table 1 National Results MPI 2025.xlsx"}
+[Data / OPHI](files/01-data/Table 1 National Results MPI 2025.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="Table 1 National Results MPI 2025.xlsx"}\
 
-Do-files
 [Do-file 0 · Maestro](files/02-scripts/00_maestro.do){.btn .btn-outline-secondary .btn-sm role="button" download="00_maestro.do"}
 [Do-file 1 · Privaciones (MPM)](files/02-scripts/01_privaciones_MPM.do){.btn .btn-outline-secondary .btn-sm role="button" download="01_privaciones_MPM.do"}
 [Do-file 2+ · Privaciones (MPM+)](files/02-scripts/02_privaciones_MPMplus.do){.btn .btn-outline-secondary .btn-sm role="button" download="02_privaciones_MPMplus.do"}

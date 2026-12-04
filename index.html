@@ -359,8 +359,9 @@ h4.s3-stage .s3-num { width: 2.1rem; height: 2.1rem; font-size: 1rem; margin-rig
 <div class="course-materials">
 <p><strong>Materiales generales</strong><br>
 </p>
-<p>Información sobre Guinea Equatorial <a href="files/01-data/sample_data.dta" class="btn btn-outline-secondary btn-sm" role="button" download="sample_data.dta">Base de datos (.dta)</a> <a href="files/01-data/Cuestionario.xlsx" class="btn btn-outline-secondary btn-sm" role="button" download="Cuestionario.xlsx">Cuestionario / diccionario</a></p>
-<p>Información internacional de otros países <a href="files/01-data/MPM_SM26.xlsx" class="btn btn-outline-secondary btn-sm" role="button" download="MPM_SM26.xlsx">Data / MPM</a> <a href="files/01-data/Table 1 National Results MPI 2025.xlsx" class="btn btn-outline-secondary btn-sm" role="button" download="Table 1 National Results MPI 2025.xlsx">Data / OPHI</a></p>
+<p>Datos <a href="files/01-data/sample_data.dta" class="btn btn-outline-secondary btn-sm" role="button" download="sample_data.dta">Base de datos (.dta)</a> <a href="files/01-data/Cuestionario.xlsx" class="btn btn-outline-secondary btn-sm" role="button" download="Cuestionario.xlsx">Cuestionario / diccionario</a></p>
+<p>MPM internacionales <a href="files/01-data/MPM_SM26.xlsx" class="btn btn-outline-secondary btn-sm" role="button" download="MPM_SM26.xlsx">Data / MPM</a> <a href="files/01-data/Table 1 National Results MPI 2025.xlsx" class="btn btn-outline-secondary btn-sm" role="button" download="Table 1 National Results MPI 2025.xlsx">Data / OPHI</a></p>
+<p>Do-files <a href="files/02-scripts/00_maestro.do" class="btn btn-outline-secondary btn-sm" role="button" download="00_maestro.do">Do-file 0 · Maestro</a> <a href="files/02-scripts/01_privaciones_MPM.do" class="btn btn-outline-secondary btn-sm" role="button" download="01_privaciones_MPM.do">Do-file 1 · Privaciones (MPM)</a></p>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Presentación</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Sesión 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Sesión 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Sesión 3</a></li></ul>
@@ -432,9 +433,9 @@ Figura&nbsp;1: Estructura de la Medida de Pobreza Multidimensional de Guinea Ecu
 <h3 class="unnumbered anchored" data-anchor-id="dimensiones-variables-e-indicadores">Dimensiones, variables e indicadores</h3>
 <div class="course-materials">
 <p><strong>Materiales · Sesión 1</strong><br>
-<a href="files/03-presentation/presentacion_sesion1.pdf" class="btn btn-outline-primary btn-sm" role="button" download="presentacion_sesion1.pdf">Presentación (PDF)</a> <a href="files/02-scripts/00_maestro.do" class="btn btn-outline-secondary btn-sm" role="button" download="00_maestro.do">Do-file 0 · Maestro</a> <a href="files/02-scripts/01_privaciones_MPM.do" class="btn btn-outline-secondary btn-sm" role="button" download="01_privaciones_MPM.do">Do-file 1 · Privaciones (MPM)</a></p>
+<a href="files/03-presentation/presentacion_sesion1.pdf" class="btn btn-outline-primary btn-sm" role="button" download="presentacion_sesion1.pdf">Presentación (PDF)</a></p>
 </div>
-<p><strong>Objetivo.</strong> Sentar las bases del MPM: qué son una dimensión, un indicador, una variable, un umbral y un peso, y cómo una pregunta de la ENH2 se convierte en Stata en un indicador de privación.</p>
+<p><strong>Objetivo:</strong> Comprender las bases del MPM: qué son una dimensión, un indicador, una variable, un umbral y un peso, y cómo una pregunta de la ENH2 se convierte en un indicador de privación.</p>
 <div class="s3-grid s3-route">
 <div class="s3-card">
 <p><span class="s3-num">1</span> <strong><a href="#s1-p1">De lo monetario a lo multidimensional</a></strong></p>
@@ -470,27 +471,27 @@ Figura&nbsp;1: Estructura de la Medida de Pobreza Multidimensional de Guinea Ecu
 <h4 class="s3-stage anchored" data-anchor-id="s1-p2"><span class="s3-num">2</span> Conceptos y diseño del MPM</h4>
 <div class="s3-grid s3-steps">
 <div class="s3-card">
-<p><span class="s3-kicker">Dimensión</span> Un aspecto del bienestar valioso en sí mismo.</p>
-<p><em>Ej.: educación.</em></p>
+<p><span class="s3-kicker">Dimensión</span> Un aspecto del bienestar que se considera valioso por sí mismo y que agrupa uno o varios indicadores.</p>
+<p><em>Ejemplo: educación.</em></p>
 </div>
 <div class="s3-card">
-<p><span class="s3-kicker">Indicador</span> La medida observable dentro de una dimensión.</p>
-<p><em>Ej.: logro educativo.</em></p>
+<p><span class="s3-kicker">Indicador</span> Medida concreta y observable con la que se evalúa cada dimensión.</p>
+<p><em>Ejemplo: años de escolaridad de los miembros del hogar.</em></p>
 </div>
 <div class="s3-card">
-<p><span class="s3-kicker">Variable</span> La pregunta de la encuesta que alimenta el indicador.</p>
-<p><em>Ej.: <code>q3_05_grado</code>.</em></p>
+<p><span class="s3-kicker">Variable</span> Pregunta del cuestionario de la encuesta cuyos datos se utilizan para construir el indicador.</p>
+<p><em>Ejemplo: <code>q3_05_grado</code> (último grado aprobado).</em></p>
 </div>
 <div class="s3-card">
-<p><span class="s3-kicker">Umbral</span> El mínimo que separa al hogar privado del no privado.</p>
-<p><em>Ej.: primaria completa.</em></p>
+<p><span class="s3-kicker">Umbral de privación</span> Nivel mínimo de logro que un hogar debe alcanzar en un indicador para no considerarse en situación de privación.</p>
+<p><em>Ejemplo: que al menos un miembro haya completado la primaria.</em></p>
 </div>
 <div class="s3-card">
-<p><span class="s3-kicker">Peso</span> La importancia de cada indicador; los pesos suman 1.</p>
-<p><em>Ej.: 1/6.</em></p>
+<p><span class="s3-kicker">Ponderación</span> Importancia relativa que se asigna a cada indicador dentro del índice, de modo que todas las ponderaciones suman 1</p>
+<p><em>Ejemplo: 1/6 para cada indicador de educación.</em></p>
 </div>
 </div>
-<p>El insumo es la Segunda Encuesta Nacional de Hogares (ENH2) del INEGE <span class="citation" data-cites="inege2023enh2">(<a href="#ref-inege2023enh2" role="doc-biblioref">Instituto Nacional de Estadística de Guinea Ecuatorial, 2023</a>)</span>. Con ella, el MPM de Guinea Ecuatorial combina <strong>tres dimensiones con el mismo peso (1/3)</strong>, repartido a partes iguales entre sus indicadores <span class="citation" data-cites="worldbank2025pea">(<a href="#ref-worldbank2025pea" role="doc-biblioref">World Bank, 2025a</a>)</span>:</p>
+<p>La fuente de datos es la Segunda Encuesta Nacional de Hogares (ENH2) del INEGE <span class="citation" data-cites="inege2023enh2">(<a href="#ref-inege2023enh2" role="doc-biblioref">Instituto Nacional de Estadística de Guinea Ecuatorial, 2023</a>)</span>. A partir de ella, el MPM de Guinea Ecuatorial se construye con <strong>tres dimensiones de igual peso (1/3 cada una)</strong>; dentro de cada dimensión, ese peso se reparte a partes iguales entre sus indicadores <span class="citation" data-cites="worldbank2025pea">(<a href="#ref-worldbank2025pea" role="doc-biblioref">World Bank, 2025a</a>)</span>:</p>
 <table class="table-striped table-hover caption-top table">
 <caption>Diseño del MPM de Guinea Ecuatorial</caption>
 <colgroup>
@@ -562,7 +563,7 @@ Figura&nbsp;1: Estructura de la Medida de Pobreza Multidimensional de Guinea Ecu
 <div id="fig-estructura-global" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infográfico con las tres dimensiones del IPM Global (salud, educación y nivel de vida), sus indicadores y pesos." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-estructura-global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="files/estructura_ipm_global.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y ponderaciones."><img src="files/estructura_ipm_global.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%" alt="Infográfico con las tres dimensiones del IPM Global (salud, educación y nivel de vida), sus indicadores y pesos."></a>
+<a href="files/04-imagen/estructura_ipm_global.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y ponderaciones."><img src="files/04-imagen/estructura_ipm_global.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%" alt="Infográfico con las tres dimensiones del IPM Global (salud, educación y nivel de vida), sus indicadores y pesos."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-estructura-global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y ponderaciones.
@@ -892,7 +893,7 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 <div id="fig-flujo-af" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagrama de flujo con matriz de privaciones, puntaje ponderado, la decisión c_i ≥ k, las ramas pobre / no pobre, y el cálculo de H, A y M0 con sus descomposiciones." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-flujo-af-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="files/flujo_af.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3: El método Alkire-Foster: de la matriz de privaciones a H, A y M_0, con el doble corte (k = 1/3)."><img src="files/flujo_af.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Diagrama de flujo con matriz de privaciones, puntaje ponderado, la decisión c_i ≥ k, las ramas pobre / no pobre, y el cálculo de H, A y M0 con sus descomposiciones."></a>
+<a href="files/04-imagen/flujo_af.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3: El método Alkire-Foster: de la matriz de privaciones a H, A y M_0, con el doble corte (k = 1/3)."><img src="files/04-imagen/flujo_af.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Diagrama de flujo con matriz de privaciones, puntaje ponderado, la decisión c_i ≥ k, las ramas pobre / no pobre, y el cálculo de H, A y M0 con sus descomposiciones."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flujo-af-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;3: El método Alkire-Foster: de la matriz de privaciones a <span class="math inline">\(H\)</span>, <span class="math inline">\(A\)</span> y <span class="math inline">\(M_0\)</span>, con el doble corte (<span class="math inline">\(k = 1/3\)</span>).
@@ -1457,7 +1458,7 @@ publicar. -->
 <div id="fig-estructura-mpmplus" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infográfico con las tres dimensiones del MPM+ (educación, infraestructura y monetaria), sus indicadores, pesos y umbrales de privación." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-estructura-mpmplus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="files/estructura_ipm_mpmplus.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadores, pesos y umbrales de privación."><img src="files/estructura_ipm_mpmplus.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:88.0%" alt="Infográfico con las tres dimensiones del MPM+ (educación, infraestructura y monetaria), sus indicadores, pesos y umbrales de privación."></a>
+<a href="files/04-imagen/estructura_ipm_mpmplus.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadores, pesos y umbrales de privación."><img src="files/04-imagen/estructura_ipm_mpmplus.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:88.0%" alt="Infográfico con las tres dimensiones del MPM+ (educación, infraestructura y monetaria), sus indicadores, pesos y umbrales de privación."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-estructura-mpmplus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadores, pesos y umbrales de privación.
@@ -1946,7 +1947,7 @@ Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadore
 <div id="fig-pasos-ipm" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infográfico con los ocho pasos para diseñar un IPM nacional agrupados en tres fases: marco (propósito y unidad), diseño de la medida (dimensiones, indicadores, umbrales y ponderaciones) y cálculo y difusión (umbral k y estimación)." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pasos-ipm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="files/pasos_ipm.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;5: Los ocho pasos para diseñar un IPM nacional, en tres fases: marco, diseño de la medida, y cálculo y difusión."><img src="files/pasos_ipm.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Infográfico con los ocho pasos para diseñar un IPM nacional agrupados en tres fases: marco (propósito y unidad), diseño de la medida (dimensiones, indicadores, umbrales y ponderaciones) y cálculo y difusión (umbral k y estimación)."></a>
+<a href="files/04-imagen/pasos_ipm.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;5: Los ocho pasos para diseñar un IPM nacional, en tres fases: marco, diseño de la medida, y cálculo y difusión."><img src="files/04-imagen/pasos_ipm.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Infográfico con los ocho pasos para diseñar un IPM nacional agrupados en tres fases: marco (propósito y unidad), diseño de la medida (dimensiones, indicadores, umbrales y ponderaciones) y cálculo y difusión (umbral k y estimación)."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pasos-ipm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;5: Los ocho pasos para diseñar un IPM nacional, en tres fases: marco, diseño de la medida, y cálculo y difusión.

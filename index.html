@@ -244,6 +244,7 @@ window.Quarto = {
 .course-materials p { margin: 0 0 .5rem 0; }
 .course-materials p:last-child { margin-bottom: 0; }
 .course-materials .btn { margin: 2px 4px 2px 0; }
+.glightbox-container .gslide-description { display: none !important; }
 /* Pestañas de sesión más visibles, tipo botón */
 .panel-tabset > .nav-tabs { gap: .35rem; border-bottom: 2px solid var(--bs-border-color, #dee2e6); }
 .panel-tabset > .nav-tabs .nav-link {
@@ -364,7 +365,7 @@ h4.s3-stage .s3-num { width: 2.1rem; height: 2.1rem; font-size: 1rem; margin-rig
 <p>Do-files <a href="files/02-scripts/00_maestro.do" class="btn btn-outline-secondary btn-sm" role="button" download="00_maestro.do">Do-file 0 · Maestro</a> <a href="files/02-scripts/01_privaciones_MPM.do" class="btn btn-outline-secondary btn-sm" role="button" download="01_privaciones_MPM.do">Do-file 1 · Privaciones (MPM)</a></p>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Presentación</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Sesión 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Sesión 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Sesión 3</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Presentación</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Sesión 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Referencias</a></li></ul>
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <section id="objetivos-de-aprendizaje" class="level3">
@@ -416,7 +417,7 @@ h4.s3-stage .s3-num { width: 2.1rem; height: 2.1rem; font-size: 1rem; margin-rig
 <section id="por-qué-una-medida-multidimensional" class="level3">
 <h3 class="anchored" data-anchor-id="por-qué-una-medida-multidimensional">¿Por qué una medida multidimensional?</h3>
 <p>El enfoque monetario define como pobre a quien vive con un ingreso o consumo por debajo de una línea de pobreza. Es una medida potente pero incompleta: dos hogares con el mismo ingreso pueden vivir realidades muy distintas (uno puede tener ingreso suficiente y aun así carecer de agua potable, saneamiento, electricidad o educación). Siguiendo el <strong>enfoque de capacidades de Amartya Sen</strong>, lo que importa no es solo cuánto tiene una persona, sino qué puede efectivamente hacer y ser con lo que tiene. La pobreza multidimensional mide <strong>privaciones simultáneas y superpuestas</strong> en salud, educación y nivel de vida, entre otras dimensiones, y permite responder no solo cuántos son pobres, sino en qué lo son <span class="citation" data-cites="sen1999development">(<a href="#ref-sen1999development" role="doc-biblioref">Sen, 1999</a>)</span>.</p>
-<div id="fig-estructura-portada" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagrama de la estructura del IPM con las dimensiones de educación, infraestructura e ingreso monetario, sus indicadores, umbrales y pesos." data-fig-align="center">
+<div id="fig-estructura-portada" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagrama de la estructura del IPM con las dimensiones de educación, infraestructura e ingreso monetario, sus indicadores, umbrales y pesos.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-estructura-portada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="files/04-imagen/estructura_ipm_sesion1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1: Estructura de la Medida de Pobreza Multidimensional de Guinea Ecuatorial: dimensiones, indicadores, umbrales de privación y ponderaciones."><img src="files/04-imagen/estructura_ipm_sesion1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%" alt="Diagrama de la estructura del IPM con las dimensiones de educación, infraestructura e ingreso monetario, sus indicadores, umbrales y pesos."></a>
@@ -430,7 +431,7 @@ Figura&nbsp;1: Estructura de la Medida de Pobreza Multidimensional de Guinea Ecu
 </div>
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <section id="dimensiones-variables-e-indicadores" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="dimensiones-variables-e-indicadores">Dimensiones, variables e indicadores</h3>
+<h3 class="unnumbered anchored">Dimensiones, variables e indicadores</h3>
 <div class="course-materials">
 <p><strong>Materiales · Sesión 1</strong><br>
 <a href="files/03-presentation/presentacion_sesion1.pdf" class="btn btn-outline-primary btn-sm" role="button" download="presentacion_sesion1.pdf">Presentación (PDF)</a></p>
@@ -560,7 +561,7 @@ Figura&nbsp;1: Estructura de la Medida de Pobreza Multidimensional de Guinea Ecu
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>El IPM Global 2025 cubre 109 países con tres dimensiones de peso <span class="math inline">\(1/3\)</span> (salud, educación y nivel de vida), repartido a partes iguales entre sus indicadores <span class="citation" data-cites="alkire2025globalmpi">(<a href="#ref-alkire2025globalmpi" role="doc-biblioref">Alkire et&nbsp;al., 2025</a>)</span>.</p>
-<div id="fig-estructura-global" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infográfico con las tres dimensiones del IPM Global (salud, educación y nivel de vida), sus indicadores y pesos." data-fig-align="center">
+<div id="fig-estructura-global" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Infográfico con las tres dimensiones del IPM Global (salud, educación y nivel de vida), sus indicadores y pesos.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-estructura-global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="files/04-imagen/estructura_ipm_global.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y ponderaciones."><img src="files/04-imagen/estructura_ipm_global.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%" alt="Infográfico con las tres dimensiones del IPM Global (salud, educación y nivel de vida), sus indicadores y pesos."></a>
@@ -576,17 +577,17 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 </div>
 </section>
 <section id="s1-p3" class="level4 s3-stage">
-<h4 class="s3-stage anchored" data-anchor-id="s1-p3"><span class="s3-num">3</span> Los seis indicadores en Stata</h4>
-<p>Cada pestaña muestra la regla, las preguntas del cuestionario que la alimentan y extractos del código de <code>01_privaciones_MPM.do</code>. Algunas variables base (<code>asistencia_escolar</code>, <code>electricity</code>, <code>imp_san_rec</code>, <code>imp_wat_rec</code>, <code>pcexp_ppp</code>) llegan construidas desde la limpieza de la base; el do-file documenta cómo se obtienen.</p>
+<h4 class="s3-stage anchored"><span class="s3-num">3</span> Los seis indicadores en Stata</h4>
+<p>Cada pestaña presenta la regla de privación del indicador, las preguntas del cuestionario en las que se basa y el código <code>01_privaciones_MPM.do</code>. Algunas variables de entrada (<code>asistencia_escolar</code>, <code>electricity</code>, <code>imp_san_rec</code>, <code>imp_wat_rec</code>, <code>pcexp_ppp</code>) ya vienen construidas desde la etapa de limpieza de datos; el do-file explica cómo se generan.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset s3-tabs">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Logro educativo</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Matrícula escolar</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Electricidad</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Saneamiento</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Agua mejorada</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">Pobreza monetaria</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Logro educativo</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Matrícula escolar</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Electricidad</a></li></ul>
 <div class="tab-content s3-tabs">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM · privado si…</span></p>
 <p>Ningún miembro de <strong>15 años o más</strong> (edad del 9.º grado si se empieza primaria a los 7) completó la <strong>primaria</strong> (<code>educat7 &gt;= 3</code>).</p>
 </div>
-<p><strong>Preguntas:</strong> 3.04 <code>q3_04_escuela</code> (¿asistió alguna vez?) y 3.05 <code>q3_05_grado</code> (grado más alto) → <code>educat7</code> → <code>dep_educ_com</code></p>
+<p><strong>Preguntas:</strong> <code>q3_04_escuela</code> (¿asistió alguna vez?) y <code>q3_05_grado</code> (grado más alto) → <code>educat7</code> → <code>dep_educ_com</code></p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -599,49 +600,6 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<table class="table-striped caption-top table">
-<caption>De la pregunta 3.05 a <code>educat7</code></caption>
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Grado alcanzado (3.05)</th>
-<th><code>educat7</code></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>0 Ninguno, 1 Preescolar, o nunca asistió (3.04)</td>
-<td>1 Ninguno</td>
-</tr>
-<tr class="even">
-<td>2–6 Grados 1 a 5</td>
-<td>2 Primaria incompleta</td>
-</tr>
-<tr class="odd">
-<td>7 Grado 6</td>
-<td>3 Primaria completa</td>
-</tr>
-<tr class="even">
-<td>8–12 y 14 ESBA 1–4, Bach 1, FP básica</td>
-<td>4 Secundaria incompleta</td>
-</tr>
-<tr class="odd">
-<td>13 y 15 Bach 2, FP avanzada</td>
-<td>5 Secundaria completa</td>
-</tr>
-<tr class="even">
-<td>17 Diplomado no universitario</td>
-<td>6 Post-secundaria no universitaria</td>
-</tr>
-<tr class="odd">
-<td>16, 18 y 19 Universidad (no egresado), graduado, posgrado</td>
-<td>7 Universidad</td>
-</tr>
-</tbody>
-</table>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">global</span> eduage 15     <span class="co">// Edad mínima para considerar "adulto" en educación</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Paso 1 · mayor nivel alcanzado en 7 categorías (3.04 y 3.05 -&gt; educat7)</span></span>
@@ -666,12 +624,12 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 </div>
 </div>
 </div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM · privado si…</span></p>
 <p>Algún niño o niña de <strong>7 a 14 años</strong> no asiste a la escuela (curso 2021–2022). Un hogar sin niños de esa edad no está privado.</p>
 </div>
-<p><strong>Pregunta:</strong> 3.08 <code>q3_08_asistio</code> → <code>asistencia_escolar</code> → <code>dep_educ_enr</code></p>
+<p><strong>Pregunta:</strong> <code>q3_08_asistio</code> → <code>asistencia_escolar</code> → <code>dep_educ_enr</code></p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -705,13 +663,42 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 </div>
 </div>
 </div>
-<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM · privado si…</span></p>
 <p>El hogar <strong>no tiene electricidad</strong> como fuente principal de alumbrado.</p>
-<p><span class="s3-muted">Cuentan como electricidad: 1 red pública, 2 placa solar, 3–4 generador. No cuentan: petróleo o queroseno, gas, batería, vela, leña u otro.</span></p>
-</div>
-<p><strong>Pregunta:</strong> 2.31 <code>q2_31_energiaLuz</code> → <code>electricity</code> → <code>dep_infra_elec</code></p>
+<table class="table-sm s3-muted small caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Código</th>
+<th style="text-align: left;">Fuente de alumbrado</th>
+<th style="text-align: center;">¿Cuenta como electricidad?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Red pública</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Placa solar</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3–4</td>
+<td style="text-align: left;">Generador</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5–10</td>
+<td style="text-align: left;">Petróleo o queroseno, gas, batería, vela, leña u otro</td>
+<td style="text-align: center;">No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pregunta:</strong> <code>q2_31_energiaLuz</code> → <code>electricity</code> → <code>dep_infra_elec</code></p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -730,12 +717,57 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 </div>
 </div>
 </div>
-</div>
-<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<section id="saneamiento" class="level5">
+<h5 class="anchored" data-anchor-id="saneamiento">Saneamiento</h5>
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM · privado si…</span></p>
 <p>El baño <strong>no es de tecnología mejorada</strong> <strong>o</strong> se <strong>comparte</strong> con otros hogares (estándar JMP de OMS-UNICEF): basta con fallar uno de los dos criterios.</p>
-<p><span class="s3-muted">Tecnología mejorada: W.C. con descarga de agua o conectado a alcantarillado, río/mar o pozo ciego, y letrina. No mejorada: hoyo abierto, baño público, sin baño u otro.</span></p>
+<table class="table-sm s3-muted small caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 31%">
+<col style="width: 51%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Código</th>
+<th style="text-align: left;">Tipo de baño</th>
+<th style="text-align: center;">¿Tecnología mejorada?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">W.C. con descarga de agua, o conectado a alcantarillado, río/mar o pozo ciego</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Letrina</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Hoyo abierto</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Baño público</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Sin baño</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Otro</td>
+<td style="text-align: center;">No</td>
+</tr>
+</tbody>
+</table>
 </div>
 <p><strong>Preguntas:</strong> 2.28 tipo de baño, 2.28B–C conexión del W.C. y 2.29 uso exclusivo → <code>imp_san_rec</code> → <code>dep_infra_imps</code></p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
@@ -768,11 +800,13 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">// Privación</span></span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> dep_infra_imps = (imp_san_rec==0) <span class="kw">if</span> imp_san_rec~=.</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El saneamiento se pregunta una vez por vivienda, así que el dato ya está a nivel de hogar.</p>
 </div>
 </div>
 </div>
-</div>
-<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+</section>
+<section id="agua-mejorada" class="level5">
+<h5 class="anchored" data-anchor-id="agua-mejorada">Agua mejorada</h5>
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM · privado si…</span></p>
 <p>La fuente principal de agua <strong>no es mejorada</strong>. El pozo público solo cuenta en zona urbana, y ningún pozo cuenta si el hogar trata el agua (se lee como señal de que no la considera segura).</p>
@@ -802,8 +836,9 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 </div>
 </div>
 </div>
-</div>
-<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
+</section>
+<section id="pobreza-monetaria" class="level5">
+<h5 class="anchored" data-anchor-id="pobreza-monetaria">Pobreza monetaria</h5>
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM · privado si…</span></p>
 <p>El gasto per cápita es menor a <strong>3,00 USD por persona y día</strong> (PPA 2021), la línea de pobreza extrema del Banco Mundial actualizada en junio de 2025 <span class="citation" data-cites="worldbank2025povertylines">(<a href="#ref-worldbank2025povertylines" role="doc-biblioref">World Bank, 2025b</a>)</span>. Es un solo indicador con peso 1/3. La Sesión 3 usa una línea más alta (8,30 USD) para el MPM+.</p>
@@ -827,10 +862,8 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 </div>
 </div>
 </div>
-</div>
-</div>
-</div>
 </section>
+</div>
 <section id="s1-p4" class="level4 s3-stage">
 <h4 class="s3-stage anchored" data-anchor-id="s1-p4"><span class="s3-num">4</span> Cierre</h4>
 <div class="s3-grid cols-2">
@@ -859,9 +892,8 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 <li>Manual de referencia del método <span class="citation" data-cites="alkire2015multidimensional">(<a href="#ref-alkire2015multidimensional" role="doc-biblioref">Alkire et&nbsp;al., 2015</a>)</span>.</li>
 </ul>
 </section>
-</section>
-</div>
-<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
+<section id="sesión-2" class="level2">
+<h2 class="anchored" data-anchor-id="sesión-2">Sesión 2</h2>
 <section id="cálculo-del-ipm-y-sus-descomposiciones-con-mpitb" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="cálculo-del-ipm-y-sus-descomposiciones-con-mpitb">Cálculo del IPM y sus descomposiciones con <code>mpitb</code></h3>
 <div class="course-materials">
@@ -890,7 +922,7 @@ Figura&nbsp;2: Estructura del IPM Global (OPHI-PNUD): dimensiones, indicadores y
 <section id="s2-p1" class="level4 s3-stage">
 <h4 class="s3-stage anchored" data-anchor-id="s2-p1"><span class="s3-num">1</span> El método Alkire-Foster</h4>
 <p>El método parte de la matriz de privaciones de la Sesión 1 (<span class="math inline">\(g_{ij} = 1\)</span> si el hogar <span class="math inline">\(i\)</span> está privado en el indicador <span class="math inline">\(j\)</span>) y aplica un <strong>doble corte</strong>: un umbral dentro de cada indicador y otro, <span class="math inline">\(k\)</span>, entre indicadores <span class="citation" data-cites="alkire2011counting">(<a href="#ref-alkire2011counting" role="doc-biblioref">Alkire &amp; Foster, 2011</a>)</span>.</p>
-<div id="fig-flujo-af" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagrama de flujo con matriz de privaciones, puntaje ponderado, la decisión c_i ≥ k, las ramas pobre / no pobre, y el cálculo de H, A y M0 con sus descomposiciones." data-fig-align="center">
+<div id="fig-flujo-af" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagrama de flujo con matriz de privaciones, puntaje ponderado, la decisión c_i ≥ k, las ramas pobre / no pobre, y el cálculo de H, A y M0 con sus descomposiciones.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-flujo-af-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="files/04-imagen/flujo_af.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3: El método Alkire-Foster: de la matriz de privaciones a H, A y M_0, con el doble corte (k = 1/3)."><img src="files/04-imagen/flujo_af.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Diagrama de flujo con matriz de privaciones, puntaje ponderado, la decisión c_i ≥ k, las ramas pobre / no pobre, y el cálculo de H, A y M0 con sus descomposiciones."></a>
@@ -1425,8 +1457,9 @@ publicar. -->
 </ul>
 </section>
 </section>
-</div>
-<div id="tabset-3-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-4-tab">
+</section>
+<section id="sesión-3" class="level2">
+<h2 class="anchored" data-anchor-id="sesión-3">Sesión 3</h2>
 <section id="construir-el-mpm-indicador-por-indicador" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="construir-el-mpm-indicador-por-indicador">Construir el MPM+, indicador por indicador</h3>
 <div class="course-materials">
@@ -1455,7 +1488,7 @@ publicar. -->
 <section id="s3-p1" class="level4 s3-stage">
 <h4 class="s3-stage anchored" data-anchor-id="s3-p1"><span class="s3-num">1</span> Del MPM al MPM+</h4>
 <p>La estructura no cambia: <strong>3 dimensiones, 6 indicadores, los mismos pesos y <span class="math inline">\(k = 1/3\)</span></strong>. Lo que cambia son los <strong>umbrales</strong>. El MPM estándar verifica mínimos básicos (acceso a servicios, matrícula, primaria completa y la línea de pobreza extrema de 3,00 USD). El MPM+ mide la <strong>calidad y continuidad</strong> de los servicios y la <strong>trayectoria escolar</strong>, exige <strong>secundaria básica</strong> y usa la línea de <strong>8,30 USD</strong> de los países de ingreso medio-alto. Ambos juegos de umbrales provienen de la Evaluación de Pobreza y Equidad del Banco Mundial para Guinea Ecuatorial, calculada sobre la ENH2 <span class="citation" data-cites="worldbank2025pea worldbank2025povertylines inege2023enh2">(<a href="#ref-inege2023enh2" role="doc-biblioref">Instituto Nacional de Estadística de Guinea Ecuatorial, 2023</a>; <a href="#ref-worldbank2025pea" role="doc-biblioref">World Bank, 2025a</a>, <a href="#ref-worldbank2025povertylines" role="doc-biblioref">2025b</a>)</span>.</p>
-<div id="fig-estructura-mpmplus" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infográfico con las tres dimensiones del MPM+ (educación, infraestructura y monetaria), sus indicadores, pesos y umbrales de privación." data-fig-align="center">
+<div id="fig-estructura-mpmplus" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Infográfico con las tres dimensiones del MPM+ (educación, infraestructura y monetaria), sus indicadores, pesos y umbrales de privación.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-estructura-mpmplus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="files/04-imagen/estructura_ipm_mpmplus.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadores, pesos y umbrales de privación."><img src="files/04-imagen/estructura_ipm_mpmplus.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:88.0%" alt="Infográfico con las tres dimensiones del MPM+ (educación, infraestructura y monetaria), sus indicadores, pesos y umbrales de privación."></a>
@@ -1502,9 +1535,9 @@ Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadore
 </div>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset s3-tabs">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Logro educativo</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Matrícula escolar</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Electricidad</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Saneamiento</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">Agua mejorada</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-6" role="tab" aria-controls="tabset-2-6" aria-selected="false" href="">Pobreza monetaria</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Logro educativo</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Matrícula escolar</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Electricidad</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Saneamiento</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Agua mejorada</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">Pobreza monetaria</a></li></ul>
 <div class="tab-content s3-tabs">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="s3-grid s3-rule">
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM+ · privado si…</span></p>
@@ -1554,7 +1587,7 @@ Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadore
 </div>
 </div>
 </div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="s3-grid s3-rule">
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM+ · privado si…</span></p>
@@ -1607,7 +1640,7 @@ Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadore
 </div>
 </div>
 </div>
-<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div class="s3-grid s3-rule">
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM+ · privado si…</span></p>
@@ -1646,7 +1679,7 @@ Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadore
 </div>
 </div>
 </div>
-<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <div class="s3-grid s3-rule">
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM+ · privado si… (igual que el MPM)</span></p>
@@ -1684,7 +1717,7 @@ Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadore
 </div>
 </div>
 </div>
-<div id="tabset-2-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-5-tab">
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <div class="s3-grid s3-rule">
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM+ · privado si…</span></p>
@@ -1726,7 +1759,7 @@ Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadore
 </div>
 </div>
 </div>
-<div id="tabset-2-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-6-tab">
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
 <div class="s3-grid s3-rule">
 <div class="s3-card is-accent">
 <p><span class="s3-kicker">MPM+ · privado si…</span></p>
@@ -1944,7 +1977,7 @@ Figura&nbsp;4: Estructura del MPM+ de Guinea Ecuatorial: dimensiones, indicadore
 </div>
 </div>
 <p><strong>Para seguir: diseñe su propio IPM.</strong> El MPM y el MPM+ son solo dos de las medidas posibles. Con el marco de OPHI, cada equipo puede diseñar la suya y justificar cada decisión <span class="citation" data-cites="undpophi2019handbook">(<a href="#ref-undpophi2019handbook" role="doc-biblioref">UNDP &amp; OPHI, 2019</a>)</span>.</p>
-<div id="fig-pasos-ipm" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Infográfico con los ocho pasos para diseñar un IPM nacional agrupados en tres fases: marco (propósito y unidad), diseño de la medida (dimensiones, indicadores, umbrales y ponderaciones) y cálculo y difusión (umbral k y estimación)." data-fig-align="center">
+<div id="fig-pasos-ipm" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Infográfico con los ocho pasos para diseñar un IPM nacional agrupados en tres fases: marco (propósito y unidad), diseño de la medida (dimensiones, indicadores, umbrales y ponderaciones) y cálculo y difusión (umbral k y estimación).">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pasos-ipm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="files/04-imagen/pasos_ipm.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;5: Los ocho pasos para diseñar un IPM nacional, en tres fases: marco, diseño de la medida, y cálculo y difusión."><img src="files/04-imagen/pasos_ipm.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Infográfico con los ocho pasos para diseñar un IPM nacional agrupados en tres fases: marco (propósito y unidad), diseño de la medida (dimensiones, indicadores, umbrales y ponderaciones) y cálculo y difusión (umbral k y estimación)."></a>
@@ -2028,6 +2061,7 @@ Figura&nbsp;5: Los ocho pasos para diseñar un IPM nacional, en tres fases: marc
 </ul>
 </section>
 </section>
+</section>
 </div>
 </div>
 </div>
@@ -2088,8 +2122,10 @@ Figura&nbsp;5: Los ocho pasos para diseñar un IPM nacional, en tres fases: marc
   });
 })();
 </script>
-<section id="referencias" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="referencias">Referencias</h2>
+</section>
+</section>
+</div>
+<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-alkire2011counting" class="csl-entry" role="listitem">
 Alkire, S., &amp; Foster, J. (2011). Counting and multidimensional poverty measurement. <em>Journal of Public Economics</em>, <em>95</em>(7-8), 476-487. <a href="https://doi.org/10.1016/j.jpubeco.2010.11.006">https://doi.org/10.1016/j.jpubeco.2010.11.006</a>
@@ -2144,7 +2180,9 @@ referencia oficial si existe (ver entrada `inege2023enh2` en referencias.bib). -
 </div>
 
 
-</section>
+</div>
+</div>
+</div>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -447,7 +447,7 @@ OMS-UNICEF): basta con fallar uno de los dos criterios.
 | 6      | Otro         | No                    |
 
 : {.table-sm .s3-muted}
-
+:::
 
 **Preguntas:** 2.28 tipo de baño, 2.28B–C conexión del W.C. y 2.29 uso exclusivo → `imp_san_rec` →
 `dep_infra_imps`
@@ -475,6 +475,7 @@ gen dep_infra_imps = (imp_san_rec==0) if imp_san_rec~=.
 ```
 El saneamiento se pregunta una vez por vivienda, así que el dato ya está a nivel de hogar.
 :::
+
 
 ##### Agua mejorada
 

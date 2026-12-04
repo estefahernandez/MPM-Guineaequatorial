@@ -66,6 +66,7 @@ main table td code { overflow-wrap: anywhere; white-space: normal; }
 .s3-grid { display: grid; gap: .75rem; margin: 1rem 0 1.25rem;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .s3-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.s3-grid.cols-1 { grid-template-columns: 1fr; }
 .s3-card { background: #f6f8fb; border: 1px solid #e1e7ef; border-radius: .7rem; padding: .85rem 1rem; }
 .s3-card p, .s3-card li { margin: 0 0 .4rem; text-align: left; hyphens: manual; }
 .s3-card > :last-child { margin-bottom: 0; }
@@ -115,6 +116,12 @@ h4.s3-stage .s3-num { width: 2.1rem; height: 2.1rem; font-size: 1rem; margin-rig
   margin: .55rem 0; font-size: .92rem; }
 .s3-track { display: flex; flex-direction: column; gap: 3px; }
 .s3-track i { display: block; height: .6rem; border-radius: .2rem; }
+.s3-pair .s3-row { grid-template-columns: 9.5rem minmax(0, 1fr); }
+.s3-bl { display: flex; align-items: center; gap: .4rem; }
+.s3-bl i { flex: none; }
+.s3-bl em { font-style: normal; font-size: .75rem; line-height: 1; color: #6b7785; white-space: nowrap;
+  font-variant-numeric: tabular-nums; }
+.s3-bl em b { color: #1f3b57; }
 .s3-val { text-align: right; white-space: nowrap; color: #6b7785; font-variant-numeric: tabular-nums; }
 .s3-val b { color: #1f3b57; }
 .s3-stack { margin: .6rem 0 1rem; }
@@ -139,8 +146,12 @@ h4.s3-stage .s3-num { width: 2.1rem; height: 2.1rem; font-size: 1rem; margin-rig
 .s3-t1 { position: relative; background: #edf1f6; height: .8rem; border-radius: .25rem; }
 .s3-t1 i { display: block; height: 100%; border-radius: .25rem; background: #34689e; }
 .s3-t1 i.hi { background: #c05f3f; }
-.s3-t1::after { content: ""; position: absolute; left: var(--ref); top: -4px; bottom: -4px;
-  border-left: 2px dashed #1f3b57; }
+.s3-t1::after { content: ""; position: absolute; left: var(--ref); top: -.75rem; bottom: -.75rem;
+  border-left: 2px solid #1f3b57; }
+.s3-hb .s3-ref-row { margin-top: .7rem; }
+.s3-reflab { position: relative; height: 1.2rem; }
+.s3-reflab span { position: absolute; left: var(--ref); transform: translateX(-50%); white-space: nowrap;
+  font-size: .8rem; font-weight: 600; color: #1f3b57; }
 @media (max-width: 768px) {
   .s3-route, .s3-steps, .s3-formulas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -149,6 +160,8 @@ h4.s3-stage .s3-num { width: 2.1rem; height: 2.1rem; font-size: 1rem; margin-rig
   .s3-row { grid-template-columns: 6.6rem minmax(0, 1fr) 5.6rem; gap: .5rem; font-size: .82rem; }
   h4.s3-stage { font-size: 1.25rem; }
   .s3-hb .s3-row { grid-template-columns: 6.6rem minmax(0, 1fr) 3.8rem; }
+  .s3-pair .s3-row { grid-template-columns: 6.6rem minmax(0, 1fr); }
+  .s3-bar100 i { font-size: .68rem; }
 }
 </style>
 ```
@@ -174,7 +187,9 @@ MPM internacionales
 Do-files
 [Do-file 0 · Maestro](files/02-scripts/00_maestro.do){.btn .btn-outline-secondary .btn-sm role="button" download="00_maestro.do"}
 [Do-file 1 · Privaciones (MPM)](files/02-scripts/01_privaciones_MPM.do){.btn .btn-outline-secondary .btn-sm role="button" download="01_privaciones_MPM.do"}
-
+[Do-file 2+ · Privaciones (MPM+)](files/02-scripts/02_privaciones_MPMplus.do){.btn .btn-outline-secondary .btn-sm role="button" download="02_privaciones_MPMplus.do"}
+[Do-file 3 · Cálculo manual](files/02-scripts/03_calculo_mpm.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm.do"}
+[Do-file 3 · mpitb](files/02-scripts/03_calculo_mpm_mpitb.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm_mpitb.do"}
 :::
 
 ::: {.panel-tabset}
@@ -339,6 +354,19 @@ Cada pestaña presenta la regla de privación del indicador, las preguntas del c
 
 Ningún miembro de **15 años o más** (edad del 9.º grado si se empieza primaria a los 7) completó la
 **primaria** (`educat7 >= 3`).
+
+| Código | Grado más alto alcanzado | ¿Primaria completa? |
+|:------:|:-------------------------|:-------------------:|
+| —      | Nunca asistió a la escuela | No |
+| 0–1    | Ninguno o preescolar       | No |
+| 2–6    | Grados 1 a 5 de primaria   | No |
+| 7      | Grado 6 de primaria        | Sí |
+| 8–11   | ESBA 1 a 4 (secundaria básica) | Sí |
+| 12–13  | Bachillerato 1 y 2         | Sí |
+| 14–15  | Formación técnico-profesional básica o avanzada | Sí |
+| 16–19  | Universidad, diplomado no universitario o posgrado | Sí |
+
+: {.table-sm .s3-muted}
 :::
 
 **Preguntas:** `q3_04_escuela` (¿asistió alguna vez?) y `q3_05_grado` (grado más alto) → `educat7` → `dep_educ_com`
@@ -376,6 +404,14 @@ replace dep_educ_com = 1 if temp3==0
 
 Algún niño o niña de **7 a 14 años** no asiste a la escuela (curso 2021–2022). Un hogar sin niños de
 esa edad no está privado.
+
+| Situación de los niños de 7 a 14 años en el hogar | ¿Hogar privado? |
+|:--------------------------------------------------|:---------------:|
+| No hay niños de 7 a 14 años                        | No |
+| Todos asisten a la escuela (3.08 = Sí)             | No |
+| Al menos uno no asiste (3.08 = No)                 | Sí |
+
+: {.table-sm .s3-muted}
 :::
 
 **Pregunta:** `q3_08_asistio` → `asistencia_escolar` → `dep_educ_enr`
@@ -429,6 +465,7 @@ gen dep_infra_elec = (electricity==0) if electricity~=.
 
 El alumbrado se pregunta una vez por vivienda, así que el dato ya está a nivel de hogar.
 :::
+
 
 ##### Saneamiento
 
@@ -486,8 +523,21 @@ El saneamiento se pregunta una vez por vivienda, así que el dato ya está a niv
 La fuente principal de agua **no es mejorada**. El pozo público solo cuenta en zona urbana, y ningún
 pozo cuenta si el hogar trata el agua (se lee como señal de que no la considera segura).
 
-[Mejoradas: grifo dentro o fuera de la vivienda, grifo público y pozos (con esas salvedades). No
-mejoradas: río o lago, manantial, camión cisterna, agua embotellada, otra vivienda u otro.]{.s3-muted}
+| Código | Fuente de agua para beber | ¿Fuente mejorada? |
+|:------:|:--------------------------|:-----------------:|
+| 1      | Grifo dentro de la vivienda | Sí |
+| 2      | Grifo fuera de la vivienda  | Sí |
+| 3      | Grifo público               | Sí |
+| 4      | Pozo público                | Sí, solo en zona urbana y si no se trata el agua |
+| 5      | Pozo privado                | Sí, si no se trata el agua |
+| 6      | Río o lago                  | No |
+| 7      | Manantial                   | No |
+| 8      | Camión cisterna o tonel     | No |
+| 9      | Agua embotellada            | No |
+| 10     | Otra vivienda, empresa o institución | No |
+| 11     | Otro                        | No |
+
+: {.table-sm .s3-muted}
 :::
 
 **Preguntas:** 2.25 `q2_25_aguaTomar`, 2.27 `q2_27_tratamientoAgua` y zona (`rural`) → `imp_wat_rec`
@@ -513,7 +563,7 @@ gen dep_infra_impw = (imp_wat_rec==0) if imp_wat_rec~=.
 
 El gasto per cápita es menor a **3,00 USD por persona y día** (PPA 2021), la línea de pobreza extrema
 del Banco Mundial actualizada en junio de 2025 [@worldbank2025povertylines]. Es un solo indicador con
-peso 1/3. La Sesión 3 usa una línea más alta (8,30 USD) para el MPM+.
+peso 1/3. La Sesión 3 usa una línea más alta para el MPM+.
 :::
 
 **Variable:** `pcexp_ppp` → `dep_poor1`
@@ -530,7 +580,7 @@ gen dep_poor1 = welfare_ppp< 3 if welfare_ppp~=.
 
 #### [4]{.s3-num} Cierre {#s1-p4 .s3-stage}
 
-::: {.s3-grid .cols-2}
+::: {.s3-grid .cols-1}
 ::: {.s3-card}
 [Buenas prácticas]{.s3-kicker}
 
@@ -561,8 +611,6 @@ gen dep_poor1 = welfare_ppp< 3 if welfare_ppp~=.
 ::: {.course-materials}
 **Materiales · Sesión 2**\
 [Presentación (PDF)](files/03-presentation/presentacion_sesion2.pdf){.btn .btn-outline-primary .btn-sm role="button" download="presentacion_sesion2.pdf"}
-[Do-file 3 · Cálculo manual](files/02-scripts/03_calculo_mpm.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm.do"}
-[Do-file 3 · mpitb](files/02-scripts/03_calculo_mpm_mpitb.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm_mpitb.do"}
 :::
 
 **Objetivo.** Calcular el IPM con el método Alkire-Foster, primero a mano y después con `mpitb`, y
@@ -802,15 +850,15 @@ donde $hdk_j$ es el porcentaje de personas privadas **y** pobres; las seis suman
 ```{=html}
 <div class="s3-stack" role="img" aria-label="Contribución al M0: pobreza monetaria 34,1 %, logro educativo 8,6 %, matrícula 2,7 %, electricidad 16,1 %, saneamiento 20,1 %, agua 18,4 %.">
   <div class="s3-bar100">
-    <i style="width:34.1%;background:#c05f3f">34,1 %</i><i style="width:8.6%;background:#34689e"></i><i style="width:2.7%;background:#6a9bcc"></i><i style="width:16.1%;background:#0b5d55">16,1 %</i><i style="width:20.1%;background:#0f857b">20,1 %</i><i style="width:18.4%;background:#12b3a8">18,4 %</i>
+    <i title="Pobreza monetaria 34,1 %" style="width:34.1%;background:#c05f3f">34,1 %</i><i title="Logro educativo 8,6 %" style="width:8.6%;background:#34689e">8,6 %</i><i title="Matrícula 2,7 %" style="width:2.7%;background:#6a9bcc"></i><i title="Electricidad 16,1 %" style="width:16.1%;background:#0b5d55">16,1 %</i><i title="Saneamiento 20,1 %" style="width:20.1%;background:#0f857b">20,1 %</i><i title="Agua 18,4 %" style="width:18.4%;background:#12b3a8">18,4 %</i>
   </div>
   <div class="s3-legend">
-    <span><i class="sw" style="background:#c05f3f"></i>Pobreza monetaria 34,1 %</span>
-    <span><i class="sw" style="background:#34689e"></i>Logro educativo 8,6 %</span>
-    <span><i class="sw" style="background:#6a9bcc"></i>Matrícula 2,7 %</span>
-    <span><i class="sw" style="background:#0b5d55"></i>Electricidad 16,1 %</span>
-    <span><i class="sw" style="background:#0f857b"></i>Saneamiento 20,1 %</span>
-    <span><i class="sw" style="background:#12b3a8"></i>Agua 18,4 %</span>
+    <span><i class="sw" style="background:#c05f3f"></i>Pobreza monetaria</span>
+    <span><i class="sw" style="background:#34689e"></i>Logro educativo</span>
+    <span><i class="sw" style="background:#6a9bcc"></i>Matrícula</span>
+    <span><i class="sw" style="background:#0b5d55"></i>Electricidad</span>
+    <span><i class="sw" style="background:#0f857b"></i>Saneamiento</span>
+    <span><i class="sw" style="background:#12b3a8"></i>Agua</span>
   </div>
 </div>
 ```
@@ -862,6 +910,7 @@ publicar. -->
   <div class="s3-row"><span>Bioko Sur</span><div class="s3-t1"><i style="width:32.4%"></i></div><span class="s3-val"><b>0,0809</b></span></div>
   <div class="s3-row"><span>Litoral</span><div class="s3-t1"><i style="width:21.6%"></i></div><span class="s3-val"><b>0,0540</b></span></div>
   <div class="s3-row"><span>Bioko Norte</span><div class="s3-t1"><i style="width:5.1%"></i></div><span class="s3-val"><b>0,0128</b></span></div>
+  <div class="s3-row s3-ref-row"><span></span><div class="s3-reflab"><span>M₀ nacional = 0,0859</span></div><span></span></div>
 </div>
 ```
 
@@ -870,7 +919,7 @@ Por provincia, Kié-Ntem concentra la mayor pobreza multidimensional y Bioko Nor
 
 #### [4]{.s3-num} Cierre {#s2-p4 .s3-stage}
 
-::: {.s3-grid .cols-2}
+::: {.s3-grid .cols-1}
 ::: {.s3-card}
 [Antes de publicar un IPM]{.s3-kicker}
 
@@ -911,16 +960,10 @@ Por provincia, Kié-Ntem concentra la mayor pobreza multidimensional y Bioko Nor
 ::: {.course-materials}
 **Materiales · Sesión 3**\
 [Presentación (PDF)](files/03-presentation/presentacion_sesion3.pdf){.btn .btn-outline-primary .btn-sm role="button" download="presentacion_sesion3.pdf"}
-[Do-file 0 · Maestro](files/02-scripts/00_maestro.do){.btn .btn-outline-secondary .btn-sm role="button" download="00_maestro.do"}
-[Do-file 1+ · Privaciones (MPM+)](files/02-scripts/01_privaciones_MPMplus.do){.btn .btn-outline-secondary .btn-sm role="button" download="01_privaciones_MPMplus.do"}
-[Do-file 3 · Cálculo manual](files/02-scripts/03_calculo_mpm.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm.do"}
-[Do-file 3 · mpitb](files/02-scripts/03_calculo_mpm_mpitb.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm_mpitb.do"}
 [Do-file 4 · Figuras](files/02-scripts/04_exportar_figuras.do){.btn .btn-outline-secondary .btn-sm role="button" download="04_exportar_figuras.do"}
 :::
 
-**Objetivo.** Construir el **MPM+**, el mismo MPM de las sesiones anteriores con **umbrales más
-exigentes**, pensados para un país de ingreso medio-alto: de la pregunta del cuestionario a la regla
-de privación, de la regla al código y, con `mpitb`, al índice [@worldbank2025pea].
+**Objetivo:** Construir el **MPM+**, una versión del MPM de las sesiones anteriores con **umbrales más exigentes**, acordes con un país de ingreso medio-alto [@worldbank2025pea]. Recorreremos el proceso completo: de la pregunta del cuestionario a la regla de privación, de la regla al código y, con `mpitb`, del código al índice.
 
 ::: {.s3-grid .s3-route}
 ::: {.s3-card}
@@ -959,11 +1002,11 @@ Evaluación de Pobreza y Equidad del Banco Mundial para Guinea Ecuatorial, calcu
 
 ::: {.callout-note collapse="true" icon=false title="<i class='bi bi-database'></i> Datos de práctica y cómo activar el MPM+"}
 Las cifras de esta sesión se calculan con `sample_data.dta`, una muestra aleatoria del **10 % de los
-hogares de la ENH2** (707 hogares; `06_Sample_dataraw.do`, `set seed 12345`). Al ser una muestra, no
+hogares de la ENH2**). Al ser una muestra, no
 coinciden exactamente con los resultados de la encuesta completa.
 
 La base y la variante se eligen en `00_maestro.do`. Con `MPMplus` se ejecuta
-`01_privaciones_MPMplus.do` en lugar de `01_privaciones_MPM.do`; el resto del flujo no cambia y cada
+`01_privaciones_MPMplus.do` en lugar de `02_privaciones_MPM.do`; el resto del flujo no cambia y cada
 variante guarda sus propios resultados (`MPM_results.dta`, `MPMplus_results.dta`).
 
 ```stata
@@ -1236,12 +1279,12 @@ esa sola privación.
 ```{=html}
 <div class="s3-pair" role="img" aria-label="Privación por indicador, MPM frente a MPM+: logro educativo 8,1 y 31,0 %; matrícula 2,2 y 18,0 %; electricidad 15,3 y 52,9 %; saneamiento 37,5 y 37,5 %; agua 27,8 y 30,2 %; pobreza monetaria 7,9 y 52,0 %.">
   <div class="s3-legend"><span><i class="sw mpm"></i>MPM</span><span><i class="sw plus"></i>MPM+</span></div>
-  <div class="s3-row"><span>Logro educativo</span><div class="s3-track"><i class="mpm" style="width:8.1%"></i><i class="plus" style="width:31.0%"></i></div><span class="s3-val">8,1 → <b>31,0 %</b></span></div>
-  <div class="s3-row"><span>Matrícula escolar</span><div class="s3-track"><i class="mpm" style="width:2.2%"></i><i class="plus" style="width:18.0%"></i></div><span class="s3-val">2,2 → <b>18,0 %</b></span></div>
-  <div class="s3-row"><span>Electricidad</span><div class="s3-track"><i class="mpm" style="width:15.3%"></i><i class="plus" style="width:52.9%"></i></div><span class="s3-val">15,3 → <b>52,9 %</b></span></div>
-  <div class="s3-row"><span>Saneamiento</span><div class="s3-track"><i class="mpm" style="width:37.5%"></i><i class="plus" style="width:37.5%"></i></div><span class="s3-val">37,5 → <b>37,5 %</b></span></div>
-  <div class="s3-row"><span>Agua mejorada</span><div class="s3-track"><i class="mpm" style="width:27.8%"></i><i class="plus" style="width:30.2%"></i></div><span class="s3-val">27,8 → <b>30,2 %</b></span></div>
-  <div class="s3-row"><span>Pobreza monetaria</span><div class="s3-track"><i class="mpm" style="width:7.9%"></i><i class="plus" style="width:52.0%"></i></div><span class="s3-val">7,9 → <b>52,0 %</b></span></div>
+  <div class="s3-row"><span>Logro educativo</span><div class="s3-track"><div class="s3-bl"><i class="mpm" style="width:8.1%"></i><em>8,1 %</em></div><div class="s3-bl"><i class="plus" style="width:31.0%"></i><em><b>31,0 %</b></em></div></div></div>
+  <div class="s3-row"><span>Matrícula escolar</span><div class="s3-track"><div class="s3-bl"><i class="mpm" style="width:2.2%"></i><em>2,2 %</em></div><div class="s3-bl"><i class="plus" style="width:18.0%"></i><em><b>18,0 %</b></em></div></div></div>
+  <div class="s3-row"><span>Electricidad</span><div class="s3-track"><div class="s3-bl"><i class="mpm" style="width:15.3%"></i><em>15,3 %</em></div><div class="s3-bl"><i class="plus" style="width:52.9%"></i><em><b>52,9 %</b></em></div></div></div>
+  <div class="s3-row"><span>Saneamiento</span><div class="s3-track"><div class="s3-bl"><i class="mpm" style="width:37.5%"></i><em>37,5 %</em></div><div class="s3-bl"><i class="plus" style="width:37.5%"></i><em><b>37,5 %</b></em></div></div></div>
+  <div class="s3-row"><span>Agua mejorada</span><div class="s3-track"><div class="s3-bl"><i class="mpm" style="width:27.8%"></i><em>27,8 %</em></div><div class="s3-bl"><i class="plus" style="width:30.2%"></i><em><b>30,2 %</b></em></div></div></div>
+  <div class="s3-row"><span>Pobreza monetaria</span><div class="s3-track"><div class="s3-bl"><i class="mpm" style="width:7.9%"></i><em>7,9 %</em></div><div class="s3-bl"><i class="plus" style="width:52.0%"></i><em><b>52,0 %</b></em></div></div></div>
 </div>
 ```
 
@@ -1319,15 +1362,15 @@ donde $hdk_j$ es el porcentaje de personas privadas **y** pobres; las seis suman
 ```{=html}
 <div class="s3-stack" role="img" aria-label="Contribución al M0: pobreza monetaria 50,8 %, logro educativo 12,0 %, matrícula 7,6 %, electricidad 11,9 %, saneamiento 10,1 %, agua 7,6 %.">
   <div class="s3-bar100">
-    <i style="width:50.8%;background:#c05f3f">50,8 %</i><i style="width:12.0%;background:#34689e"></i><i style="width:7.6%;background:#6a9bcc"></i><i style="width:11.9%;background:#0b5d55"></i><i style="width:10.1%;background:#0f857b"></i><i style="width:7.6%;background:#12b3a8"></i>
+    <i title="Pobreza monetaria 50,8 %" style="width:50.8%;background:#c05f3f">50,8 %</i><i title="Logro educativo 12,0 %" style="width:12.0%;background:#34689e">12,0 %</i><i title="Matrícula 7,6 %" style="width:7.6%;background:#6a9bcc">7,6 %</i><i title="Electricidad 11,9 %" style="width:11.9%;background:#0b5d55">11,9 %</i><i title="Saneamiento 10,1 %" style="width:10.1%;background:#0f857b">10,1 %</i><i title="Agua 7,6 %" style="width:7.6%;background:#12b3a8">7,6 %</i>
   </div>
   <div class="s3-legend">
-    <span><i class="sw" style="background:#c05f3f"></i>Pobreza monetaria 50,8 %</span>
-    <span><i class="sw" style="background:#34689e"></i>Logro educativo 12,0 %</span>
-    <span><i class="sw" style="background:#6a9bcc"></i>Matrícula 7,6 %</span>
-    <span><i class="sw" style="background:#0b5d55"></i>Electricidad 11,9 %</span>
-    <span><i class="sw" style="background:#0f857b"></i>Saneamiento 10,1 %</span>
-    <span><i class="sw" style="background:#12b3a8"></i>Agua 7,6 %</span>
+    <span><i class="sw" style="background:#c05f3f"></i>Pobreza monetaria</span>
+    <span><i class="sw" style="background:#34689e"></i>Logro educativo</span>
+    <span><i class="sw" style="background:#6a9bcc"></i>Matrícula</span>
+    <span><i class="sw" style="background:#0b5d55"></i>Electricidad</span>
+    <span><i class="sw" style="background:#0f857b"></i>Saneamiento</span>
+    <span><i class="sw" style="background:#12b3a8"></i>Agua</span>
   </div>
 </div>
 ```
@@ -1394,19 +1437,19 @@ más privaciones.
 
 #### [4]{.s3-num} Cierre {#s3-p4 .s3-stage}
 
-::: {.s3-grid .cols-2}
-::: {.s3-card .is-dark}
-[Repaso]{.s3-kicker}
-
-**¡Repasemos con Kahoot!** Entre en [kahoot.it](https://kahoot.it/) con el PIN que comparte la persona
-facilitadora.
-:::
+::: {.s3-grid .cols-1}
 ::: {.s3-card}
 [Ideas clave]{.s3-kicker}
 
 - El MPM+ es el **mismo índice** con umbrales más exigentes.
 - Cada umbral es una **decisión normativa** que debe justificarse.
 - Con 8,30 USD, la dimensión monetaria explica la mitad del $M_0$.
+:::
+::: {.s3-card .is-dark}
+[Repaso]{.s3-kicker}
+
+**¡Repasemos con Kahoot!** Entre en [kahoot.it](https://kahoot.it/) con el PIN que comparte la persona
+facilitadora.
 :::
 :::
 

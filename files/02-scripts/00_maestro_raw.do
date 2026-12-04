@@ -131,7 +131,7 @@ if ("$MPM" == "MPM") {
     include "$gdDo/01_privaciones_MPM.do"
 }
 else if ("$MPM" == "MPMplus") {
-    include "$gdDo/01_privaciones_MPMplus.do"
+    include "$gdDo/02_privaciones_MPMplus.do"
 }
 
 *---------------------------------------------------------

@@ -39,6 +39,7 @@ resources:
 .course-materials p { margin: 0 0 .5rem 0; }
 .course-materials p:last-child { margin-bottom: 0; }
 .course-materials .btn { margin: 2px 4px 2px 0; }
+.glightbox-container .gslide-description { display: none !important; }
 /* Pestañas de sesión más visibles, tipo botón */
 .panel-tabset > .nav-tabs { gap: .35rem; border-bottom: 2px solid var(--bs-border-color, #dee2e6); }
 .panel-tabset > .nav-tabs .nav-link {
@@ -327,10 +328,7 @@ el MPM de tres dimensiones, que sí es viable con la ENH2.
 
 #### [3]{.s3-num} Los seis indicadores en Stata {#s1-p3 .s3-stage}
 
-Cada pestaña muestra la regla, las preguntas del cuestionario que la alimentan y extractos del
-código de `01_privaciones_MPM.do`. Algunas variables base (`asistencia_escolar`, `electricity`, `imp_san_rec`,
-`imp_wat_rec`, `pcexp_ppp`) llegan construidas desde la limpieza de la base; el do-file documenta cómo
-se obtienen.
+Cada pestaña presenta la regla de privación del indicador, las preguntas del cuestionario en las que se basa y el código  `01_privaciones_MPM.do`. Algunas variables de entrada (`asistencia_escolar`, `electricity`, `imp_san_rec`, `imp_wat_rec`, `pcexp_ppp`) ya vienen construidas desde la etapa de limpieza de datos; el do-file explica cómo se generan.
 
 ::: {.panel-tabset .s3-tabs}
 
@@ -343,21 +341,9 @@ Ningún miembro de **15 años o más** (edad del 9.º grado si se empieza primar
 **primaria** (`educat7 >= 3`).
 :::
 
-**Preguntas:** 3.04 `q3_04_escuela` (¿asistió alguna vez?) y 3.05 `q3_05_grado` (grado más alto) →
-`educat7` → `dep_educ_com`
+**Preguntas:** `q3_04_escuela` (¿asistió alguna vez?) y `q3_05_grado` (grado más alto) → `educat7` → `dep_educ_com`
 
 ::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver respuestas y código"}
-| Grado alcanzado (3.05) | `educat7` |
-|---|---|
-| 0 Ninguno, 1 Preescolar, o nunca asistió (3.04) | 1 Ninguno |
-| 2–6 Grados 1 a 5 | 2 Primaria incompleta |
-| 7 Grado 6 | 3 Primaria completa |
-| 8–12 y 14 ESBA 1–4, Bach 1, FP básica | 4 Secundaria incompleta |
-| 13 y 15 Bach 2, FP avanzada | 5 Secundaria completa |
-| 17 Diplomado no universitario | 6 Post-secundaria no universitaria |
-| 16, 18 y 19 Universidad (no egresado), graduado, posgrado | 7 Universidad |
-
-: De la pregunta 3.05 a `educat7` {.striped}
 
 ```stata
 global eduage 15     // Edad mínima para considerar "adulto" en educación
@@ -392,7 +378,7 @@ Algún niño o niña de **7 a 14 años** no asiste a la escuela (curso 2021–20
 esa edad no está privado.
 :::
 
-**Pregunta:** 3.08 `q3_08_asistio` → `asistencia_escolar` → `dep_educ_enr`
+**Pregunta:** `q3_08_asistio` → `asistencia_escolar` → `dep_educ_enr`
 
 ::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver código"}
 ```stata
@@ -423,11 +409,16 @@ replace dep_educ_enr = 0 if cant_edadescolar==0
 
 El hogar **no tiene electricidad** como fuente principal de alumbrado.
 
-[Cuentan como electricidad: 1 red pública, 2 placa solar, 3–4 generador. No cuentan: petróleo o
-queroseno, gas, batería, vela, leña u otro.]{.s3-muted}
-:::
+| Código | Fuente de alumbrado | ¿Cuenta como electricidad? |
+|:------:|:--------------------|:--------------------------:|
+| 1      | Red pública         | Sí                         |
+| 2      | Placa solar         | Sí                         |
+| 3–4    | Generador           | Sí                         |
+| 5–10   | Petróleo o queroseno, gas, batería, vela, leña u otro | No |
 
-**Pregunta:** 2.31 `q2_31_energiaLuz` → `electricity` → `dep_infra_elec`
+: {.table-sm .s3-muted}
+
+**Pregunta:** `q2_31_energiaLuz` → `electricity` → `dep_infra_elec`
 
 ::: {.callout-note collapse="true" icon=false title="<i class='bi bi-code-slash'></i> Ver código"}
 ```stata
@@ -446,10 +437,18 @@ El alumbrado se pregunta una vez por vivienda, así que el dato ya está a nivel
 El baño **no es de tecnología mejorada** **o** se **comparte** con otros hogares (estándar JMP de
 OMS-UNICEF): basta con fallar uno de los dos criterios.
 
-[Tecnología mejorada: W.C. con descarga de agua o conectado a alcantarillado, río/mar o pozo ciego, y
-letrina. No mejorada: hoyo abierto, baño público, sin baño u otro.]{.s3-muted}
-:::
+| Código | Tipo de baño | ¿Tecnología mejorada? |
+|:------:|:-------------|:---------------------:|
+| 1      | W.C. con descarga de agua, o conectado a alcantarillado, río/mar o pozo ciego | Sí |
+| 2      | Letrina      | Sí                    |
+| 3      | Hoyo abierto | No                    |
+| 4      | Baño público | No                    |
+| 5      | Sin baño     | No                    |
+| 6      | Otro         | No                    |
 
+: {.table-sm .s3-muted}
+
+:::
 **Preguntas:** 2.28 tipo de baño, 2.28B–C conexión del W.C. y 2.29 uso exclusivo → `imp_san_rec` →
 `dep_infra_imps`
 
@@ -474,6 +473,7 @@ replace imp_san_rec = 0 if toiletshared==1   // aunque la tecnología sea buena,
 // Privación
 gen dep_infra_imps = (imp_san_rec==0) if imp_san_rec~=.
 ```
+El saneamiento se pregunta una vez por vivienda, así que el dato ya está a nivel de hogar.
 :::
 
 ##### Agua mejorada

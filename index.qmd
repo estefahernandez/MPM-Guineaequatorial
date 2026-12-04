@@ -175,7 +175,7 @@ para ver más en detalle.
 ::: {.course-materials}
 **Materiales generales** \
 
-[Base de datos (.dta)](files/01-data/sample_data.dta){.btn .btn-outline-secondary .btn-sm role="button" download="sample_data.dta"}
+#[Base de datos (.dta)](files/01-data/sample_data.dta){.btn .btn-outline-secondary .btn-sm role="button" download="sample_data.dta"}
 [Cuestionario / diccionario](files/01-data/Cuestionario.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="Cuestionario.xlsx"}\
 
 [Data / MPM](files/01-data/MPM_SM26.xlsx){.btn .btn-outline-secondary .btn-sm role="button" download="MPM_SM26.xlsx"}

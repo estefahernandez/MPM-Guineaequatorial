@@ -417,6 +417,7 @@ El hogar **no tiene electricidad** como fuente principal de alumbrado.
 | 5–10   | Petróleo o queroseno, gas, batería, vela, leña u otro | No |
 
 : {.table-sm .s3-muted}
+:::
 
 **Pregunta:** `q2_31_energiaLuz` → `electricity` → `dep_infra_elec`
 
@@ -559,9 +560,9 @@ gen dep_poor1 = welfare_ppp< 3 if welfare_ppp~=.
 
 ::: {.course-materials}
 **Materiales · Sesión 2**\
-[Presentación (PDF)](files/presentacion_sesion2.pdf){.btn .btn-outline-primary .btn-sm role="button" download="presentacion_sesion2.pdf"}
-[Do-file 3 · Cálculo manual](files/scripts/03_calculo_mpm.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm.do"}
-[Do-file 3 · mpitb](files/scripts/03_calculo_mpm_mpitb.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm_mpitb.do"}
+[Presentación (PDF)](files/03-presentation/presentacion_sesion2.pdf){.btn .btn-outline-primary .btn-sm role="button" download="presentacion_sesion2.pdf"}
+[Do-file 3 · Cálculo manual](files/02-scripts/03_calculo_mpm.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm.do"}
+[Do-file 3 · mpitb](files/02-scripts/03_calculo_mpm_mpitb.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm_mpitb.do"}
 :::
 
 **Objetivo.** Calcular el IPM con el método Alkire-Foster, primero a mano y después con `mpitb`, y
@@ -909,12 +910,12 @@ Por provincia, Kié-Ntem concentra la mayor pobreza multidimensional y Bioko Nor
 
 ::: {.course-materials}
 **Materiales · Sesión 3**\
-[Presentación (PDF)](files/presentacion_sesion3.pdf){.btn .btn-outline-primary .btn-sm role="button" download="presentacion_sesion3.pdf"}
-[Do-file 0 · Maestro](files/scripts/00_maestro.do){.btn .btn-outline-secondary .btn-sm role="button" download="00_maestro.do"}
-[Do-file 1+ · Privaciones (MPM+)](files/scripts/01_privaciones_MPMplus.do){.btn .btn-outline-secondary .btn-sm role="button" download="01_privaciones_MPMplus.do"}
-[Do-file 3 · Cálculo manual](files/scripts/03_calculo_mpm.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm.do"}
-[Do-file 3 · mpitb](files/scripts/03_calculo_mpm_mpitb.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm_mpitb.do"}
-[Do-file 4 · Figuras](files/scripts/04_exportar_figuras.do){.btn .btn-outline-secondary .btn-sm role="button" download="04_exportar_figuras.do"}
+[Presentación (PDF)](files/03-presentation/presentacion_sesion3.pdf){.btn .btn-outline-primary .btn-sm role="button" download="presentacion_sesion3.pdf"}
+[Do-file 0 · Maestro](files/02-scripts/00_maestro.do){.btn .btn-outline-secondary .btn-sm role="button" download="00_maestro.do"}
+[Do-file 1+ · Privaciones (MPM+)](files/02-scripts/01_privaciones_MPMplus.do){.btn .btn-outline-secondary .btn-sm role="button" download="01_privaciones_MPMplus.do"}
+[Do-file 3 · Cálculo manual](files/02-scripts/03_calculo_mpm.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm.do"}
+[Do-file 3 · mpitb](files/02-scripts/03_calculo_mpm_mpitb.do){.btn .btn-outline-secondary .btn-sm role="button" download="03_calculo_mpm_mpitb.do"}
+[Do-file 4 · Figuras](files/02-scripts/04_exportar_figuras.do){.btn .btn-outline-secondary .btn-sm role="button" download="04_exportar_figuras.do"}
 :::
 
 **Objetivo.** Construir el **MPM+**, el mismo MPM de las sesiones anteriores con **umbrales más
